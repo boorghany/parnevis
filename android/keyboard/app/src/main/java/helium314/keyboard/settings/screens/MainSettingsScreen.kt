@@ -26,6 +26,7 @@ import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.settings.SearchSettingsScreen
+import helium314.keyboard.settings.SpellCheckerReminderCard
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.settings.initPreview
 import helium314.keyboard.settings.preferences.Preference
@@ -58,6 +59,8 @@ fun MainSettingsScreen(
             Column(
                 Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
             ) {
+                // Persian Dictation: reminder while another spell checker is the system default (Android 12+)
+                SpellCheckerReminderCard()
                 Preference(
                     name = stringResource(R.string.language_and_layouts_title),
                     // Persian Dictation: the Persian comma «،» in a right-to-left UI

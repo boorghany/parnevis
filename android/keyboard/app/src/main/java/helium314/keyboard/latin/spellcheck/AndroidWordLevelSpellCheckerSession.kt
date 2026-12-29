@@ -258,8 +258,14 @@ abstract class AndroidWordLevelSpellCheckerSession(private val mService: Android
         private val quotesStartRegex = "^$QUOTES_REGEX".toRegex()
         private val quotesEndRegex = "$QUOTES_REGEX$".toRegex()
 
+        // Persian Dictation: ، ؛ ؟ « » ٪ ٫ ٬ ٭ ۔ and the Persian/Arabic full stop
+        internal val PERSIAN_PUNCTUATION_REGEX = "[\\u060C\\u061B\\u061F\\u00AB\\u00BB\\u066A-\\u066D\\u06D4]".toRegex()
+
         private val scriptToPunctuationRegexMap: MutableMap<String?, Regex> = TreeMap<String?, Regex>().apply {
             // TODO: add other non-English language specific punctuation later.
+            // Persian Dictation: Persian/Arabic punctuation next to a word («سلام،» «چی؟») isn't part of it.
+            // The half-space (ZWNJ) is kept: «می‌دونم» is one word.
+            this[ScriptUtils.SCRIPT_ARABIC] = PERSIAN_PUNCTUATION_REGEX
             this[ScriptUtils.SCRIPT_ARMENIAN] = "([\\u0028\\u0029\\u0027\\u2026\\u055E\\u055C\\u055B\\u055D\\u058A\\u2015\\u00AB\\u00BB\\u002C\\u0589\\u2024])".toRegex()
         }
 

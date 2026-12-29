@@ -59,6 +59,10 @@
     <subtype
         android:label="@string/subtype_generic"
         android:subtypeLocale="es" />
+    <!-- Persian Dictation: Persian, the keyboard's main language -->
+    <subtype
+        android:label="@string/subtype_generic"
+        android:subtypeLocale="fa" />
     <subtype
         android:label="@string/subtype_generic"
         android:subtypeLocale="fi" />

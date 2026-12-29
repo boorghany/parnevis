@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import helium314.keyboard.latin.utils.prefs
+import androidx.core.content.edit
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -80,7 +82,9 @@ fun WelcomeWizard(
     fun determineStep(): Int = when {
         !UncachedInputMethodManagerUtils.isThisImeEnabled(ctx, imm) -> 0
         !UncachedInputMethodManagerUtils.isThisImeCurrent(ctx, imm) -> 2
-        else -> 3
+        // Persian Dictation: step 3 = make our spell checker the default, step 4 = done
+        !SpellCheckerDefault.stepDone(ctx) -> 3
+        else -> 4
     }
     var step by rememberSaveable { mutableIntStateOf(determineStep()) }
     val scope = rememberCoroutineScope { Dispatchers.IO }
@@ -99,7 +103,7 @@ fun WelcomeWizard(
                 while (step == 2 && !UncachedInputMethodManagerUtils.isThisImeCurrent(ctx, imm)) {
                     delay(50)
                 }
-                step = 3
+                step = determineStep() // Persian Dictation: 3 or, if the spell checker is already ours, 4
             }
     }
     val useWideLayout = isWideScreen()
@@ -138,8 +142,8 @@ fun WelcomeWizard(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(Modifier.width(180.dp), verticalAlignment = Alignment.CenterVertically) {
-                for (i in 1..3) {
+            Row(Modifier.width(220.dp), verticalAlignment = Alignment.CenterVertically) {
+                for (i in 1..4) { // Persian Dictation: four steps (spell checker added)
                     val done = i < current
                     val active = i == current
                     Box(
@@ -156,7 +160,7 @@ fun WelcomeWizard(
                                 color = if (active) onTitleColor else textColorDim
                             )
                     }
-                    if (i < 3)
+                    if (i < 4)
                         Box(Modifier.weight(1f).height(2.dp).background(if (done) titleColor else stepBackgroundColor))
                 }
             }
@@ -239,7 +243,26 @@ fun WelcomeWizard(
                         Text(imeDiagnostics, style = MaterialTheme.typography.bodySmall.merge(fontFamily = FontFamily.Monospace),
                             color = textColorDim, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
                     }
-                } else { // step 3
+                } else if (step == 3) {
+                    // Persian Dictation: make this keyboard's spell checker the system default
+                    OnResume { if (step == 3 && SpellCheckerDefault.isOursDefault(ctx) == true) step = 4 }
+                    Step(
+                        step,
+                        stringResource(R.string.pd_spell_title),
+                        stringResource(R.string.pd_spell_why) + "\n\n" +
+                            stringResource(R.string.pd_spell_how, stringResource(R.string.spell_checker_service_name)),
+                    )
+                    PrimaryButton(stringResource(R.string.pd_spell_open), painterResource(R.drawable.ic_settings_correction)) {
+                        SpellCheckerDefault.openSystemSettings(ctx)
+                    }
+                    fun markDone() {
+                        ctx.prefs().edit { putBoolean(SpellCheckerDefault.PREF_STEP_DONE, true) }
+                        step = 4
+                    }
+                    if (SpellCheckerDefault.isOursDefault(ctx) == null) // below Android 12 it can't be checked
+                        SecondaryRow(stringResource(R.string.pd_spell_did_it), painterResource(R.drawable.ic_setup_check)) { markDone() }
+                    SecondaryRow(stringResource(R.string.pd_spell_skip), painterResource(R.drawable.ic_settings_preferences)) { markDone() }
+                } else { // step 4 (HeliBoard's step 3)
                     Step(
                         step,
                         stringResource(R.string.setup_step3_title),

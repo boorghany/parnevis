@@ -12,6 +12,14 @@
     <string name="pd_swipe_engine_internal">Internal (open source, no download)</string>
     <string name="pd_swipe_engine_google">Google</string>
     <string name="pd_swipe_engine_google_missing">Google (library not installed; the internal engine is used until it is)</string>
+    <string name="pd_spell_title">Persian spell checking</string>
+    <string name="pd_spell_why">Android\'s default spell checker (usually Gboard\'s) underlines every Persian word in red. Make this keyboard\'s spell checker the default to check Persian spelling correctly.</string>
+    <string name="pd_spell_how">On the screen that opens, tap “Default spell checker” (under Spell checker) and choose “%s”. Android shows the same warning for every spell checker not made by Google; you can accept it.</string>
+    <string name="pd_spell_open">Open spell checker settings</string>
+    <string name="pd_spell_did_it">I did it</string>
+    <string name="pd_spell_skip">Not now</string>
+    <string name="pd_spell_reminder">Persian words get a red underline because another spell checker is the default. Make this keyboard\'s spell checker the default.</string>
+    <string name="pd_spell_dismiss">Dismiss</string>
     <string name="pd_font_licence_title">Vazirmatn font</string>
     <string name="pd_font_licence_summary">SIL Open Font License 1.1</string>
     <string name="pd_custom_font_summary">By default the keyboard uses the Vazirmatn font.</string>
