@@ -63,13 +63,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import helium314.keyboard.latin.R
-import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.latin.utils.UncachedInputMethodManagerUtils
 import helium314.keyboard.latin.utils.previewDark
-import helium314.keyboard.settings.preferences.GestureLibDownloadDialogs
-import helium314.keyboard.settings.preferences.gestureLibDownloadAvailable
-import helium314.keyboard.settings.preferences.rememberGestureLibDownload
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -88,9 +84,8 @@ fun WelcomeWizard(
     }
     var step by rememberSaveable { mutableIntStateOf(determineStep()) }
     val scope = rememberCoroutineScope { Dispatchers.IO }
-    // Persian Dictation: swipe can be turned on here (download after consent), and step 2 shows what each
-    // "is this keyboard selected" check says, since on the user's HyperOS phone it never moved on.
-    val swipe = rememberGestureLibDownload()
+    // Persian Dictation: step 2 shows what each "is this keyboard selected" check says, since on the user's HyperOS
+    // phone it never moved on. (Swipe needs no download any more: the internal engine.)
     var imeDiagnostics by remember { mutableStateOf("") }
     LaunchedEffect(step) {
         while (step == 2) {
@@ -126,8 +121,8 @@ fun WelcomeWizard(
                 color = titleColor,
                 modifier = Modifier.fillMaxWidth()
             )
-            if (JniUtils.sHaveGestureLib)
-                Text(
+            // Persian Dictation: swipe always works now (internal engine), so this line is always true
+            Text(
                     stringResource(R.string.setup_welcome_additional_description),
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
@@ -210,13 +205,6 @@ fun WelcomeWizard(
             Text(text, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium.merge(color = textColor))
         }
     }
-    @Composable fun swipeRow() {
-        if (JniUtils.sHaveGestureLib || !gestureLibDownloadAvailable()) return
-        SecondaryRow(
-            stringResource(if (swipe.busy) R.string.pd_swipe_downloading else R.string.pd_swipe_enable),
-            painterResource(R.drawable.ic_settings_gesture)
-        ) { swipe.ask() }
-    }
     @Composable fun steps() {
         if (step == 0)
             Step0(titleColor, onTitleColor) { step = 1 }
@@ -246,7 +234,6 @@ fun WelcomeWizard(
                     PrimaryButton(stringResource(R.string.setup_step2_action), painterResource(R.drawable.ic_setup_select),
                         imm::showInputMethodPicker)
                     SecondaryRow(stringResource(R.string.setup_step3_action), painterResource(R.drawable.ic_settings_preferences)) { close() }
-                    swipeRow()
                     // Persian Dictation: the diagnostics line stays visible; left to right in a mono-space font
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(imeDiagnostics, style = MaterialTheme.typography.bodySmall.merge(fontFamily = FontFamily.Monospace),
@@ -260,9 +247,7 @@ fun WelcomeWizard(
                     )
                     PrimaryButton(stringResource(R.string.setup_finish_action), painterResource(R.drawable.ic_setup_check)) { finish() }
                     SecondaryRow(stringResource(R.string.setup_step3_action), painterResource(R.drawable.ic_settings_preferences), close)
-                    swipeRow()
                 }
-                GestureLibDownloadDialogs(swipe)
             }
     }
     Surface {

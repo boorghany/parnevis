@@ -2,12 +2,16 @@
 <!-- Persian Dictation: our strings in Persian. -->
 <resources>
     <string name="english_ime_name">کیبورد فارسی (پیش‌نمایش)</string>
-    <string name="pd_swipe_enable">روشن کردن تایپ اشاره‌ای</string>
+    <string name="pd_swipe_enable">دانلود کتابخانه تایپ اشاره‌ای گوگل</string>
     <string name="pd_swipe_enable_summary">پس از اجازه شما، یک فایل حدود ۱ مگابایتی برای این قابلیت دانلود می‌شود.</string>
-    <string name="pd_swipe_consent">تایپ اشاره‌ای به یک فایل کمکی از گوگل نیاز دارد که نمی‌توان آن را داخل برنامه گذاشت. با اجازه شما، این فایل (حدود ۱ مگابایت) از GitHub دانلود می‌شود و پیش از نصب، درستی آن بررسی می‌شود. سپس تنظیمات دوباره باز می‌شود.</string>
+    <string name="pd_swipe_consent">موتور تایپ اشاره‌ای گوگل به یک فایل کمکی از گوگل نیاز دارد که نمی‌توان آن را داخل برنامه گذاشت. موتور داخلی به این فایل نیازی ندارد. با اجازه شما، این فایل (حدود ۱ مگابایت) از GitHub دانلود می‌شود و پیش از نصب، درستی آن بررسی می‌شود. سپس تنظیمات دوباره باز می‌شود.</string>
     <string name="pd_swipe_download">دانلود</string>
     <string name="pd_swipe_downloading">در حال دانلود…</string>
     <string name="pd_swipe_failed">دانلود انجام نشد یا فایل دانلودشده معتبر نبود، بنابراین چیزی نصب نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="pd_swipe_engine">موتور تایپ اشاره‌ای</string>
+    <string name="pd_swipe_engine_internal">داخلی (متن‌باز، بدون نیاز به دانلود)</string>
+    <string name="pd_swipe_engine_google">گوگل</string>
+    <string name="pd_swipe_engine_google_missing">گوگل (کتابخانه آن نصب نشده است و تا زمان نصب، موتور داخلی به کار می‌رود)</string>
     <string name="pd_font_licence_title">قلم وزیرمتن</string>
     <string name="pd_font_licence_summary">مجوز SIL Open Font License 1.1</string>
     <string name="pd_custom_font_summary">به‌طور پیش‌فرض از قلم وزیرمتن استفاده می‌شود.</string>

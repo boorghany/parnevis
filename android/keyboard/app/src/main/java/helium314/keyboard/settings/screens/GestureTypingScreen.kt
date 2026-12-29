@@ -23,6 +23,9 @@ import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.preferences.SliderPreference
 import helium314.keyboard.settings.preferences.gestureLibDownloadAvailable
 import helium314.keyboard.settings.preferences.SwitchPreference
+import helium314.keyboard.settings.preferences.ListPreference
+import helium314.keyboard.latin.BuildConfig
+import helium314.keyboard.latin.gesture.InternalGestureEngine
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.settings.initPreview
 import helium314.keyboard.latin.utils.previewDark
@@ -37,20 +40,17 @@ fun GestureTypingScreen(
     if ((b?.value ?: 0) < 0)
         Log.v("irrelevant", "stupid way to trigger recomposition on preference change")
     val gestureFloatingPreviewEnabled = prefs.getBoolean(Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT, Defaults.PREF_GESTURE_FLOATING_PREVIEW_TEXT)
-    // Persian Dictation: the screen is always reachable; it starts with loading the library, and the
-    // other settings appear once a library is loaded.
-    if (!JniUtils.sHaveGestureLib) {
-        SearchSettingsScreen(
-            onClickBack = onClickBack,
-            title = stringResource(R.string.settings_screen_gesture),
-            settings = listOf(if (gestureLibDownloadAvailable()) SettingsWithoutKey.DOWNLOAD_GESTURE_LIB else SettingsWithoutKey.LOAD_GESTURE_LIB)
-        )
-        return
-    }
+    // Persian Dictation: swipe works without Google's library (internal engine). The engine is a setting; Google's
+    // needs its library, which can be downloaded or loaded here once Google is chosen.
     val gestureEnabled = prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
+    val googleChosen = InternalGestureEngine.selectedEngine(prefs) == InternalGestureEngine.ENGINE_GOOGLE
     val items = listOf(
-        SettingsWithoutKey.LOAD_GESTURE_LIB,
         Settings.PREF_GESTURE_INPUT,
+        if (gestureEnabled) InternalGestureEngine.PREF_GESTURE_ENGINE else null,
+        if (gestureEnabled && googleChosen && !JniUtils.sHaveGestureLib && gestureLibDownloadAvailable())
+            SettingsWithoutKey.DOWNLOAD_GESTURE_LIB else null,
+        if (gestureEnabled && googleChosen && BuildConfig.BUILD_TYPE != "nouserlib")
+            SettingsWithoutKey.LOAD_GESTURE_LIB else null,
         if (gestureEnabled)
             Settings.PREF_GESTURE_PREVIEW_TRAIL else null,
         if (gestureEnabled)
@@ -75,6 +75,19 @@ fun GestureTypingScreen(
 fun createGestureTypingSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_GESTURE_INPUT, R.string.gesture_input, R.string.gesture_input_summary) {
         SwitchPreference(it, Defaults.PREF_GESTURE_INPUT)
+    },
+    // Persian Dictation: internal swipe engine or Google's library
+    Setting(context, InternalGestureEngine.PREF_GESTURE_ENGINE, R.string.pd_swipe_engine) { setting ->
+        val ctx = LocalContext.current
+        val haveLib = JniUtils.sHaveGestureLib
+        val items = listOf(
+            stringResource(R.string.pd_swipe_engine_internal) to InternalGestureEngine.ENGINE_INTERNAL,
+            stringResource(if (haveLib) R.string.pd_swipe_engine_google else R.string.pd_swipe_engine_google_missing)
+                    to InternalGestureEngine.ENGINE_GOOGLE,
+        )
+        ListPreference(setting, items, InternalGestureEngine.selectedEngine(ctx.prefs())) {
+            KeyboardSwitcher.getInstance().setThemeNeedsReload()
+        }
     },
     Setting(context, Settings.PREF_GESTURE_PREVIEW_TRAIL, R.string.gesture_preview_trail) {
         SwitchPreference(it, Defaults.PREF_GESTURE_PREVIEW_TRAIL)

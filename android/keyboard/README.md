@@ -132,6 +132,7 @@ The icon is licensed under [Creative Commons BY-SA 4.0](https://creativecommons.
 - [FlorisBoard](https://github.com/florisboard/florisboard/)
 - Our [contributors](https://github.com/HeliBorg/HeliBoard/graphs/contributors)
 - Persian Dictation: Fonts: Vazirmatn 33.003, SIL OFL 1.1, https://github.com/rastikerdar/vazirmatn (bundled in `app/src/main/assets/fonts/`, licence in [LICENSE-OFL-Vazirmatn.txt](LICENSE-OFL-Vazirmatn.txt))
+- Persian Dictation: the internal swipe engine (`app/src/main/java/helium314/keyboard/latin/gesture/GlideTypingClassifier.kt`) is ported from [FlorisBoard](https://github.com/florisboard/florisboard)'s `StatisticalGlideTypingClassifier` (Apache-2.0, Copyright (C) 2025 The FlorisBoard Contributors; licence in [LICENSE-Apache-2.0](LICENSE-Apache-2.0)), which follows Étienne Desticourt's statistical glide-typing classifier for [AnySoftKeyboard](https://github.com/AnySoftKeyboard/AnySoftKeyboard/pull/1870)
 - Persian Dictation: Persian dictionary (`app/src/main/assets/dicts/main_fa.dict`), built by `dictionary/` from the [Leipzig Corpora](https://wortschatz.uni-leipzig.de/en/download/) word list of [aosp-dictionaries](https://codeberg.org/Helium314/aosp-dictionaries) (CC BY 4.0) and word counts from the [OpenSubtitles](https://www.opensubtitles.org) Persian corpus of [OPUS](https://opus.nlpl.eu/OpenSubtitles/corpus/version/OpenSubtitles) (P. Lison and J. Tiedemann, 2016, OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV Subtitles)
 
 ## Funding

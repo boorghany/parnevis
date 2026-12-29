@@ -115,6 +115,14 @@ public abstract class Dictionary {
     }
 
     /**
+     * Persian Dictation: the word's probability after the previous word(s) of {@code ngramContext}, or
+     * NOT_A_PROBABILITY if this dictionary has no such n-gram. Used by the internal swipe engine.
+     */
+    public int getNgramProbability(final NgramContext ngramContext, final String word) {
+        return NOT_A_PROBABILITY;
+    }
+
+    /**
      * Compares the contents of the character array with the typed word and returns true if they
      * are the same.
      * @param word the array of characters that make up the word

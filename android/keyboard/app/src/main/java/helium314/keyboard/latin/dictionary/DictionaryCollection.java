@@ -69,6 +69,15 @@ public final class DictionaryCollection extends Dictionary {
         return false;
     }
 
+    // Persian Dictation: for the internal swipe engine
+    @Override
+    public int getNgramProbability(final NgramContext ngramContext, final String word) {
+        int max = NOT_A_PROBABILITY;
+        for (int i = mDictionaries.size() - 1; i >= 0; --i)
+            max = Math.max(max, mDictionaries.get(i).getNgramProbability(ngramContext, word));
+        return max;
+    }
+
     @Override
     public int getFrequency(final String word) {
         int maxFreq = -1;

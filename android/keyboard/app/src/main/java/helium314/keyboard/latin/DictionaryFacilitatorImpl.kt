@@ -27,9 +27,11 @@ import helium314.keyboard.latin.dictionary.DictionaryFactory
 import helium314.keyboard.latin.dictionary.DictionaryStats
 import helium314.keyboard.latin.dictionary.ExpandableBinaryDictionary
 import helium314.keyboard.latin.dictionary.UserBinaryDictionary
+import helium314.keyboard.latin.gesture.InternalGestureEngine
 import helium314.keyboard.latin.permissions.PermissionsUtil
 import helium314.keyboard.latin.personalization.UserHistoryDictionary
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.settings.SettingsValues
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.SubtypeSettings
@@ -46,6 +48,7 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.math.ln
 
 /**
  * Facilitates interaction with different kinds of dictionaries. Provides APIs
@@ -172,7 +175,18 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
 
         mValidSpellingWordWriteCache?.evictAll()
         mValidSpellingWordReadCache?.evictAll()
+
+        // Persian Dictation: the keyboard's facilitator (not the spell checker's) prepares the internal swipe engine
+        if (context is LatinIME) {
+            appContext = context.applicationContext
+            val settings: SettingsValues? = Settings.getValues()
+            if (settings != null && settings.mGestureInputEnabled && settings.mUseInternalGestureEngine)
+                InternalGestureEngine.prepare(context, locales)
+        }
     }
+
+    // Persian Dictation: for the internal swipe engine
+    @Volatile private var appContext: Context? = null
 
     /** creates dictionaryGroups for [newLocales] with given [newSubDictTypes], trying to re-use existing dictionaries.
      * returns the new dictionaryGroups and unused dictionary types by locale */
@@ -486,6 +500,9 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         composedData: ComposedData, ngramContext: NgramContext, keyboard: Keyboard,
         settingsValuesForSuggestion: SettingsValuesForSuggestion, sessionId: Int, inputStyle: Int
     ): SuggestionResults {
+        // Persian Dictation: gestures go to the internal swipe engine when it is selected or Google's library is missing
+        if (composedData.mIsBatchMode && Settings.getValues().mUseInternalGestureEngine)
+            return getInternalGestureResults(composedData, ngramContext, keyboard, settingsValuesForSuggestion)
         val proximityInfoHandle = keyboard.proximityInfo.nativeProximityInfo
         val weightOfLangModelVsSpatialModel = floatArrayOf(Dictionary.NOT_A_WEIGHT_OF_LANG_MODEL_VS_SPATIAL_MODEL)
 
@@ -514,6 +531,30 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         includeAtLeastTwoWordSuggestions(suggestionResults, suggestionsArray, composedData.mTypedWord)
 
         return suggestionResults
+    }
+
+    // Persian Dictation: batch input decoded by the internal swipe engine, with each group's dictionaries for context
+    private fun getInternalGestureResults(
+        composedData: ComposedData, ngramContext: NgramContext, keyboard: Keyboard,
+        settingsValuesForSuggestion: SettingsValuesForSuggestion
+    ): SuggestionResults {
+        val groups = dictionaryGroups
+        val dicts = groups.map { group ->
+            InternalGestureEngine.LocaleDicts(
+                group.locale,
+                ln(group.getWeightForLocale(groups, true).coerceAtLeast(0.01f)),
+                group.getDict(Dictionary.TYPE_MAIN),
+                listOfNotNull(group.getSubDict(Dictionary.TYPE_USER_HISTORY), group.getSubDict(Dictionary.TYPE_USER)),
+                group::isBlacklisted,
+            )
+        }
+        val results = SuggestionResults(SuggestedWords.MAX_SUGGESTIONS, ngramContext.isBeginningOfSentenceContext, false)
+        val context = appContext ?: return results
+        val suggestions = InternalGestureEngine.getSuggestions(context, composedData, ngramContext, keyboard, dicts,
+            settingsValuesForSuggestion.mBlockPotentiallyOffensive)
+        results.addAll(suggestions)
+        results.mRawSuggestions?.addAll(suggestions)
+        return results
     }
 
     private fun getSuggestions(

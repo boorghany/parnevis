@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.gesture.InternalGestureEngine
 import helium314.keyboard.latin.utils.ChecksumCalculator
 import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Log
@@ -73,7 +74,11 @@ fun GestureLibDownloadDialogs(d: GestureLibDownload) {
                     val ok = runCatching { downloadAndInstall(ctx.filesDir) }.onFailure { Log.w(TAG, "download failed: $it") }.isSuccess
                     main.post {
                         if (ok) {
-                            ctx.prefs().edit(commit = true) { putBoolean(Settings.PREF_GESTURE_INPUT, true) }
+                            ctx.prefs().edit(commit = true) {
+                                putBoolean(Settings.PREF_GESTURE_INPUT, true)
+                                // the person asked for Google's swipe: use it (they can switch back to the internal one)
+                                putString(InternalGestureEngine.PREF_GESTURE_ENGINE, InternalGestureEngine.ENGINE_GOOGLE)
+                            }
                             ctx.protectedPrefs().edit(commit = true) { putString(Settings.PREF_LIBRARY_CHECKSUM, JniUtils.expectedDefaultChecksum()) }
                             // Reopen the settings in a fresh process, which loads the library (the manual loader only exits).
                             val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.component
