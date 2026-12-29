@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Hymiö fyysisellä näppäimistöllä"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Fyysinen Alt-näppäin näyttää emoji-paletin</string>
     <string name="button_default">"Oletusarvot"</string>
-    <string name="setup_welcome_title">"Tervetuloa käyttämään sovellusta %s"</string>
-    <string name="setup_welcome_additional_description">"ja piirtokirjoitus"</string>
-    <string name="setup_start_action">"Aloita"</string>
-    <string name="setup_steps_title">"Sovelluksen %s asetukset"</string>
-    <string name="setup_step1_title">"Ota %s käyttöön"</string>
-    <string name="setup_step1_instruction">Valitse%s Kielet ja syöttötapa ‑asetuksissa. Se antaa sovellukselle luvan toimia laitteellasi.\"</string>
-    <string name="setup_step1_action">"Ota käyttöön asetuksissa"</string>
-    <string name="setup_step2_title">"Siirry sovellukseen %s"</string>
-    <string name="setup_step2_instruction">Valitse%s käytössä olevaksi tekstinsyöttötavaksi.\"</string>
-    <string name="setup_step2_action">"Vaihda syöttötapaa"</string>
-    <string name="setup_step3_title">"Onneksi olkoon, valmista tuli!"</string>
-    <string name="setup_step3_instruction">Nyt voit kirjoittaa kaikki suosikkisovelluksesi %s.</string>
-    <string name="setup_finish_action">"Valmis"</string>
     <string name="show_setup_wizard_icon">"Näytä sovelluskuvake"</string>
     <string name="show_setup_wizard_icon_summary">Näytä sovelluskuvake käynnistysohjelmassa</string>
     <string name="dictionary_category_title">"Sanakirjalisäosat"</string>
@@ -181,7 +168,6 @@
     <string name="select_color_background">Näppäimistön tausta</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="clipboard_toolbar_keys">Valitse leikepöydän työkalupalkin näppäimet</string>
-    <string name="setup_step3_action">Muokkaa näppäimistöä</string>
     <string name="text_tap_languages">Napauta kieltä avataksesi sen asetukset</string>
     <string name="save_log">Tallenna loki</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Persian Dictation: the "what's new" guide, a few swipeable pages with a drawn keyboard on each.
+// Persian Dictation: the "what's new" guide (the feature pages of the onboarding, see Onboarding.kt), opened from
+// About and the keyboard's chip, and the drawn keyboard of those pages.
 package helium314.keyboard.settings
 
+import androidx.compose.runtime.getValue
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -18,33 +19,15 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -67,14 +50,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.guide.GuideState
+import helium314.keyboard.latin.guide.OnboardingPlan
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.latin.utils.prefs
-import kotlinx.coroutines.launch
 
 class GuideActivity : ComponentActivity() {
     // Parnevis: Persian only
@@ -86,22 +66,29 @@ class GuideActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         GuideState.onGuideShown(prefs())
         val fromSettings = intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
-        val animated = !intent.getBooleanExtra(EXTRA_STATIC, false)
+        val static = intent.getBooleanExtra(EXTRA_STATIC, false)
+        // the guide shows the what's-new pages; renders may ask for any pages of the onboarding
+        val pages = intent.getStringArrayExtra(EXTRA_RENDER_PAGES)?.map { OnboardingPlan.Page.valueOf(it) }
+            ?: OnboardingPlan.forGuide()
         val startPage = intent.getIntExtra(EXTRA_PAGE, 0)
+        val legacySpell = intent.getBooleanExtra(EXTRA_RENDER_LEGACY_SPELL, false)
         enableEdgeToEdge()
         setContent {
             Theme {
                 Surface(Modifier.fillMaxSize()) {
-                    GuideScreen(
-                        startPage = startPage,
-                        animated = animated,
-                        showSpellButton = SpellCheckerDefault.isOursDefault(this) == false,
-                        onFinish = { finish() },
-                        onOpenSettings = {
+                    OnboardingScreen(
+                        pages = pages,
+                        startIndex = startPage,
+                        animated = !static,
+                        live = !static,
+                        spellCheckable = if (static) !legacySpell else rememberSpellCheckable(),
+                        showRenamed = true,
+                        showSpellOnDone = !static && SpellCheckerDefault.isOursDefault(this) == false,
+                        onLeave = {
                             if (!fromSettings) startActivity(Intent(this, SettingsActivity::class.java))
                             finish()
                         },
-                        onSpell = { SpellCheckerDefault.openSystemSettings(this) },
+                        onFinish = { finish() },
                     )
                 }
             }
@@ -111,9 +98,12 @@ class GuideActivity : ComponentActivity() {
     companion object {
         const val EXTRA_FROM_SETTINGS = "from_settings"
         const val EXTRA_PAGE = "page"
-        /** Draws the pages without animation (for rendering them to images in tests). */
+        /** Draws the pages without animation and without watching the system (for rendering them in tests). */
         const val EXTRA_STATIC = "static"
-        const val PAGES = 4
+        /** Names of [OnboardingPlan.Page]s to show instead of the guide's pages (renders). */
+        const val EXTRA_RENDER_PAGES = "render_pages"
+        /** Draws the spell checker step as below Android 12, with «انجام دادم» (renders). */
+        const val EXTRA_RENDER_LEGACY_SPELL = "render_legacy_spell"
 
         fun start(context: Context, fromSettings: Boolean) {
             val intent = Intent(context, GuideActivity::class.java).putExtra(EXTRA_FROM_SETTINGS, fromSettings)
@@ -123,98 +113,7 @@ class GuideActivity : ComponentActivity() {
     }
 }
 
-@Composable
-private fun GuideScreen(
-    startPage: Int,
-    animated: Boolean,
-    showSpellButton: Boolean,
-    onFinish: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onSpell: () -> Unit,
-) {
-    val pager = rememberPagerState(initialPage = startPage.coerceIn(0, GuideActivity.PAGES - 1)) { GuideActivity.PAGES }
-    val scope = rememberCoroutineScope()
-    val last = pager.currentPage == GuideActivity.PAGES - 1
-    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.pd_app_name),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 12.dp).weight(1f),
-            )
-            if (!last) TextButton(onClick = onFinish) { Text(stringResource(R.string.pd_guide_skip)) }
-        }
-        HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
-            Column(
-                Modifier.fillMaxSize().padding(horizontal = 28.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Box(Modifier.widthIn(max = 420.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    when (page) {
-                        0 -> KeyboardIllustration(animated, IllustrationKind.VOICE)
-                        1 -> KeyboardIllustration(animated, IllustrationKind.SWIPE)
-                        2 -> KeyboardIllustration(animated, IllustrationKind.SUGGEST)
-                        else -> DoneIllustration(animated)
-                    }
-                }
-                Spacer(Modifier.height(28.dp))
-                val (title, body) = when (page) {
-                    0 -> R.string.pd_guide_voice_title to R.string.pd_guide_voice_body
-                    1 -> R.string.pd_guide_swipe_title to R.string.pd_guide_swipe_body
-                    2 -> R.string.pd_guide_suggest_title to R.string.pd_guide_suggest_body
-                    else -> R.string.pd_guide_done_title to R.string.pd_guide_done_body
-                }
-                Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center)
-                Spacer(Modifier.height(12.dp))
-                Text(stringResource(body), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.widthIn(max = 480.dp))
-                if (page == 0) {
-                    Spacer(Modifier.height(16.dp))
-                    Text(
-                        stringResource(R.string.pd_guide_renamed),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.secondaryContainer)
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                    )
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) {
-            repeat(GuideActivity.PAGES) { i ->
-                val selected = i == pager.currentPage
-                Box(
-                    Modifier.padding(horizontal = 4.dp).size(if (selected) 10.dp else 8.dp).clip(CircleShape)
-                        .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
-                )
-            }
-        }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            if (last) {
-                Button(onClick = onFinish, modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp)) {
-                    Text(stringResource(R.string.pd_guide_finish))
-                }
-                if (showSpellButton) OutlinedButton(onClick = onSpell, modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp)) {
-                    Text(stringResource(R.string.pd_guide_spell))
-                }
-                TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.pd_guide_open_settings)) }
-            } else {
-                Button(
-                    onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
-                    modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp),
-                ) { Text(stringResource(R.string.pd_guide_next)) }
-            }
-        }
-    }
-}
-
-private enum class IllustrationKind { VOICE, SWIPE, SUGGEST }
+internal enum class IllustrationKind { VOICE, SWIPE, LANGUAGES, SUGGEST }
 
 // The Persian layout as the keyboard shows it (number row on, letters left to right as on screen).
 private val NUMBER_ROW = listOf("۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۰")
@@ -240,12 +139,13 @@ private fun keyboardColors(): KeyboardColors {
 }
 
 @Composable
-private fun KeyboardIllustration(animated: Boolean, kind: IllustrationKind) {
+internal fun KeyboardIllustration(animated: Boolean, kind: IllustrationKind) {
     val colors = keyboardColors()
     val measurer = rememberTextMeasurer()
     val family = MaterialTheme.typography.bodyMedium.fontFamily
     val mic = painterResource(R.drawable.sym_keyboard_voice_rounded)
     val paste = painterResource(R.drawable.sym_keyboard_paste_rounded)
+    val bubble = stringResource(R.string.pd_guide_lang_bubble)
     val transition = rememberInfiniteTransition(label = "guide")
     val pulse by if (animated) transition.animateFloat(0f, 1f,
         infiniteRepeatable(tween(1400, easing = LinearEasing), RepeatMode.Restart), label = "pulse")
@@ -257,13 +157,13 @@ private fun KeyboardIllustration(animated: Boolean, kind: IllustrationKind) {
         1f at 3200
     }), label = "trail") else remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
     Canvas(Modifier.fillMaxWidth().aspectRatio(1.45f).clip(MaterialTheme.shapes.large)) {
-        drawKeyboard(colors, measurer, family, mic, paste, kind, pulse, trail)
+        drawKeyboard(colors, measurer, family, mic, paste, kind, pulse, trail, bubble)
     }
 }
 
 private fun DrawScope.drawKeyboard(
     colors: KeyboardColors, measurer: TextMeasurer, family: androidx.compose.ui.text.font.FontFamily?,
-    mic: Painter, paste: Painter, kind: IllustrationKind, pulse: Float, trail: Float,
+    mic: Painter, paste: Painter, kind: IllustrationKind, pulse: Float, trail: Float, bubble: String,
 ) {
     drawRect(colors.background)
     val pad = size.width * 0.035f
@@ -299,6 +199,7 @@ private fun DrawScope.drawKeyboard(
             drawCentered(measurer, SWIPE_WORD, Offset(size.width / 2, stripCenterY),
                 smallStyle.copy(fontWeight = FontWeight.Bold, fontSize = (keyW * 0.32f).toSp()))
         }
+        IllustrationKind.LANGUAGES -> {}
         IllustrationKind.SUGGEST -> {
             // a paste chip with a copied number, as shown after copying
             val chip = Rect(pad + keyW * 1.6f, stripTop + rowH * 0.16f, size.width - pad - keyW * 0.4f, stripTop + rowH * 0.84f)
@@ -331,6 +232,7 @@ private fun DrawScope.drawKeyboard(
     val units = listOf(1.5f to "؟۳۲۱", 1f to "،", 1f to "🌐", 4f to "فارسی", 1f to "‹|›", 1f to ".", 1.5f to "↵")
     val unit = (size.width - 2 * pad) / units.sumOf { it.first.toDouble() }.toFloat()
     var x = pad
+    val bottomKeys = ArrayList<Rect>()
     units.forEachIndexed { i, (w, label) ->
         val rect = Rect(x + gap / 2, top + gap / 2, x + w * unit - gap / 2, top + rowH - gap / 2)
         val color = when (i) { 6 -> colors.accent; 0, 2 -> colors.functionalKey; else -> colors.key }
@@ -339,9 +241,39 @@ private fun DrawScope.drawKeyboard(
             0 -> smallStyle.copy(textDirection = androidx.compose.ui.text.style.TextDirection.Ltr) // as on the key: ؟۳۲۱
             else -> smallStyle
         }
+        bottomKeys += rect
         key(rect, if (i == 2) null else label, color, style)
         if (i == 2) drawGlobe(rect.center, rowH * 0.18f, colors.text)
         x += w * unit
+    }
+
+    if (kind == IllustrationKind.LANGUAGES) {
+        // rings around the 🌐 and symbols keys, each with a bubble saying what it gives
+        val bubbleStyle = smallStyle.copy(color = colors.onAccent, fontWeight = FontWeight.Bold, fontSize = (keyW * 0.3f).toSp())
+        listOf(bottomKeys[2] to bubble, bottomKeys[0] to "@  #  ﷼").forEachIndexed { n, (rect, text) ->
+            // the key itself, tinted and outlined (a ring outside would be cut off at the keyboard's edge)
+            drawRoundRect(colors.accent.copy(alpha = 0.12f + 0.12f * (1f - pulse)), rect.topLeft, rect.size, corner)
+            drawRoundRect(colors.accent, rect.topLeft, rect.size, corner, style = Stroke(rowH * 0.06f))
+            val ring = rect
+            val layout = measurer.measure(text, bubbleStyle.copy(
+                textDirection = if (n == 1) androidx.compose.ui.text.style.TextDirection.Ltr else bubbleStyle.textDirection))
+            val w = layout.size.width + keyW * 0.7f
+            val h = layout.size.height + rowH * 0.22f
+            // the symbols bubble sits over its key; the 🌐 bubble starts at its key and runs towards the middle,
+            // so the two never overlap
+            val cx = (if (n == 0) rect.center.x - h * 0.9f + w / 2 else rect.center.x).coerceIn(pad + w / 2, size.width - pad - w / 2)
+            val bottom = ring.top - rowH * 0.22f
+            val box = Rect(cx - w / 2, bottom - h, cx + w / 2, bottom)
+            drawRoundRect(colors.accent, box.topLeft, box.size, CornerRadius(h / 2))
+            val tail = Path().apply {
+                moveTo(rect.center.x - rowH * 0.14f, bottom - 1f)
+                lineTo(rect.center.x + rowH * 0.14f, bottom - 1f)
+                lineTo(rect.center.x, bottom + rowH * 0.16f)
+                close()
+            }
+            drawPath(tail, colors.accent)
+            drawText(layout, topLeft = Offset(box.center.x - layout.size.width / 2f, box.center.y - layout.size.height / 2f))
+        }
     }
 
     if (kind == IllustrationKind.SWIPE) {
@@ -394,7 +326,7 @@ private fun DrawScope.drawGlobe(center: Offset, r: Float, color: Color) {
 }
 
 @Composable
-private fun DoneIllustration(animated: Boolean) {
+internal fun DoneIllustration(animated: Boolean) {
     val c = MaterialTheme.colorScheme
     val transition = rememberInfiniteTransition(label = "done")
     val glow by if (animated) transition.animateFloat(0f, 1f,

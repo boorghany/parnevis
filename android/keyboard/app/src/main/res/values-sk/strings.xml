@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emodži pre fyzickú klávesnicu"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Paletu emodži zobrazíte stlačením fyzického klávesa Alt</string>
     <string name="button_default">"Predvolené"</string>
-    <string name="setup_welcome_title">"Vitajte v aplikácii %s"</string>
-    <string name="setup_welcome_additional_description">"s funkciou Písanie gestami"</string>
-    <string name="setup_start_action">"Začať"</string>
-    <string name="setup_steps_title">"Nastavenie aplikácie %s"</string>
-    <string name="setup_step1_title">"Povoľte aplikáciu %s"</string>
-    <string name="setup_step1_instruction">Skontrolujte prosím položku „%s“ v nastaveniach jazykov a klávesnice. Týmto krokom povolíte jej spustenie na vašom zariadení.</string>
-    <string name="setup_step1_action">"Povoliť v Nastaveniach"</string>
-    <string name="setup_step2_title">Prepnite na aplikáciu %s</string>
-    <string name="setup_step2_instruction">Následne vyberte „%s“ ako aktívny spôsob zadávania textu.</string>
-    <string name="setup_step2_action">"Prepnúť metódu vstupu"</string>
-    <string name="setup_step3_title">"Blahoželáme, všetko je nastavené!"</string>
-    <string name="setup_step3_instruction">"Pomocou aplikácie %s teraz môžete zadávať text vo všetkých obľúbených aplikáciách."</string>
-    <string name="setup_finish_action">Dokončené</string>
     <string name="show_setup_wizard_icon">"Zobraziť ikonu aplikácie"</string>
     <string name="show_setup_wizard_icon_summary">"Zobrazenie ikony aplikácie v spúšťači"</string>
     <string name="dictionary_category_title">"Doplnkové slovníky"</string>
@@ -338,7 +325,6 @@
     <string name="day_or_night_day">Deň</string>
     <string name="day_or_night_night">Noc</string>
     <string name="prefs_key_emoji_max_sdk">Prepísať verziu emodži</string>
-    <string name="setup_step3_action">Nastavenie klávesnice</string>
     <string name="dictionary_settings_category">Slovníky</string>
     <string name="internal_dictionary_summary">Interný hlavný slovník</string>
     <string name="add_new_dictionary_title">Pridať slovník zo súboru</string>

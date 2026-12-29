@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emoji untuk keyboard fisik"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"Tombol Alt fisik menampilkan palet emoji"</string>
     <string name="button_default">"Default"</string>
-    <string name="setup_welcome_title">Selamat datang di %s</string>
-    <string name="setup_welcome_additional_description">"dengan Ketikan Gestur"</string>
-    <string name="setup_start_action">"Memulai"</string>
-    <string name="setup_steps_title">Menyiapkan %s</string>
-    <string name="setup_step1_title">Aktifkan %s</string>
-    <string name="setup_step1_instruction">Harap periksa \"%s\" di setelan Bahasa masukan Anda. Ini akan mengizinkannya untuk berjalan di perangkat Anda.</string>
-    <string name="setup_step1_action">"Aktifkan dalam Setelan"</string>
-    <string name="setup_step2_title">Beralih ke %s</string>
-    <string name="setup_step2_instruction">Selanjutnya, pilih \"%s\" sebagai metode input teks aktif Anda.</string>
-    <string name="setup_step2_action">"Alihkan metode masukan"</string>
-    <string name="setup_step3_title">"Selamat, Anda sudah siap!"</string>
-    <string name="setup_step3_instruction">Sekarang Anda bisa mengetik di semua aplikasi favorit Anda dengan %s.</string>
-    <string name="setup_finish_action">"Selesai"</string>
     <string name="show_setup_wizard_icon">"Tampilkan ikon aplikasi"</string>
     <string name="show_setup_wizard_icon_summary">"Menampillkan ikon aplikasi di peluncur"</string>
     <string name="dictionary_category_title">"Kamus pengaya"</string>
@@ -248,7 +235,6 @@
 \n%3$s</string>
     <string name="no_dictionary_message">"Tanpa kamus, Anda hanya akan mendapatkan saran untuk teks yang Anda masukkan sebelumnya.&lt;br&gt;\n        Anda bisa mengunduh kamus %1$s, atau memeriksa apakah kamus untuk \"%2$s\" dapat diunduh secara langsung dari %3$s."</string>
     <string name="theme_name_black" tools:keep="@string/theme_name_black">Hitam</string>
-    <string name="setup_step3_action">Mengonfigurasi papan ketik</string>
     <string name="no_dictionary_dont_show_again_button">Jangan tampilkan lagi</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Cerah</string>
     <string name="user_dict_settings_add_weight_value">Berat:</string>

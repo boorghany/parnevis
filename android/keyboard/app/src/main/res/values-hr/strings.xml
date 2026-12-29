@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emoji za fizičku tipkovnicu"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"Fizička tipka Alt prikazuje paletu emojija"</string>
     <string name="button_default">"Zadano"</string>
-    <string name="setup_welcome_title">Dobro došli u %s</string>
-    <string name="setup_welcome_additional_description">s pisanjem kretnjama</string>
-    <string name="setup_start_action">"Počnite s radom"</string>
-    <string name="setup_steps_title">Postavljanje aplikacije %s</string>
-    <string name="setup_step1_title">Omogućite %s</string>
-    <string name="setup_step1_instruction">Označite „%s” u postavkama jezika i unosa. Time se omogućuje izvođenje aplikacije na uređaju.</string>
-    <string name="setup_step1_action">Omogući u postavkama</string>
-    <string name="setup_step2_title">Prijeđite na %s</string>
-    <string name="setup_step2_instruction">Zatim odaberite „%s” kao aktivni način unosa teksta.</string>
-    <string name="setup_step2_action">Prijeđi na drugi način unosa</string>
-    <string name="setup_step3_title">Čestitamo, sve je spremno!</string>
-    <string name="setup_step3_instruction">Sada možete pisati u svim svojim omiljenim aplikacijama pomoću aplikacije %s.</string>
-    <string name="setup_finish_action">"Završeno"</string>
     <string name="show_setup_wizard_icon">"Prikaži ikonu aplikacije"</string>
     <string name="show_setup_wizard_icon_summary">"Prikazivanje ikone aplikacije u pokretaču"</string>
     <string name="dictionary_category_title">Dodatni rječnici</string>
@@ -324,7 +311,6 @@
     <string name="day_or_night_day">Dnevni</string>
     <string name="day_or_night_night">Noćni</string>
     <string name="prefs_key_emoji_max_sdk">Nadjačaj verziju emojija</string>
-    <string name="setup_step3_action">Konfiguriraj tipkovnicu</string>
     <string name="dictionary_settings_category">Rječnici</string>
     <string name="internal_dictionary_summary">Unutarnji glavni rječnik</string>
     <string name="add_new_dictionary_title">Dodaj rječnik iz datoteke</string>

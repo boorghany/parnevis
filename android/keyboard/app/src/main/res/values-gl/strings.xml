@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emojis para o teclado físico"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"A tecla Alt física mostra a paleta de emoji"</string>
     <string name="button_default">"Predeterminado"</string>
-    <string name="setup_welcome_title">Ben vida a %s</string>
-    <string name="setup_welcome_additional_description">"con escritura por xestos"</string>
-    <string name="setup_start_action">"Comezar"</string>
-    <string name="setup_steps_title">"Configurando %s"</string>
-    <string name="setup_step1_title">"Activar %s"</string>
-    <string name="setup_step1_instruction">Selecciona a «%s» nos axustes de Idioma e entrada. Así permitirás que se execute no teu dispositivo.</string>
-    <string name="setup_step1_action">"Activar en Configuración"</string>
-    <string name="setup_step2_title">"Cambiar a %s"</string>
-    <string name="setup_step2_instruction">"A continuación, selecciona \"%s\" como o método de introdución de texto activo."</string>
-    <string name="setup_step2_action">"Cambiar métodos de entrada"</string>
-    <string name="setup_step3_title">"Parabéns, está todo listo!"</string>
-    <string name="setup_step3_instruction">"Agora podes escribir en todas as túas aplicacións favoritas con %s."</string>
-    <string name="setup_finish_action">"Finalizado"</string>
     <string name="show_setup_wizard_icon">"Mostrar icona da aplicación"</string>
     <string name="show_setup_wizard_icon_summary">"Mostra a icona da aplicación no Launcher"</string>
     <string name="dictionary_category_title">"Dicionarios complementarios"</string>
@@ -243,7 +230,6 @@
     <string name="day_or_night_image">Establecer para o modo diurno ou nocturno?</string>
     <string name="day_or_night_day">Día</string>
     <string name="day_or_night_night">Noite</string>
-    <string name="setup_step3_action">Configurar o teclado</string>
     <string name="dictionary_settings_category">Dicionarios</string>
     <string name="internal_dictionary_summary">Dicionario interno principal</string>
     <string name="add_new_dictionary_title">Engadir dicionario desde ficheiro</string>

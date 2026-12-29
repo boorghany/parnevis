@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">Emodzsi a fizikai billentyűhöz</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Fizikai Alt-billentyű megjeleníti a emodzsipalettát</string>
     <string name="button_default">Alapértelmezés</string>
-    <string name="setup_welcome_title">Üdvözöljük a(z) %s alkalmazásban</string>
-    <string name="setup_welcome_additional_description">ujjmozdulat-gépeléssel</string>
-    <string name="setup_start_action">"Első lépések"</string>
-    <string name="setup_steps_title">%s beállítása</string>
-    <string name="setup_step1_title">%s engedélyezése</string>
-    <string name="setup_step1_instruction">Ellenőrizze a következőt: „%s” a saját nyelvén a beviteli beállításokban. Ezzel engedélyezheti, hogy fusson a készülékén.</string>
-    <string name="setup_step1_action">Engedélyezés a beállításokban</string>
-    <string name="setup_step2_title">Váltás erre: %s</string>
-    <string name="setup_step2_instruction">Válassza ki a következőt: „%s” mint aktív szövegbeviteli eszközét.</string>
-    <string name="setup_step2_action">"Váltás a beviteli módok között"</string>
-    <string name="setup_step3_title">Gratulálunk, minden beállításra került!</string>
-    <string name="setup_step3_instruction">Mostantól a következővel: %s gépelhetsz a kedvenc alkalmazásaidban.</string>
-    <string name="setup_finish_action">"Befejeződött"</string>
     <string name="show_setup_wizard_icon">"Alkalmazásikon megjelenítése"</string>
     <string name="show_setup_wizard_icon_summary">"Alkalmazásikon megjelenítése az indítóban"</string>
     <string name="dictionary_category_title">Szótárbővítmények</string>
@@ -181,7 +168,6 @@
     <string name="edit_layout">Koppintson a tiszta elrendezésre a szerkesztéshez</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Szimbólumok (Arab)</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Telefon</string>
-    <string name="setup_step3_action">Billentyűzet testreszabása</string>
     <string name="dictionary_file_error">Hiba: A kiválasztott fájl nem egy érvényes szótárfájl</string>
     <string name="dictionary_file_wrong_script">Hiba: a parancsfájl nem kompatibilis a billentyűzettel</string>
     <string name="dictionary_load_error">Hiba a szótár betöltésekor</string>

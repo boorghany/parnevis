@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emojis para teclado físico"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"La tecla Alt física muestra la lista de emojis"</string>
     <string name="button_default">"Predeterminado"</string>
-    <string name="setup_welcome_title">Bienvenido a %s</string>
-    <string name="setup_welcome_additional_description">"con escritura gestual"</string>
-    <string name="setup_start_action">"Empezar"</string>
-    <string name="setup_steps_title">Configurando %s</string>
-    <string name="setup_step1_title">Activar %s</string>
-    <string name="setup_step1_instruction">Activa «%s» en los ajustes de Idioma y Entrada. Esto permitirá que la aplicación se ejecute en tu dispositivo.</string>
-    <string name="setup_step1_action">"Habilitar en Ajustes"</string>
-    <string name="setup_step2_title">Cambiar a %s</string>
-    <string name="setup_step2_instruction">A continuación, selecciona «%s» como tu método de entrada de texto activo.</string>
-    <string name="setup_step2_action">Cambiar métodos de entrada</string>
-    <string name="setup_step3_title">"¡Enhorabuena, has terminado!"</string>
-    <string name="setup_step3_instruction">Ahora puedes escribir en todas tus aplicaciones favoritas con %s.</string>
-    <string name="setup_finish_action">"Listo"</string>
     <string name="show_setup_wizard_icon">"Mostrar icono de aplicación"</string>
     <string name="show_setup_wizard_icon_summary">"Mostrar icono de aplicación en menú de aplicaciones"</string>
     <string name="dictionary_category_title">"Diccionarios complementarios"</string>
@@ -221,7 +208,6 @@
     <string name="replace_dictionary_message">¿Realmente quieres reemplazar el diccionario de usuario «%1$s»?\n \nDiccionario actual: \n%2$s \n \nDiccionario nuevo: \n%3$s</string>
     <string name="theme_navbar">Color de la barra de navegación</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Modo ultra oscuro</string>
-    <string name="setup_step3_action">Configurar el teclado</string>
     <string name="dictionary_settings_category">Diccionarios</string>
     <string name="internal_dictionary_summary">Diccionario interno principal</string>
     <string name="license">Licencia de código abierto</string>

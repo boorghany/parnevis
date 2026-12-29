@@ -64,12 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">Emojis para teclado físico</string>
     <string name="prefs_keypress_vibration_duration_settings">Duração da vibração ao pressionar uma tecla</string>
     <string name="button_default">Padrão</string>
-    <string name="setup_welcome_additional_description">com Digitação por Gestos</string>
-    <string name="setup_start_action">Começar</string>
-    <string name="setup_step1_title">Ative %s</string>
-    <string name="setup_step1_action">Ativar nas Configurações</string>
-    <string name="setup_step2_action">Alterar os métodos de entrada</string>
-    <string name="setup_step3_title">Parabéns, está tudo pronto!</string>
     <string name="show_setup_wizard_icon">Mostrar ícone do app</string>
     <string name="dictionary_category_title">Adicionar dicionários</string>
     <string name="settings">Configurações</string>
@@ -100,16 +94,9 @@
     <string name="clipboard_history_retention_time">Tempo de retenção do histórico</string>
     <string name="number_row">Linha de números</string>
     <string name="subtype_no_language">Nenhum idioma</string>
-    <string name="setup_welcome_title">Bem-vindo ao %s</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Mostrar a paleta de emojis ao tocar na tecla Alt física</string>
-    <string name="setup_steps_title">Configurando %s</string>
-    <string name="setup_step1_instruction">Ative o \"%s\" em \'Idiomas e Entrada\' nas configurações. Isso permitirá que ele seja usado no seu dispositivo.</string>
-    <string name="setup_finish_action">Concluído</string>
     <string name="show_setup_wizard_icon_summary">Mostrar o ícone do app na launcher</string>
     <string name="dictionary_available">Dicionário disponível</string>
-    <string name="setup_step2_title">Alternar para %s</string>
-    <string name="setup_step2_instruction">Em seguida, selecione o \"%s\" como o seu método de entrada ativo.</string>
-    <string name="setup_step3_instruction">Agora, você pode usar o %s para digitar nos seus apps favoritos.</string>
     <string name="version_text">Versão %s</string>
     <string name="user_dict_settings_add_word_hint">Escreva uma palavra</string>
     <string name="user_dict_settings_add_shortcut_hint">Atalho opcional</string>
@@ -184,7 +171,6 @@
     <string name="prefs_always_show_suggestions_summary">Ignorar a solicitação de outros apps de desativar as sugestões (pode causar problemas)</string>
     <string name="delete_layout">Deseja realmente apagar o layout customizado %s?</string>
     <string name="customize_background_image">Configurar imagem de fundo</string>
-    <string name="setup_step3_action">Configurar o teclado</string>
     <string name="add_new_dictionary_title">Adicionar dicionário por um arquivo</string>
     <string name="select_color_background">Fundo do teclado</string>
     <string name="label_wait_key" tools:keep="@string/label_wait_key">Espera</string>

@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">ایموجی برای صفحه‌کلید فیزیکی</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">کلید فیزیکی Alt پالت ایموجی‌ها را نمایش می‌دهد</string>
     <string name="button_default">"پیش‌فرض"</string>
-    <string name="setup_welcome_title">به پَرنویس خوش آمدید</string>
-    <string name="setup_welcome_additional_description">همراه با تایپ اشاره‌ای</string>
-    <string name="setup_start_action">شروع</string>
-    <string name="setup_steps_title">راه‌اندازی پَرنویس</string>
-    <string name="setup_step1_title">فعال کردن کیبورد</string>
-    <string name="setup_step1_instruction">در صفحه‌ای که باز می‌شود، کلید کنار «%s» را روشن کنید.</string>
-    <string name="setup_step1_action">باز کردن تنظیمات</string>
-    <string name="setup_step2_title">انتخاب کیبورد</string>
-    <string name="setup_step2_instruction">در پنجره‌ای که باز می‌شود، «%s» را انتخاب کنید.</string>
-    <string name="setup_step2_action">انتخاب کیبورد</string>
-    <string name="setup_step3_title">کیبورد آماده است</string>
-    <string name="setup_step3_instruction">اکنون می‌توانید در برنامه‌های خود با این کیبورد تایپ کنید.</string>
-    <string name="setup_finish_action">پایان</string>
     <string name="show_setup_wizard_icon">نمایش آیکون برنامه</string>
     <string name="show_setup_wizard_icon_summary">نمایش آیکون برنامه در لیست برنامه‌ها</string>
     <string name="dictionary_category_title">واژه‌نامه‌های افزونه</string>
@@ -334,7 +321,6 @@
     <string name="day_or_night_day">روز</string>
     <string name="day_or_night_night">شب</string>
     <string name="prefs_key_emoji_max_sdk">نادیده گرفتن نسخه ایموجی</string>
-    <string name="setup_step3_action">باز کردن تنظیمات</string>
     <string name="dictionary_settings_category">واژه‌نامه‌ها</string>
     <string name="internal_dictionary_summary">واژه‌نامه اصلی داخلی</string>
     <string name="add_new_dictionary_title">افزودن واژه‌نامه از فایل</string>

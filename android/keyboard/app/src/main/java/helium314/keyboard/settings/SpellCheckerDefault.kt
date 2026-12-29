@@ -63,8 +63,10 @@ object SpellCheckerDefault {
     fun stepDone(context: Context): Boolean =
         isOursDefault(context) ?: context.prefs().getBoolean(PREF_STEP_DONE, false)
 
-    /** Opens the system spell checker screen, else Languages & input. */
+    /** Opens the system spell checker screen, else Languages & input. From an activity it opens in the same task,
+     *  so that coming back (or the onboarding bringing itself back) leaves no stray settings screen behind. */
     fun openSystemSettings(context: Context) {
+        val activity = context.findActivity()
         val intents = listOf(
             Intent("android.settings.SPELL_CHECKER_SETTINGS"),
             Intent().setComponent(ComponentName("com.android.settings", "com.android.settings.Settings\$SpellCheckersSettingsActivity")),
@@ -72,7 +74,8 @@ object SpellCheckerDefault {
         )
         for (intent in intents) {
             try {
-                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                if (activity != null) activity.startActivity(intent)
+                else context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
             } catch (_: ActivityNotFoundException) {
             } catch (_: SecurityException) {
@@ -81,12 +84,19 @@ object SpellCheckerDefault {
     }
 }
 
+internal tailrec fun Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 /** Calls [onResume] whenever the screen comes back (e.g. from the system settings). */
 @Composable
 fun OnResume(onResume: () -> Unit) {
     val owner = LocalLifecycleOwner.current
+    val current by androidx.compose.runtime.rememberUpdatedState(onResume) // the latest lambda, not the first one
     DisposableEffect(owner) {
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) onResume() }
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) current() }
         owner.lifecycle.addObserver(observer)
         onDispose { owner.lifecycle.removeObserver(observer) }
     }

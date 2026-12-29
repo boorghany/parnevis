@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Fizinės klaviatūros jaustukai"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"Paspaudus fizinį klavišą „Alt“ rodoma jaustukų paletė"</string>
     <string name="button_default">"Numatytieji"</string>
-    <string name="setup_welcome_title">"Sveiki! Tai „%s“"</string>
-    <string name="setup_welcome_additional_description">"naudojant įvestį gestais"</string>
-    <string name="setup_start_action">"Pradėti"</string>
-    <string name="setup_steps_title">"„%s“ sąranka"</string>
-    <string name="setup_step1_title">"Įgalinkite „%s“"</string>
-    <string name="setup_step1_instruction">Patikrinkite \"%s\" savo kalbos ir įvesties nustatymuose. Tada leiskite vykdyti savo įrenginyje.</string>
-    <string name="setup_step1_action">"Įgalinti nustatymuose"</string>
-    <string name="setup_step2_title">"Perjungimas į „%s“"</string>
-    <string name="setup_step2_instruction">Toliau pasirinkite \"%s“ kaip aktyvų teksto įvesties metodą.</string>
-    <string name="setup_step2_action">"Perjungti įvesties metodus"</string>
-    <string name="setup_step3_title">"Sveikiname, viską nustatėte!"</string>
-    <string name="setup_step3_instruction">Dabar galite rašyti visose mėgstamose programose naudodami „%s“.</string>
-    <string name="setup_finish_action">"Baigta"</string>
     <string name="show_setup_wizard_icon">"Rodyti programos piktogramą"</string>
     <string name="show_setup_wizard_icon_summary">"Pateikti programos piktogramą paleidimo priemonėje"</string>
     <string name="dictionary_category_title">"Papildomi žodynai"</string>
@@ -258,7 +245,6 @@
     <string name="day_or_night_image">Pasirinkti paveikslėlį dienos ir nakties režimui?</string>
     <string name="day_or_night_day">Diena</string>
     <string name="day_or_night_night">Naktis</string>
-    <string name="setup_step3_action">Konfigūruoti klaviatūrą</string>
     <string name="landscape">Gulsčias</string>
     <string name="prefs_font_scale">Klaviatūros šrifto dydis</string>
     <string name="prefs_emoji_skin_tone_neutral">Neutralūs</string>

@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">用于物理键盘的表情符号</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">物理 Alt 键显示表情符号调色板</string>
     <string name="button_default">"默认"</string>
-    <string name="setup_welcome_title">欢迎使用 %s</string>
-    <string name="setup_welcome_additional_description">带有滑行输入</string>
-    <string name="setup_start_action">"开始"</string>
-    <string name="setup_steps_title">设置 %s</string>
-    <string name="setup_step1_title">启用 %s</string>
-    <string name="setup_step1_instruction">请在“语言和输入法”设置中选中“%s”，授权该应用在您的设备上运行。</string>
-    <string name="setup_step1_action">"在设置中启用"</string>
-    <string name="setup_step2_title">切换到 %s</string>
-    <string name="setup_step2_instruction">接下来，请选择“%s”作为您要使用的文本输入法。</string>
-    <string name="setup_step2_action">"切换输入法"</string>
-    <string name="setup_step3_title">"恭喜，您已完成了设置！"</string>
-    <string name="setup_step3_instruction">现在，您可以在您喜欢的所有应用中使用 %s 输入内容了。</string>
-    <string name="setup_finish_action">完成了</string>
     <string name="show_setup_wizard_icon">"显示应用图标"</string>
     <string name="show_setup_wizard_icon_summary">"在启动器中显示应用图标"</string>
     <string name="dictionary_category_title">附加字典</string>
@@ -265,7 +252,6 @@
     <string name="prefs_narrow_key_gaps">缩小按键间距</string>
     <string name="load">加载</string>
     <string name="button_load_custom">加载文件</string>
-    <string name="setup_step3_action">配置键盘</string>
     <string name="user_dict_word_already_present">此字词已存在于 %s 用户字典中。请再输入一个。</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">圆形</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">海洋</string>

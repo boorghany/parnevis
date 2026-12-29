@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"אמוג\'י בשביל מקלדת פיזית"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"‏מקש Alt הפיזי מציג את לוח סמלי האמוג\'י"</string>
     <string name="button_default">"ברירת מחדל"</string>
-    <string name="setup_welcome_title">"ברוכים הבאים אל %s"</string>
-    <string name="setup_welcome_additional_description">"עם הקלדה רציפה"</string>
-    <string name="setup_start_action">"תחילת העבודה"</string>
-    <string name="setup_steps_title">"הגדרת %s"</string>
-    <string name="setup_step1_title">"הפעל את %s"</string>
-    <string name="setup_step1_instruction">"סמן את \"%s\" בהגדרות השפה והקלט שלך. פעולה זו תאפשר לה לפעול במכשיר."</string>
-    <string name="setup_step1_action">"הפעל בהגדרות"</string>
-    <string name="setup_step2_title">"עבור אל %s"</string>
-    <string name="setup_step2_instruction">בשלב הבא, יש לבחור ב-\"%s\" כשיטת ההזנה הפעילה להזנת מלל.</string>
-    <string name="setup_step2_action">החלפת שיטת הזנה</string>
-    <string name="setup_step3_title">"ברכותינו, הכל מוכן!"</string>
-    <string name="setup_step3_instruction">"כעת תוכל להקליד בכל האפליקציות המועדפות עליך באמצעות %s."</string>
-    <string name="setup_finish_action">"סיום"</string>
     <string name="show_setup_wizard_icon">"הצג את סמל האפליקציה"</string>
     <string name="show_setup_wizard_icon_summary">"הצג את סמל האפליקציה במפעיל"</string>
     <string name="dictionary_category_title">"תוספי מילונים"</string>
@@ -291,7 +278,6 @@
     <string name="after_emoji">בחירת אימוג\'י בתצוגת האימוג\'י</string>
     <string name="after_clip">בחירת רשומה בהיסטוריית הלוח</string>
     <string name="after_symbol_and_space">לחיצה על enter או רווח אחרי תווים אחרים בתצוגת הסימנים</string>
-    <string name="setup_step3_action">הגדרות המקלדת</string>
     <string name="remove_redundant_popups_summary">השבתת תווי popup שכבר נכללים בפריסה הבסיסית</string>
     <string name="space_swipe_toggle_numpad_entry">מעבר לNumpad</string>
     <string name="auto_hide_toolbar_summary">הסתרת סרגל הכלים כאשר יש הצעות זמינות</string>

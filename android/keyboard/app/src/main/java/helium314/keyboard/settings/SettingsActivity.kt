@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
@@ -19,10 +21,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
@@ -35,6 +35,8 @@ import helium314.keyboard.latin.InputAttributes
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.FileUtils
 import helium314.keyboard.latin.define.DebugFlags
+import helium314.keyboard.latin.guide.GuideState
+import helium314.keyboard.latin.guide.OnboardingPlan
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.BackButton
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
@@ -102,9 +104,12 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                     val dictUri by dictUriFlow.collectAsState()
                     val crashReports by crashReportFiles.collectAsState()
                     val crashFilePicker = filePicker { saveCrashReports(it) }
-                    var showWelcomeWizard by rememberSaveable { mutableStateOf(
-                        !UncachedInputMethodManagerUtils.isThisImeCurrent(this, imm)
-                                || !UncachedInputMethodManagerUtils.isThisImeEnabled(this, imm)
+                    // Parnevis: one onboarding (setup steps still missing, then the what's-new pages if pending)
+                    var onboardingPages by rememberSaveable { mutableStateOf(
+                        if (spellchecker) arrayListOf()
+                        else ArrayList(OnboardingPlan.forSettings(onboardingStatus(this), GuideState.shouldShowGuide(prefs),
+                            prefs.getBoolean(OnboardingPlan.PREF_WELCOME_SEEN, false))
+                            .map { it.name })
                     ) }
                     if (spellchecker)
                         Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
@@ -123,14 +128,19 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                             }
                         }
                     else {
-                        SettingsNavHost(onClickBack = { this.finish() })
-                        // Persian Dictation: the "what's new" guide once, after the wizard if that is shown
-                        androidx.compose.runtime.LaunchedEffect(showWelcomeWizard) {
-                            if (!showWelcomeWizard) showGuideIfPending(fromSettings = true)
-                        }
-                        if (showWelcomeWizard) {
-                            WelcomeWizard(close = { showWelcomeWizard = false },
-                                finish = { showGuideIfPending(fromSettings = false); this.finish() })
+                        if (onboardingPages.isNotEmpty()) {
+                            OnboardingScreen(
+                                pages = onboardingPages.map { OnboardingPlan.Page.valueOf(it) },
+                                spellCheckable = rememberSpellCheckable(),
+                                showRenamed = GuideState.reason(prefs) == GuideState.REASON_UPDATE,
+                                onFeaturesSeen = { GuideState.onGuideShown(prefs) },
+                                onLeave = { onboardingPages = arrayListOf() },
+                                onFinish = { this.finish() },
+                            )
+                        } else
+                            SettingsNavHost(onClickBack = { this.finish() })
+                        if (onboardingPages.isNotEmpty()) {
+                            // no crash report dialog over the onboarding
                         } else if (crashReports.isNotEmpty()) {
                             val ctx = LocalContext.current
                             ConfirmationDialog(
@@ -172,12 +182,6 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
         }
 
         enableEdgeToEdge()
-    }
-
-    /** Persian Dictation: opens the guide if it is pending (once after an update or a fresh install). */
-    private fun showGuideIfPending(fromSettings: Boolean) {
-        if (helium314.keyboard.latin.guide.GuideState.shouldShowGuide(prefs))
-            GuideActivity.start(this, fromSettings)
     }
 
     override fun onStart() {

@@ -33,7 +33,7 @@
     <string name="pd_guide_title">Keyboard guide</string>
     <string name="pd_guide_summary">What is new and how to use it</string>
     <string name="pd_guide_renamed">Persian Dictation is now called Parnevis.</string>
-    <string name="pd_guide_voice_title">Voice typing is still here</string>
+    <string name="pd_guide_voice_title">Voice typing in one tap</string>
     <string name="pd_guide_voice_body">To type by voice, tap the mic at the top corner of the keyboard.</string>
     <string name="pd_guide_swipe_title">Swipe typing</string>
     <string name="pd_guide_swipe_body">Slide your finger across the letters of a word without lifting it. Swipe typing works without any download.</string>
@@ -48,4 +48,32 @@
     <string name="pd_guide_spell">Set up spell checking</string>
     <string name="pd_guide_coach">Tap here to type by voice</string>
     <string name="pd_guide_chip">What is new in Parnevis</string>
+    <string name="pd_onb_welcome_title">Welcome to Parnevis</string>
+    <string name="pd_onb_welcome_body">A Persian keyboard with voice typing, swipe typing and Persian spell checking. Setting it up takes less than a minute.</string>
+    <string name="pd_onb_welcome_voice">Voice typing</string>
+    <string name="pd_onb_welcome_swipe">Swipe typing</string>
+    <string name="pd_onb_welcome_spell">Persian spell checking</string>
+    <string name="pd_onb_start">Start</string>
+    <string name="pd_onb_later">Later</string>
+    <string name="pd_onb_step">Step %1$s of %2$s</string>
+    <string name="pd_onb_enable_title">Turn on Parnevis</string>
+    <string name="pd_onb_enable_body">Android only offers the keyboards you have turned on. In the list that opens, turn on the switch next to “Parnevis”. Android shows the same warning for every keyboard.</string>
+    <string name="pd_onb_enable_action">Open the keyboard list</string>
+    <string name="pd_onb_enable_list">Keyboards</string>
+    <string name="pd_onb_select_title">Choose Parnevis</string>
+    <string name="pd_onb_select_body">So that Parnevis opens when you type, make it the phone\'s keyboard: in the window that opens, tap “Parnevis”.</string>
+    <string name="pd_onb_select_action">Choose keyboard</string>
+    <string name="pd_onb_select_sheet">Choose input method</string>
+    <string name="pd_onb_spell_title">Turn on Persian spell checking</string>
+    <string name="pd_onb_spell_body">Android\'s default spell checker underlines every Persian word in red. On the screen that opens, tap “Default spell checker” and choose “Parnevis Spell Checker”.</string>
+    <string name="pd_onb_spell_setting">Default spell checker</string>
+    <string name="pd_onb_spell_sample" translatable="false">امروز هوا خیلی خوپ است</string>
+    <string name="pd_onb_spell_sample_wrong" translatable="false">خوپ</string>
+    <string name="pd_guide_lang_title">Persian, English and symbols</string>
+    <string name="pd_guide_lang_body">Switch between Persian and English with the globe key. @ and other symbols are on the symbols page; its key is at the bottom corner of the keyboard.</string>
+    <string name="pd_guide_lang_bubble">Persian ⇄ English</string>
+    <string name="pd_onb_enable_retry">Parnevis is not on yet. Open the list again and turn on the switch next to “Parnevis”.</string>
+    <string name="pd_onb_select_retry">Parnevis is not chosen yet. Tap “Choose keyboard” again and choose “Parnevis”.</string>
+    <string name="pd_onb_spell_retry">The Parnevis spell checker is not the default yet. If you don\'t want it, tap “Not now”.</string>
+    <string name="pd_onb_try">Try Parnevis here</string>
 </resources>

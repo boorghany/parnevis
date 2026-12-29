@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emoji voor fysiek toetsenbord"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Emoji-palet weergeven bij fysieke Alt-toets</string>
     <string name="button_default">"Standaard"</string>
-    <string name="setup_welcome_title">Welkom bij %s</string>
-    <string name="setup_welcome_additional_description">met Typen met gebaren</string>
-    <string name="setup_start_action">"Aan de slag"</string>
-    <string name="setup_steps_title">%s instellen</string>
-    <string name="setup_step1_title">%s inschakelen</string>
-    <string name="setup_step1_instruction">Selecteer %s in de instellingen bij \'Talen &amp; invoer\'. De app kan dan worden uitgevoerd op dit apparaat.</string>
-    <string name="setup_step1_action">"Inschakelen in \'Instellingen\'"</string>
-    <string name="setup_step2_title">Overschakelen naar %s</string>
-    <string name="setup_step2_instruction">Selecteer vervolgens %s als actieve methode voor tekstinvoer.</string>
-    <string name="setup_step2_action">"Schakelen tussen invoermethoden"</string>
-    <string name="setup_step3_title">Gefeliciteerd, je kunt nu aan de slag!</string>
-    <string name="setup_step3_instruction">Je kunt nu in al je favoriete apps typen met %s.</string>
-    <string name="setup_finish_action">"Voltooid"</string>
     <string name="show_setup_wizard_icon">"App-pictogram weergeven"</string>
     <string name="show_setup_wizard_icon_summary">"App-pictogram weergeven in het opstartprogramma"</string>
     <string name="dictionary_category_title">Aanvullende woordenboeken</string>
@@ -140,7 +127,6 @@
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Zand</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Violet</string>
     <string name="prefs_narrow_key_gaps">Smalle toetsruimte</string>
-    <string name="setup_step3_action">Het toetsenbord configureren</string>
     <string name="split_spacer_scale">Scheidingsruimte</string>
     <string name="language_switch_key_switch_both">Beide</string>
     <string name="add_to_personal_dictionary">Woorden toevoegen aan persoonlijk woordenboek</string>

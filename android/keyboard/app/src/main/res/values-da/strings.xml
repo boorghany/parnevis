@@ -64,19 +64,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Emoji på fysisk tastatur"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">Alt-tast på fysisk tastatur viser emoji-paletten</string>
     <string name="button_default">"Standard"</string>
-    <string name="setup_welcome_title">Velkommen til%s</string>
-    <string name="setup_welcome_additional_description">"med glidende indtastning"</string>
-    <string name="setup_start_action">Kom i gang</string>
-    <string name="setup_steps_title">%s konfigureres</string>
-    <string name="setup_step1_title">Aktivér%s</string>
-    <string name="setup_step1_instruction">Markér \"%s\" i dine indstillinger for sprog og indtastning. Dermed får appen tilladelse til at køre på din enhed.</string>
-    <string name="setup_step1_action">"Aktivér i Indstillinger"</string>
-    <string name="setup_step2_title">Skift til%s</string>
-    <string name="setup_step2_instruction">Vælg derefter \"%s\" som din aktive tekstinputmetode.</string>
-    <string name="setup_step2_action">Skift inputmetode</string>
-    <string name="setup_step3_title">Tillykke, du er klar!</string>
-    <string name="setup_step3_instruction">Nu kan du skrive i alle dine favoritapps med %s.</string>
-    <string name="setup_finish_action">"Afslut"</string>
     <string name="show_setup_wizard_icon">"Vis appikon"</string>
     <string name="show_setup_wizard_icon_summary">Vis applikationsikon i launcheren</string>
     <string name="dictionary_category_title">"Ekstra ordbøger"</string>
@@ -204,7 +191,6 @@
     <string name="prefs_bottom_padding_scale">Skala for padding i bunden</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funktionelle taster (symboler)</string>
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Funktionelle taster (flere symboler)</string>
-    <string name="setup_step3_action">Konfigurer tastaturet</string>
     <string name="user_dict_add_word_button">Tilføj et ord</string>
     <string name="theme_style">Stil</string>
     <string name="theme_colors_night">Farver (nat)</string>

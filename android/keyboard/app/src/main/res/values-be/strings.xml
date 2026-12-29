@@ -65,19 +65,6 @@
     <string name="prefs_enable_emoji_alt_physical_key">"Эмодзі для фізічнай клавіятуры"</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">"Фізічная клавіша Alt паказвае ўсе даступныя эмодзі"</string>
     <string name="button_default">"Па змаўчанні"</string>
-    <string name="setup_welcome_title">Вітаем ў %s</string>
-    <string name="setup_welcome_additional_description">з ўводам жэстамі</string>
-    <string name="setup_start_action">Пачаць працу</string>
-    <string name="setup_steps_title">Наладка %s</string>
-    <string name="setup_step1_title">Ўключыць %s</string>
-    <string name="setup_step1_instruction">Праверце праграму \"%s\" ў сваіх наладах «Мова і ўвод». Гэта дазволіць ёй працаваць на вашай прыладзе.</string>
-    <string name="setup_step1_action">Ўключыць ў наладах</string>
-    <string name="setup_step2_title">Пераключыцца на %s</string>
-    <string name="setup_step2_instruction">Выберыце «%s» бягучым метадам ўводу.</string>
-    <string name="setup_step2_action">Змена спосабаў ўводу</string>
-    <string name="setup_step3_title">Ўсё гатова!</string>
-    <string name="setup_step3_instruction">Цяпер вы можаце пісаць ва ўсіх вашых любімых праграмах з дапамогай %s.</string>
-    <string name="setup_finish_action">"Гатова"</string>
     <string name="show_setup_wizard_icon">"Паказаць значок прыкладання"</string>
     <string name="show_setup_wizard_icon_summary">Паказаць значок праграмы ў панэлi запуску</string>
     <string name="dictionary_category_title">"Дадатковыя слоўнікі"</string>
@@ -271,7 +258,6 @@
     <string name="all_colors">Паказваць ўсе колеры</string>
     <string name="select_color_suggestion">Тэкст паласы прапаноў</string>
     <string name="space_swipe_move_cursor_entry">Перамяшчэнне курсора</string>
-    <string name="setup_step3_action">Наладка клавіятуры</string>
     <string name="dictionary_settings_category">Слоўнікі</string>
     <string name="internal_dictionary_summary">Ўнутраны асноўны слоўнік</string>
     <string name="add_dictionary">Абярыце для дадання слоўніка. Слоўнікі ў фармаце .dict можна скачаць %s.</string>
