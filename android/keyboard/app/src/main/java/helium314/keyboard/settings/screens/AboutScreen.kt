@@ -71,7 +71,7 @@ fun AboutScreen(
 }
 
 fun createAboutSettings(context: Context) = listOf(
-    Setting(context, SettingsWithoutKey.APP, R.string.english_ime_name, R.string.app_slogan) {
+    Setting(context, SettingsWithoutKey.APP, R.string.pd_app_name, R.string.app_slogan) // Persian Dictation: Parnevis {
         Preference(
             name = it.title,
             description = it.description,

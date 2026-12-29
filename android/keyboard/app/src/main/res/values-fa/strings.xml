@@ -64,10 +64,10 @@
     <string name="prefs_enable_emoji_alt_physical_key">ایموجی برای صفحه‌کلید فیزیکی</string>
     <string name="prefs_enable_emoji_alt_physical_key_summary">کلید فیزیکی Alt پالت ایموجی‌ها را نمایش می‌دهد</string>
     <string name="button_default">"پیش‌فرض"</string>
-    <string name="setup_welcome_title">به کیبورد فارسی خوش آمدید</string>
+    <string name="setup_welcome_title">به پَرنویس خوش آمدید</string>
     <string name="setup_welcome_additional_description">همراه با تایپ اشاره‌ای</string>
     <string name="setup_start_action">شروع</string>
-    <string name="setup_steps_title">راه‌اندازی کیبورد فارسی</string>
+    <string name="setup_steps_title">راه‌اندازی پَرنویس</string>
     <string name="setup_step1_title">فعال کردن کیبورد</string>
     <string name="setup_step1_instruction">در صفحه‌ای که باز می‌شود، کلید کنار «%s» را روشن کنید.</string>
     <string name="setup_step1_action">باز کردن تنظیمات</string>
@@ -95,10 +95,10 @@
     <string name="enable_clipboard_history">فعال‌سازی تاریخچه کلیپ‌بورد</string>
     <string name="select_input_method">"انتخاب روش ورودی"</string>
     <string name="settings_category_clipboard_history">تاریخچه کلیپ‌بورد</string>
-    <string name="spell_checker_service_name">غلط‌گیر املایی کیبورد فارسی</string>
-    <string name="android_spell_checker_settings">تنظیمات غلط‌گیر املایی کیبورد فارسی</string>
+    <string name="spell_checker_service_name">غلط‌یاب پَرنویس</string>
+    <string name="android_spell_checker_settings">تنظیمات غلط‌یاب پَرنویس</string>
     <string name="show_emoji_key">کلید ایموجی</string>
-    <string name="ime_settings">تنظیمات کیبورد فارسی</string>
+    <string name="ime_settings">تنظیمات پَرنویس</string>
     <string name="settings_category_additional_keys">کلیدهای بیشتر</string>
     <string name="settings_category_experimental">آزمایشی</string>
     <string name="settings_category_miscellaneous">متفرقه</string>

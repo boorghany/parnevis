@@ -86,7 +86,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "PersianKeyboard-${defaultConfig.versionName}-build${defaultConfig.versionCode}-${variant.buildType}.apk"
+                    output.outputFileName = "Parnevis-${defaultConfig.versionName}-build${defaultConfig.versionCode}-${variant.buildType}.apk"
                 }
             }
         }

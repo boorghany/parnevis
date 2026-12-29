@@ -1,4 +1,8 @@
 # HeliBoard
+
+> Persian Dictation: this fork's product name is **Parnevis** (Persian «پَرنویس», with the fatha). Only the
+> displayed name changed (app, keyboard and spell-checker labels, settings title, APK file name); the applicationId
+> `ir.boorghany.persiandictation`, the signing key, packages and class names stay, so updates install over the old app.
 HeliBoard is a privacy-conscious and customizable open-source keyboard, based on AOSP / OpenBoard.
 Does not use internet permission, and thus is 100% offline.
 

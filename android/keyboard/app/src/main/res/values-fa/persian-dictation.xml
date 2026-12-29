@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Persian Dictation: our strings in Persian. -->
 <resources>
-    <string name="english_ime_name">کیبورد فارسی (پیش‌نمایش)</string>
+    <string name="pd_app_name">پَرنویس</string>
+    <string name="english_ime_name">پَرنویس (پیش‌نمایش)</string>
     <string name="pd_swipe_enable">دانلود کتابخانه تایپ اشاره‌ای گوگل</string>
     <string name="pd_swipe_enable_summary">پس از اجازه شما، یک فایل حدود ۱ مگابایتی برای این قابلیت دانلود می‌شود.</string>
     <string name="pd_swipe_consent">موتور تایپ اشاره‌ای گوگل به یک فایل کمکی از گوگل نیاز دارد که نمی‌توان آن را داخل برنامه گذاشت. موتور داخلی به این فایل نیازی ندارد. با اجازه شما، این فایل (حدود ۱ مگابایت) از GitHub دانلود می‌شود و پیش از نصب، درستی آن بررسی می‌شود. سپس تنظیمات دوباره باز می‌شود.</string>
@@ -13,18 +14,18 @@
     <string name="pd_swipe_engine_google">گوگل</string>
     <string name="pd_swipe_engine_google_missing">گوگل (کتابخانه آن نصب نشده است و تا زمان نصب، موتور داخلی به کار می‌رود)</string>
     <string name="pd_spell_title">بررسی املای فارسی</string>
-    <string name="pd_spell_why">غلط‌گیر پیش‌فرض اندروید (معمولاً غلط‌گیر Gboard) زیر همه کلمه‌های فارسی خط قرمز می‌کشد. برای بررسی درست املای فارسی، غلط‌گیر این کیبورد را پیش‌فرض کنید.</string>
-    <string name="pd_spell_how">در صفحه‌ای که باز می‌شود، گزینه «غلط‌گیر پیش‌فرض» را بزنید و «%s» را انتخاب کنید. اندروید برای هر غلط‌گیری که ساخت گوگل نباشد همین هشدار را نشان می‌دهد و می‌توانید آن را تأیید کنید.</string>
-    <string name="pd_spell_open">باز کردن تنظیمات غلط‌گیر</string>
+    <string name="pd_spell_why">غلط‌یاب پیش‌فرض اندروید (معمولاً غلط‌یاب Gboard) زیر همه کلمه‌های فارسی خط قرمز می‌کشد. برای بررسی درست املای فارسی، غلط‌یاب پَرنویس را پیش‌فرض کنید.</string>
+    <string name="pd_spell_how">در صفحه‌ای که باز می‌شود، گزینه «غلط‌گیر پیش‌فرض» (در برخی گوشی‌ها «غلط‌یاب پیش‌فرض») را بزنید و «%s» را انتخاب کنید. اندروید برای هر غلط‌یابی که ساخت گوگل نباشد همین هشدار را نشان می‌دهد و می‌توانید آن را تأیید کنید.</string>
+    <string name="pd_spell_open">باز کردن تنظیمات غلط‌یاب</string>
     <string name="pd_spell_did_it">انجام دادم</string>
     <string name="pd_spell_skip">فعلاً نه</string>
-    <string name="pd_spell_reminder">زیر کلمه‌های فارسی خط قرمز کشیده می‌شود، زیرا غلط‌گیر دیگری پیش‌فرض است. غلط‌گیر این کیبورد را پیش‌فرض کنید.</string>
+    <string name="pd_spell_reminder">زیر کلمه‌های فارسی خط قرمز کشیده می‌شود، زیرا غلط‌یاب دیگری پیش‌فرض است. غلط‌یاب پَرنویس را پیش‌فرض کنید.</string>
     <string name="pd_spell_dismiss">بستن</string>
     <string name="pd_font_licence_title">قلم وزیرمتن</string>
     <string name="pd_font_licence_summary">مجوز SIL Open Font License 1.1</string>
     <string name="pd_custom_font_summary">به‌طور پیش‌فرض از قلم وزیرمتن استفاده می‌شود.</string>
     <string name="pd_font_reset">بازگرداندن قلم پیش‌فرض</string>
-    <string name="app_slogan">تایپ فارسی با دیکته صوتی</string>
+    <string name="app_slogan">پَرنویس: کیبورد هوشمند فارسی با تایپ صوتی</string>
     <string name="pd_license_summary">این برنامه بر پایه HeliBoard ساخته شده و تحت مجوز GPL-3.0 منتشر می‌شود.</string>
     <string name="pd_source_link">کد منبع در GitHub</string>
 </resources>

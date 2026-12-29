@@ -113,7 +113,7 @@ fun WelcomeWizard(
     val titleColor = Color(ContextCompat.getColor(ctx, R.color.setup_text_title))
     // Persian Dictation: text on the filled primary button and the current step's circle
     val onTitleColor = if (titleColor.luminance() > 0.4f) Color(0xFF202124) else Color.White
-    val appName = stringResource(ctx.applicationInfo.labelRes)
+    val appName = stringResource(R.string.pd_app_name) // Persian Dictation: the product name, without "(preview)"
     // Persian Dictation: a smaller title (headlineMedium, was displayMedium); only the title is centred
     @Composable fun bigText() {
         val resource = if (step == 0) R.string.setup_welcome_title else R.string.setup_steps_title
