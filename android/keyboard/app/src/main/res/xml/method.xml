@@ -372,13 +372,14 @@
         android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:ewe,AsciiCapable,EmojiCapable"
         android:isAsciiCapable="true"
     />
+    <!-- Persian Dictation: Gboard-like Persian symbols page (symbols_farsi: @ # ﷼ _ & - + ( ) ، / « » : ؛ ! ؟) -->
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_generic"
         android:subtypeId="0xbe66c254"
         android:imeSubtypeLocale="fa"
         android:languageTag="fa"
         android:imeSubtypeMode="keyboard"
-        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:farsi|SYMBOLS:symbols_arabic,NoShiftKey,EmojiCapable"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:farsi|SYMBOLS:symbols_farsi,NoShiftKey,EmojiCapable"
         android:isAsciiCapable="false"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"

@@ -107,7 +107,13 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         if (element.isAlphaOrSymbol && params.mId.numberRowEnabled) {
             val newLabelFlags = defaultLabelFlags or
                     if (Settings.getValues().mShowNumberRowHints) 0 else Key.LABEL_FLAGS_DISABLE_HINT_LABEL
-            baseKeys.add(0, numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = newLabelFlags) })
+            val row = numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = newLabelFlags) }
+            // Persian Dictation: like Gboard, on the symbols page the number row replaces the first symbols row (whose
+            // symbols move to the digits' long press) instead of being added above it
+            if (element == KeyboardElement.SYMBOLS && baseKeys.isNotEmpty()) {
+                row.forEachIndexed { i, key -> key.popup.symbol = baseKeys[0].getOrNull(i)?.label }
+                baseKeys[0] = row
+            } else baseKeys.add(0, row)
         }
         if (!params.mAllowRedundantPopupKeys)
             params.baseKeys = baseKeys.flatMap { row -> row.map { it.toKeyParams(params) } }

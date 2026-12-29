@@ -708,6 +708,15 @@ private object AppUpgrade {
                 prefs.edit { remove("emoji_recent_keys")  }
             }
         }
+        // Persian Dictation 2.0.0 (build 33): the Persian subtype's symbols page is the Gboard-like symbols_farsi
+        if (oldVersion < 33) {
+            val old = "MAIN:farsi|SYMBOLS:symbols_arabic"
+            val new = "MAIN:farsi|SYMBOLS:symbols_farsi"
+            for (key in listOf(Settings.PREF_ENABLED_SUBTYPES, Settings.PREF_SELECTED_SUBTYPE, Settings.PREF_ADDITIONAL_SUBTYPES)) {
+                val value = prefs.getString(key, null) ?: continue
+                if (value.contains(old)) prefs.edit { putString(key, value.replace(old, new)) }
+            }
+        }
         upgradeToolbarPrefs(prefs)
         LayoutUtilsCustom.onLayoutFileChanged() // just to be sure
         prefs.edit { putInt(Settings.PREF_VERSION_CODE, BuildConfig.VERSION_CODE) }
