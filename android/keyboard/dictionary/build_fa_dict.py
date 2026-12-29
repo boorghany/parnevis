@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Persian word list (AOSP "combined" format) from two corpora, for dicttool to compile.
 
-Usage: build_fa_dict.py LEIPZIG.combined SUBS_PREFIX OUT.combined
+Usage: build_fa_dict.py LEIPZIG.combined SUBS_PREFIX OUT.combined [REVIEW.tsv]
 
 - LEIPZIG.combined: main_fa_IR__experimental.combined from codeberg.org/Helium314/aosp-dictionaries (formal written
   Persian: news, Wikipedia and web text from the Leipzig corpora; CC BY 4.0). Its f is log(count) scaled to 15..254.
@@ -9,8 +9,9 @@ Usage: build_fa_dict.py LEIPZIG.combined SUBS_PREFIX OUT.combined
 
 Each word's probability is a mix of the two (SUBS_WEIGHT for the subtitles), so both «می‌دانم» and «می‌دونم» are
 words, ranked by how often people actually use them. Words seen only once or twice in the formal corpus and never in
-the subtitles (mostly typos and fragments) are left out, so swipe and autocorrect stop choosing them. The same word
-written without its ZWNJ («میدونم», «کتابها») gives most of its weight to the ZWNJ form when that form is common too.
+the subtitles (mostly typos and fragments) are left out, so swipe and autocorrect stop choosing them. Where the
+Academy's orthography writes a half-space (verb prefix می/نمی, plural ها, comparative تر/ترین, suffixes after a final
+silent ه, prefix بی), the joined spelling («میدونم», «کتابها») is replaced by the attested half-space spelling.
 f is log(probability) scaled to 15..254, as upstream does (values below 15 are reserved).
 """
 import math
@@ -26,8 +27,7 @@ GLUED_MIN_LENGTH = 8           # a subtitles-only word this long that splits int
 GLUED_PART_COUNT = 300         # ... where common = seen this often in the subtitles
 MAX_SEGMENT = 13               # letters between ZWNJs; longer runs are words glued without spaces
 MIN_LEIPZIG_F = 26             # f 15 = seen once in the formal corpus, 26 = twice
-ZWNJ_MERGE_SHARE = 0.9         # share of the no-ZWNJ spelling's weight moved to the ZWNJ spelling
-ZWNJ_MERGE_MIN_RATIO = 0.1     # ... only if the ZWNJ spelling is at least this common relative to it
+ZWNJ_MIN_RATIO = 0.05          # a ZWNJ spelling replaces the joined one if it is at least this common relative to it
 BIGRAM_HEADS = 80_000          # words that get next-word data from the subtitles
 BIGRAMS_PER_WORD = 5
 MIN_BIGRAM_COUNT = 5
@@ -45,7 +45,34 @@ PREFIXES = ("نمی", "می")
 OFFENSIVE_STEMS = ("کیر", "جنده", "کسکش", "کس‌کش", "کسخل", "کس‌خل", "کسشر", "کس‌شر", "کصکش", "جاکش", "گاییدم",
                    "گاییدی", "گایید", "بگای", "میگام", "می‌گام", "حرومزاد", "حرامزاد", "لاشی", "تخمی", "کونی",
                    "کون‌کش", "ممه", "پفیوز", "قرمساق", "دیوث", "سگ‌پدر", "پدرسگ", "مادرجنده", "خارکسه", "خارکصه")
-SUFFIXES = ("هایشان", "هایتان", "هایمان", "هاشون", "هاتون", "هامون", "هایی", "های", "ها", "ترین", "تر")
+# Where the Academy's orthography (دستور خط فارسی) writes a half-space, the joined spelling is replaced by the
+# half-space one, when the corpora attest it (so «میز» never becomes «می‌ز», nor «دختر» «دخ‌تر»).
+VERB_PREFIXES = ("نمی", "می")                    # می‌دونم، نمی‌خوام
+PLURAL_SUFFIXES = ("هایشان", "هایتان", "هایمان", "هاشون", "هاتون", "هامون", "هاشو", "هامو", "هاتو", "هایی",
+                   "هاش", "هام", "هات", "های", "هارو", "هاشم", "ها")        # کتاب‌ها، حرف‌هاتون
+COMPARATIVE_SUFFIXES = ("ترین", "تری", "تر")      # سخت‌تر، سخت‌ترین
+# joined by the Academy's rules or fused long ago: left as they are
+COMPARATIVE_FUSED = ("بهتر", "بیشتر", "کمتر", "مهتر", "کهتر", "پیشتر", "بیش‌تر", "کم‌تر")
+AFTER_SILENT_HE = ("هایی", "های", "ها", "ایی", "اید", "ایم", "اند", "اش", "ام", "ات", "ای",
+                   "مون", "تون", "شون", "مو", "تو", "شو", "م", "ت", "ش", "ی")   # خونه‌م، خسته‌ام، خانه‌ای
+BI_PREFIX = "بی"                                 # بی‌کار، بی‌خیال
+
+# Hamza and madda: «آ», «أ», «ؤ» and a medial «ئ» are the customary spellings («آقا», «متأسفم», «سؤال», «مسئله»), so
+# they replace the bare spelling the subtitles often use («اقا», «متاسفم», «سوال», «مسیله») when attested at least
+# this share of it. «آ» needs a clear majority, since many short bare words and names are words of their own («الا»,
+# «افت», «اتو», «امین»); «ئ» half, for «قایم», «برایت»; «أ»/«ؤ» little, the subtitles mostly drop them.
+# The other way round, the Academy writes a plain «ه» before the ezafe («سابقه»), so «هٔ/ۀ» are folded into it, and «یی»
+# after a long vowel («جایی», «طباطبایی»): «ائی/وئی» are folded when the «یی» spelling is common too (loanwords keep
+# their «ئ»: «اسرائیل», «سوئیس»). A final «ء» makes a different word («جز», «جزء»): both stay.
+HAMZA_MIN_RATIO = {"آ": 1.5, "ئ": 0.5, "أ": 0.05, "إ": 0.05, "ٱ": 1.5, "ؤ": 0.05}
+YE_FOLD_MIN_RATIO = 0.3
+SHORTCUT_MIN_RATIO = 0.2       # a rarer spelling is offered after a real word reached by the same swipe from this share
+# Letters that have no key of their own on the Persian layout (they are long-press popups) and the half-space: swipe
+# can only follow their base key, so every word containing them is also entered under its "swipe spelling" with a
+# shortcut to the real word.
+SWIPE_SPELLING = str.maketrans({"آ": "ا", "أ": "ا", "إ": "ا", "ٱ": "ا", "ؤ": "و", "ئ": "ی", "ء": None, "\u0654": None,
+                                "ۀ": "ه", "ة": "ه", "ي": "ی", "ك": "ک", ZWNJ: None})
+BARE_LETTERS = str.maketrans({"آ": "ا", "أ": "ا", "إ": "ا", "ٱ": "ا", "ؤ": "و", "ئ": "ی"})
 
 
 def read_leipzig(path):
@@ -100,18 +127,39 @@ def leipzig_slope(leipzig):
     return math.log(2) / (levels[1] - levels[0])
 
 
-def zwnj_form(word):
-    """The standard ZWNJ spelling of a verb prefix or plural/comparative suffix written joined, or None."""
-    for p in PREFIXES:
+def zwnj_candidates(word):
+    """Half-space spellings of a joined word under the rules above (the corpora decide which one is real)."""
+    out = []
+    for p in VERB_PREFIXES:
         if word.startswith(p) and len(word) > len(p) + 1 and word[len(p)] != ZWNJ:
-            return p + ZWNJ + word[len(p):]
-    for s in SUFFIXES:
-        if word.endswith(s) and len(word) > len(s) + 1 and word[-len(s) - 1] != ZWNJ:
-            return word[:-len(s)] + ZWNJ + word[-len(s):]
-    return None
+            out.append(p + ZWNJ + word[len(p):])
+            break
+    if word.startswith(BI_PREFIX) and len(word) > 3 and word[2] != ZWNJ:
+        out.append(BI_PREFIX + ZWNJ + word[2:])
+    for suffixes in (PLURAL_SUFFIXES, COMPARATIVE_SUFFIXES):
+        for suffix in suffixes:
+            stem = word[:-len(suffix)]
+            if word.endswith(suffix) and len(stem) >= 2 and not stem.endswith(ZWNJ):
+                if suffixes is COMPARATIVE_SUFFIXES and any(word.startswith(f) for f in COMPARATIVE_FUSED):
+                    continue
+                out.append(stem + ZWNJ + suffix)
+    # a suffix after a word-final silent ه («خونهم» → «خونه‌م»): the ه then sits inside the word in its medial form
+    for suffix in AFTER_SILENT_HE:
+        stem = word[:-len(suffix)]
+        if word.endswith(suffix) and len(stem) >= 3 and stem.endswith("ه") and not stem.endswith(ZWNJ + "ه"):
+            out.append(stem + ZWNJ + suffix)
+    return out
 
 
 OFFENSIVE_EXCEPTIONS = ("تخمین", "تخمیر", "ممهور", "ممهو")  # ordinary words sharing a stem
+
+
+def without_ezafe_hamza(word):
+    return word.replace("ۀ", "ه").replace("ه\u0654", "ه")
+
+
+def ye_plain(word):
+    return re.sub(r"([او])ئی", r"\1یی", word)
 
 
 def offensive(word):
@@ -141,17 +189,59 @@ def main():
     for w in keep:
         prob[w] = SUBS_WEIGHT * subs.get(w, 0) / sub_total + (1 - SUBS_WEIGHT) * leip_weight.get(w, 0) / leip_total
 
-    alias = {}  # joined spelling -> ZWNJ spelling, for next-word data
-    for w in list(prob):
-        z = zwnj_form(w)
-        if z and z in prob and prob[z] >= ZWNJ_MERGE_MIN_RATIO * prob[w]:
-            moved = prob[w] * ZWNJ_MERGE_SHARE
-            prob[z] += moved
-            prob[w] -= moved
-            alias[w] = z
+    # Half-spaces: a joined spelling gives all its weight to its attested half-space spelling and leaves the
+    # dictionary, so swipe writes the half-space form and autocorrect turns the joined one into it. Two passes, for
+    # words with two boundaries («میکردنها»).
+    alias = {}  # joined spelling -> half-space spelling, for next-word data
+    for _ in range(2):
+        for w in sorted(prob, key=prob.get, reverse=True):
+            if w not in prob:
+                continue
+            best = max((z for z in zwnj_candidates(w) if z in prob and z != w), key=prob.get, default=None)
+            if best and prob[best] >= ZWNJ_MIN_RATIO * prob[w]:
+                prob[best] += prob.pop(w)
+                alias[w] = best
+    for w, z in list(alias.items()):  # follow chains to the final spelling
+        while z in alias:
+            z = alias[z]
+        alias[w] = z
     merged = len(alias)
-    print(f"kept {len(prob):,} words; {merged:,} joined spellings gave their weight to the ZWNJ spelling",
-          file=sys.stderr)
+
+    def merge(src, dst):
+        prob[dst] = prob.get(dst, 0) + prob.pop(src)
+        alias[src] = dst
+
+    folded = 0
+    for w in list(prob):
+        if w in prob and without_ezafe_hamza(w) != w:
+            merge(w, without_ezafe_hamza(w))
+            folded += 1
+    for w in list(prob):
+        y = ye_plain(w)
+        if w in prob and y != w and y in prob and prob[y] >= YE_FOLD_MIN_RATIO * prob[w]:
+            merge(w, y)
+            folded += 1
+    hamza = 0
+    for w in sorted(prob, key=prob.get, reverse=True):
+        if w not in prob:
+            continue
+        bare = w.translate(BARE_LETTERS)
+        if bare == w or bare not in prob:
+            continue
+        need = max(HAMZA_MIN_RATIO[a] for a, b in zip(w, bare) if a != b)
+        if prob[w] >= need * prob[bare]:
+            merge(bare, w)
+            hamza += 1
+    for w, z in list(alias.items()):  # follow chains to the final spelling
+        while z in alias:
+            z = alias[z]
+        alias[w] = z
+    print(f"kept {len(prob):,} words; joined spellings replaced by the half-space one: {merged:,}; "
+          f"«ائی»/«هٔ» folded: {folded:,}; bare spellings replaced by «آ/أ/ؤ/ئ»: {hamza:,}", file=sys.stderr)
+    if len(sys.argv) > 4:  # optional review file: replaced<TAB>kept
+        with open(sys.argv[4], "w", encoding="utf-8") as review:
+            for w, z in sorted(alias.items()):
+                review.write(f"{w}\t{z}\n")
 
     lo, hi = math.log(min(prob.values())), math.log(max(prob.values()))
     freq = {w: max(MIN_F, min(MAX_F, round(MIN_F + (math.log(p) - lo) * (MAX_F - MIN_F) / (hi - lo))))
@@ -188,14 +278,47 @@ def main():
             if b in freq and b not in nexts[a] and len(nexts[a]) < BIGRAMS_PER_WORD + 1:
                 nexts[a][b] = min(255, freq[b] + round((255 - freq[b]) * 0.3))
 
+    # Swipe spellings: each word with a popup letter or a half-space is also reachable by its base-key spelling. If that
+    # spelling is no word of its own it becomes a not_a_word entry with the word's f and a whitelist shortcut (swipe
+    # and autocorrect write the real word); if it is a word, the real word is offered next to it as a shortcut.
+    targets = defaultdict(list)
+    for w in freq:
+        key = w.translate(SWIPE_SPELLING)
+        if key != w and len(key) >= 1:
+            targets[key].append(w)
+    entries = {w: (freq[w], False, []) for w in freq}  # word -> (f, not_a_word, [(shortcut, whitelist)])
+    skeleton_of = {}
+    for key, words in targets.items():
+        words.sort(key=prob.get, reverse=True)
+        if key in entries:
+            extra = [w for w in words if prob[w] >= SHORTCUT_MIN_RATIO * prob[key]][:2]
+            entries[key][2].extend((w, False) for w in extra)
+        else:
+            top = words[0]
+            shortcuts = [(top, True)] + [(w, False) for w in words[1:3] if prob[w] >= SHORTCUT_MIN_RATIO * prob[top]]
+            entries[key] = (freq[top], True, shortcuts)
+            for w in words:
+                skeleton_of.setdefault(w, key)
+    # next-word data also points at the swipe spelling, so context works for swiped words too
+    for a in list(nexts):
+        for b, f in list(nexts[a].items()):
+            if b in skeleton_of and skeleton_of[b] not in nexts[a]:
+                nexts[a][skeleton_of[b]] = f
+
     with open(out_path, "w", encoding="utf-8") as out:
         out.write(f"dictionary=main:fa_ir,locale=fa_IR,description=Persian (formal and colloquial),"
                   f"date={int(time.time())},version=19\n")
-        for w in sorted(freq, key=lambda w: (-freq[w], w)):
-            flag = ",possibly_offensive=true" if offensive(w) else ""
-            out.write(f" word={w},f={freq[w]}{flag}\n")
-            for b, f in sorted(nexts.get(w, {}).items(), key=lambda kv: -kv[1]):
-                out.write(f"  bigram={b},f={f}\n")
+        for w in sorted(entries, key=lambda w: (-entries[w][0], w)):
+            f, not_a_word, shortcuts = entries[w]
+            flags = (",not_a_word=true" if not_a_word else "") + \
+                (",possibly_offensive=true" if offensive(w) or any(offensive(t) for t, _ in shortcuts) else "")
+            out.write(f" word={w},f={f}{flags}\n")
+            for b, bf in sorted(nexts.get(w, {}).items(), key=lambda kv: -kv[1]):
+                out.write(f"  bigram={b},f={bf}\n")
+            for t, whitelist in shortcuts:
+                out.write(f"  shortcut={t},f={'whitelist' if whitelist else 14}\n")
+    print(f"swipe spellings: {sum(1 for e in entries.values() if e[1]):,} new entries, "
+          f"{sum(len(e[2]) for e in entries.values()):,} shortcuts", file=sys.stderr)
     print(f"wrote {len(freq):,} words, {sum(len(v) for v in nexts.values()):,} next-word pairs", file=sys.stderr)
 
 
