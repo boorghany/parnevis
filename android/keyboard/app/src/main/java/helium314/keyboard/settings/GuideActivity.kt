@@ -77,6 +77,11 @@ import helium314.keyboard.latin.utils.prefs
 import kotlinx.coroutines.launch
 
 class GuideActivity : ComponentActivity() {
+    // Parnevis: Persian only
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(helium314.keyboard.latin.common.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         GuideState.onGuideShown(prefs())

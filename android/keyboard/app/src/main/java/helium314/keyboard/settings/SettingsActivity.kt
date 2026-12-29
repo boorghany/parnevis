@@ -64,6 +64,11 @@ import java.util.zip.ZipOutputStream
 //  https://developer.android.com/topic/performance/baselineprofiles/overview
 // todo: consider viewModel, at least for LanguageScreen and ColorsScreen it might help making them less awkward and complicated
 open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPreferenceChangeListener {
+    // Parnevis: Persian only
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(helium314.keyboard.latin.common.AppLanguage.wrap(newBase))
+    }
+
     private val prefs by lazy { this.prefs() }
     val prefChanged = MutableStateFlow(0) // simple counter, as the only relevant information is that something changed
     fun prefChanged() = prefChanged.value++

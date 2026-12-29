@@ -11,6 +11,11 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
 class MicPermissionActivity : Activity() {
+    // Parnevis: Persian only
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(helium314.keyboard.latin.common.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // compat calls: checkSelfPermission/requestPermissions need API 23 (minSdk is 21; below 23 it's granted at install)
