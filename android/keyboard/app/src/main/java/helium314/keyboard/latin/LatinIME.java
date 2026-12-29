@@ -1045,6 +1045,10 @@ public class LatinIME extends InputMethodService implements
             if (hasSuggestionStripView() && currentSettingsValues.mAutoShowToolbar && !tryShowClipboardSuggestion()) {
                 mSuggestionStripView.setToolbarVisibility(true);
             }
+            // Persian Dictation: the guide's coach mark at the mic, or its chip, on the first keyboard openings
+            if (!restarting && hasSuggestionStripView() && !mSuggestionStripView.isShowingExternalView()) {
+                helium314.keyboard.latin.guide.KeyboardHints.INSTANCE.maybeShow(this, mSuggestionStripView);
+            }
         }
 
         mainKeyboardView.setMainDictionaryAvailability(mDictionaryFacilitator.hasAtLeastOneInitializedMainDictionary());
@@ -1479,6 +1483,7 @@ public class LatinIME extends InputMethodService implements
     // completely replace #onCodeInput.
     public void onEvent(@NonNull final Event event) {
         if (KeyCode.VOICE_INPUT == event.getKeyCode()) {
+            helium314.keyboard.latin.guide.GuideState.INSTANCE.onMicUsed(KtxKt.prefs(this)); // Persian Dictation
             if (mDictation.isActive()) mInputLogic.resyncAfterExternalEdit(mLastSelStart, mLastSelEnd);
             mDictation.toggle();
             if (!mDictation.isActive()) mInputLogic.resyncAfterExternalEdit(mLastSelStart, mLastSelEnd);

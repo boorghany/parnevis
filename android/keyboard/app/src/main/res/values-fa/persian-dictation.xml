@@ -28,4 +28,22 @@
     <string name="app_slogan">پَرنویس: کیبورد هوشمند فارسی با تایپ صوتی</string>
     <string name="pd_license_summary">این برنامه بر پایه HeliBoard ساخته شده و تحت مجوز GPL-3.0 منتشر می‌شود.</string>
     <string name="pd_source_link">کد منبع در GitHub</string>
+    <string name="pd_guide_title">راهنمای کیبورد</string>
+    <string name="pd_guide_summary">تازه‌ها و روش استفاده</string>
+    <string name="pd_guide_renamed">تایپ صوتی فارسی حالا پَرنویس نام دارد.</string>
+    <string name="pd_guide_voice_title">تایپ صوتی سر جای خود است</string>
+    <string name="pd_guide_voice_body">برای تایپ صوتی، دکمه میکروفون را در گوشه بالای کیبورد بزنید.</string>
+    <string name="pd_guide_swipe_title">تایپ اشاره‌ای</string>
+    <string name="pd_guide_swipe_body">انگشت خود را بدون برداشتن، روی حروف کلمه بکشید. تایپ اشاره‌ای بدون نیاز به دانلود کار می‌کند.</string>
+    <string name="pd_guide_suggest_title">پیشنهادهای هوشمند فارسی</string>
+    <string name="pd_guide_suggest_body">کلمه‌های محاوره‌ای هم پیشنهاد می‌شوند و نیم‌فاصله، آ و همزه درست نوشته می‌شوند. کلمه بعدی هم پیشنهاد می‌شود. متن یا شماره‌ای که کپی کنید، بالای کیبورد برای چسباندن آماده است.</string>
+    <string name="pd_guide_done_title">همه چیز آماده است</string>
+    <string name="pd_guide_done_body">زبان‌ها، ظاهر و تایپ اشاره‌ای در تنظیمات پَرنویس هستند. این راهنما در تنظیمات › درباره همیشه در دسترس است.</string>
+    <string name="pd_guide_next">بعدی</string>
+    <string name="pd_guide_skip">رد کردن</string>
+    <string name="pd_guide_finish">شروع نوشتن</string>
+    <string name="pd_guide_open_settings">باز کردن تنظیمات</string>
+    <string name="pd_guide_spell">راه‌اندازی غلط‌یاب</string>
+    <string name="pd_guide_coach">برای تایپ صوتی اینجا را بزنید</string>
+    <string name="pd_guide_chip">تازه‌های پَرنویس</string>
 </resources>

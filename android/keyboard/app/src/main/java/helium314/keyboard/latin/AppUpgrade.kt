@@ -55,8 +55,12 @@ import kotlin.collections.set
 fun checkVersionUpgrade(context: Context) {
     val prefs = context.prefs()
     val oldVersion = prefs.getInt(Settings.PREF_VERSION_CODE, 0)
-    if (oldVersion != BuildConfig.VERSION_CODE)
+    if (oldVersion != BuildConfig.VERSION_CODE) {
+        // Persian Dictation: the "what's new" guide once after an update or a fresh install
+        helium314.keyboard.latin.guide.GuideState.onVersionChange(prefs, oldVersion, BuildConfig.VERSION_CODE,
+            oldVersion == 0 && helium314.keyboard.latin.guide.GuideState.hadVoiceOnlyApp(context))
         AppUpgrade.onUpgrade(context)
+    }
 }
 
 fun transferOldPinnedClips(context: Context) {

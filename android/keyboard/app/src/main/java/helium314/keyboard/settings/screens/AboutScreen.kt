@@ -55,6 +55,7 @@ fun AboutScreen(
     val items = listOfNotNull(
         SettingsWithoutKey.APP,
         SettingsWithoutKey.VERSION,
+        SettingsWithoutKey.GUIDE, // Persian Dictation
         SettingsWithoutKey.LICENSE,
         SettingsWithoutKey.FONT_LICENCE,
         SettingsWithoutKey.GITHUB,
@@ -96,6 +97,16 @@ fun createAboutSettings(context: Context) = listOf(
                 Toast.makeText(ctx, R.string.prefs_debug_settings_enabled, Toast.LENGTH_LONG).show()
             },
             icon = R.drawable.ic_settings_about_version
+        )
+    },
+    // Persian Dictation: the "what's new" guide, any time
+    Setting(context, SettingsWithoutKey.GUIDE, R.string.pd_guide_title, R.string.pd_guide_summary) {
+        val ctx = LocalContext.current
+        Preference(
+            name = it.title,
+            description = it.description,
+            onClick = { helium314.keyboard.settings.GuideActivity.start(ctx, fromSettings = true) },
+            icon = R.drawable.ic_settings_about
         )
     },
     Setting(context, SettingsWithoutKey.LICENSE, R.string.license, R.string.pd_license_summary) { // Persian Dictation: summary

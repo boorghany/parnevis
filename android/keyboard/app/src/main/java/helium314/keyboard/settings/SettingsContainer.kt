@@ -73,6 +73,7 @@ object SettingsWithoutKey {
     const val VERSION = "version"
     const val LICENSE = "license"
     const val FONT_LICENCE = "font_licence" // Persian Dictation
+    const val GUIDE = "pd_guide" // Persian Dictation: opens the "what's new" guide
     const val HIDDEN_FEATURES = "hidden_features"
     const val GITHUB = "github"
     const val GITHUB_WIKI = "github_wiki"

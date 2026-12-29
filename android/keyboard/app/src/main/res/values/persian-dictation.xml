@@ -30,4 +30,22 @@
     <string name="app_slogan">Parnevis: smart Persian keyboard with voice typing</string>
     <string name="pd_license_summary">Based on HeliBoard, published under the GPL-3.0 licence.</string>
     <string name="pd_source_link">Source code on GitHub</string>
+    <string name="pd_guide_title">Keyboard guide</string>
+    <string name="pd_guide_summary">What is new and how to use it</string>
+    <string name="pd_guide_renamed">Persian Dictation is now called Parnevis.</string>
+    <string name="pd_guide_voice_title">Voice typing is still here</string>
+    <string name="pd_guide_voice_body">To type by voice, tap the mic at the top corner of the keyboard.</string>
+    <string name="pd_guide_swipe_title">Swipe typing</string>
+    <string name="pd_guide_swipe_body">Slide your finger across the letters of a word without lifting it. Swipe typing works without any download.</string>
+    <string name="pd_guide_suggest_title">Smart Persian suggestions</string>
+    <string name="pd_guide_suggest_body">Suggestions include colloquial words and use the half-space, آ and hamza correctly; the next word is suggested too. Text or a number you copy appears above the keyboard, ready to paste.</string>
+    <string name="pd_guide_done_title">All set</string>
+    <string name="pd_guide_done_body">Languages, appearance and swipe typing are in the Parnevis settings. This guide stays available in Settings › About.</string>
+    <string name="pd_guide_next">Next</string>
+    <string name="pd_guide_skip">Skip</string>
+    <string name="pd_guide_finish">Start typing</string>
+    <string name="pd_guide_open_settings">Open settings</string>
+    <string name="pd_guide_spell">Set up spell checking</string>
+    <string name="pd_guide_coach">Tap here to type by voice</string>
+    <string name="pd_guide_chip">What is new in Parnevis</string>
 </resources>

@@ -516,6 +516,27 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             }
     }
 
+    /** Persian Dictation: whether a clipboard (or other external) suggestion is shown. */
+    fun isShowingExternalView() = isExternalSuggestionVisible
+
+    /** Persian Dictation: the pinned mic key, if it is on screen (the guide's coach mark points at it). */
+    fun visiblePinnedVoiceKey(): View? =
+        pinnedKeys.findViewWithTag<View>(ToolbarKey.VOICE)?.takeIf { it.isVisible && Settings.getValues().mShowsVoiceInputKey }
+
+    /** Persian Dictation: a few pulses of the pinned mic key, with the coach mark. */
+    fun pulseVoiceKey() {
+        val mic = visiblePinnedVoiceKey() ?: return
+        android.animation.ObjectAnimator.ofPropertyValuesHolder(mic,
+            android.animation.PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.3f, 1f),
+            android.animation.PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.3f, 1f),
+        ).apply {
+            duration = 700
+            repeatCount = 3
+            startDelay = 300
+            start()
+        }
+    }
+
     fun updateVoiceKey() {
         val show = Settings.getValues().mShowsVoiceInputKey
         toolbar.findViewWithTag<View>(ToolbarKey.VOICE)?.isVisible = show

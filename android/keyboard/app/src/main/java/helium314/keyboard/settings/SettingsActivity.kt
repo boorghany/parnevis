@@ -119,8 +119,13 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                         }
                     else {
                         SettingsNavHost(onClickBack = { this.finish() })
+                        // Persian Dictation: the "what's new" guide once, after the wizard if that is shown
+                        androidx.compose.runtime.LaunchedEffect(showWelcomeWizard) {
+                            if (!showWelcomeWizard) showGuideIfPending(fromSettings = true)
+                        }
                         if (showWelcomeWizard) {
-                            WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
+                            WelcomeWizard(close = { showWelcomeWizard = false },
+                                finish = { showGuideIfPending(fromSettings = false); this.finish() })
                         } else if (crashReports.isNotEmpty()) {
                             val ctx = LocalContext.current
                             ConfirmationDialog(
@@ -162,6 +167,12 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
         }
 
         enableEdgeToEdge()
+    }
+
+    /** Persian Dictation: opens the guide if it is pending (once after an update or a fresh install). */
+    private fun showGuideIfPending(fromSettings: Boolean) {
+        if (helium314.keyboard.latin.guide.GuideState.shouldShowGuide(prefs))
+            GuideActivity.start(this, fromSettings)
     }
 
     override fun onStart() {

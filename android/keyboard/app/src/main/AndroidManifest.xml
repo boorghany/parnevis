@@ -89,6 +89,10 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
             </intent-filter>
         </activity>
 
+        <!-- Persian Dictation: the "what's new" guide -->
+        <activity android:name="helium314.keyboard.settings.GuideActivity" android:exported="false"
+            android:theme="@style/platformActivityTheme" android:label="@string/pd_guide_title" />
+
         <activity android:name="helium314.keyboard.latin.dictation.MicPermissionActivity" android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />
         <activity android:name="helium314.keyboard.keyboard.emoji.EmojiSearchActivity" android:exported="false"
