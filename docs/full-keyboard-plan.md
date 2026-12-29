@@ -93,6 +93,16 @@ used by the GPL keyboard, which MIT allows.
     trimmed. Lint NewApi fixed in the voice key's permission check (API 21–22 would have crashed). Users who saved their own style, colours or hint order keep them.
   - Credits: Fonts: Vazirmatn 33.003, SIL OFL 1.1, https://github.com/rastikerdar/vazirmatn
     (`android/keyboard/LICENSE-OFL-Vazirmatn.txt`, also in the app under About → «قلم وزیرمتن»).
+- 2.0.0 (build 33), display name «پَرنویس» / "Parnevis" (applicationId, key and class names unchanged; still `.preview`):
+  - Internal open-source swipe engine (`latin/gesture/`, a SHARK2-style decoder ported from FlorisBoard's
+    StatisticalGlideTypingClassifier, Apache-2.0) over the main dictionary, with a setting Internal/Google.
+  - Spell checker for `fa`; a setup-wizard step and a settings card that guide to making it the default (API 31+).
+  - Gboard-like layouts: 🌐 key and number row on by default, a Persian symbols page with @ and ﷼.
+  - Enter types a new line in multi-line fields; a long press on Enter runs the field's action.
+  - A "what's new" guide (`settings/GuideActivity.kt`, show-once logic in `latin/guide/GuideState.kt`) after an
+    update or a fresh install and under About, and on the first keyboard openings a coach mark at the mic, then one
+    chip that opens the guide. The voice-only app's files (its log, `settings`/`emoji` preferences) mark an update
+    from it once both share a package id.
 - Not yet: the voice-only mode, `ShownText`, submit waiting for the last final, setup screen, dev-mode recordings,
   the mic key's exact place (top left).
 
