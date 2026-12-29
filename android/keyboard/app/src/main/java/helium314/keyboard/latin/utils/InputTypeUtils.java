@@ -70,6 +70,22 @@ public final class InputTypeUtils implements InputType {
     }
 
     public static int getImeOptionsActionIdFromEditorInfo(final EditorInfo editorInfo) {
+        // Persian Dictation: in a multi-line field the key is Enter (a new line), even if the app also asks for an
+        // action such as Send (messengers do); the action stays on a long press (getEditorActionIdIgnoringMultiLine)
+        if (enterInsertsNewLine(editorInfo.inputType, editorInfo.packageName))
+            return EditorInfo.IME_ACTION_NONE;
+        return getEditorActionIdIgnoringMultiLine(editorInfo);
+    }
+
+    /** Persian Dictation: true for multi-line text fields (except the Pixel launcher's search, see AppWorkarounds). */
+    public static boolean enterInsertsNewLine(final int inputType, final String packageName) {
+        if (TYPE_CLASS_TEXT != (TYPE_MASK_CLASS & inputType)) return false;
+        if ((inputType & (InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE)) == 0) return false;
+        return !"com.google.android.apps.nexuslauncher".equals(packageName);
+    }
+
+    /** Persian Dictation: the editor's action as HeliBoard decided it before (used for the long press of Enter). */
+    public static int getEditorActionIdIgnoringMultiLine(final EditorInfo editorInfo) {
         final int imeOptions = AppWorkarounds.INSTANCE.adjustImeOptions(editorInfo.imeOptions, editorInfo.packageName);
         if ((imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0) {
             return EditorInfo.IME_ACTION_NONE;

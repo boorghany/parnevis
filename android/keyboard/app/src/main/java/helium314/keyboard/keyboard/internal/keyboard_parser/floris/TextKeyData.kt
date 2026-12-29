@@ -5,6 +5,7 @@
  */
 package helium314.keyboard.keyboard.internal.keyboard_parser.floris
 
+import helium314.keyboard.latin.utils.InputTypeUtils
 import android.view.inputmethod.EditorInfo
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -155,6 +156,7 @@ sealed interface KeyData : AbstractKeyData {
             getActionKeyPopupKeyString(params.mId)?.let { createActionPopupKeys(it, params) }
 
         private fun getActionKeyPopupKeyString(keyboardId: KeyboardId): String? {
+            pdEditorActionPopupKeys(keyboardId)?.let { return it }
             val action = keyboardId.imeAction
             val navigatePrev = keyboardId.navigatePrevious()
             val navigateNext = keyboardId.navigateNext()
@@ -192,6 +194,26 @@ sealed interface KeyData : AbstractKeyData {
                 navigatePrev -> POPUP_KEYS_NAVIGATE_EMOJI_PREVIOUS
                 else -> POPUP_KEYS_NAVIGATE_EMOJI
             }
+        }
+
+        /** Persian Dictation: in a multi-line field Enter types a new line; its long press offers the editor's
+         *  action (Send, Go…), then clipboard and emoji as usual. */
+        private fun pdEditorActionPopupKeys(keyboardId: KeyboardId): String? {
+            if (keyboardId.imeAction != EditorInfo.IME_ACTION_NONE || keyboardId.isPasswordInput) return null
+            val editorInfo = runCatching { keyboardId.editorInfo }.getOrNull() ?: return null
+            if (!InputTypeUtils.enterInsertsNewLine(editorInfo.inputType, editorInfo.packageName)) return null
+            val icon = when (InputTypeUtils.getEditorActionIdIgnoringMultiLine(editorInfo)) {
+                EditorInfo.IME_ACTION_GO -> KeyboardIconsSet.NAME_GO_KEY
+                EditorInfo.IME_ACTION_SEARCH -> KeyboardIconsSet.NAME_SEARCH_KEY
+                EditorInfo.IME_ACTION_SEND -> KeyboardIconsSet.NAME_SEND_KEY
+                EditorInfo.IME_ACTION_NEXT -> KeyboardIconsSet.NAME_NEXT_KEY
+                EditorInfo.IME_ACTION_DONE -> KeyboardIconsSet.NAME_DONE_KEY
+                EditorInfo.IME_ACTION_PREVIOUS -> KeyboardIconsSet.NAME_PREVIOUS_KEY
+                InputTypeUtils.IME_ACTION_CUSTOM_LABEL -> KeyboardIconsSet.NAME_DONE_KEY
+                else -> return null // no action (or unspecified): nothing to offer
+            }
+            return "!fixedColumnOrder!3,!needsDividers!,!icon/$icon|!code/key_pd_editor_action," +
+                    "!icon/clipboard_action_key|!code/key_clipboard,!icon/emoji_action_key|!code/key_emoji"
         }
 
         private fun createActionPopupKeys(popupKeysDef: String, params: KeyboardParams): SimplePopups {

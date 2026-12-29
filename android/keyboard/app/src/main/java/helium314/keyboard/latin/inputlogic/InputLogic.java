@@ -768,6 +768,14 @@ public final class InputLogic {
             case KeyCode.ACTION_PREVIOUS:
                 performEditorAction(EditorInfo.IME_ACTION_PREVIOUS);
                 break;
+            case KeyCode.PD_EDITOR_ACTION: { // Persian Dictation: long press of Enter in a multi-line field
+                final EditorInfo editorInfo = getCurrentInputEditorInfo();
+                if (editorInfo == null) break;
+                final int actionId = InputTypeUtils.getEditorActionIdIgnoringMultiLine(editorInfo);
+                if (actionId == InputTypeUtils.IME_ACTION_CUSTOM_LABEL) performEditorAction(editorInfo.actionId);
+                else if (actionId != EditorInfo.IME_ACTION_NONE) performEditorAction(actionId);
+                break;
+            }
             case KeyCode.LANGUAGE_SWITCH:
                 handleLanguageSwitchKey();
                 break;
