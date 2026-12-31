@@ -123,7 +123,7 @@ class MicCapture {
             val chunk = if (offset < data.size) data.copyOfRange(offset, minOf(offset + CHUNK, data.size)) else ByteArray(CHUNK)
             offset += CHUNK
             onAudio?.invoke(chunk, level(chunk))
-            val due = t0 + offset.toLong() * 1_000_000_000L / ContinuousRecognizer.BYTES_PER_SECOND
+            val due = t0 + offset.toLong() * 1_000_000_000L / BYTES_PER_SECOND
             val wait = due - System.nanoTime()
             if (wait > 0) Thread.sleep(wait / 1_000_000)
         }
@@ -131,6 +131,7 @@ class MicCapture {
 
     companion object {
         const val CHUNK = 3200 // 100 ms
+        const val BYTES_PER_SECOND = 32_000 // 16 kHz, 16-bit, mono
         val FORMAT = AudioFormat(16000f, 16, 1, true, false)
         private const val DEFAULT_MIXER = "Primary Sound Capture Driver"
         private val lineInfo = DataLine.Info(TargetDataLine::class.java, FORMAT)

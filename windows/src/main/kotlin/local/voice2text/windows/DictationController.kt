@@ -1,14 +1,12 @@
 package local.voice2text.windows
 
-import java.io.IOException
 import javax.swing.SwingUtilities
 import javax.swing.Timer
-import local.voice2text.core.ContinuousRecognizer
 import local.voice2text.core.Corrections
 import local.voice2text.core.SpokenPunctuation
 
 /**
- * One dictation run: microphone → streaming recognizer → paste into the focused app.
+ * One dictation run: microphone → tinyasr on this PC → paste into the focused app.
  * Port of the Mac `DictationController`; all state lives on the EDT.
  */
 class DictationController {
@@ -30,7 +28,7 @@ class DictationController {
 
     private val overlay = Overlay()
     private var mic: MicCapture? = null
-    private var recognizer: ContinuousRecognizer? = null
+    private var recognizer: TinyAsrRecognizer? = null
     private var insertedAny = false
     private var lastInsertAttachesToNext = false
     /**
@@ -123,7 +121,7 @@ class DictationController {
         state = State.FINISHING
         overlay.setBusy(true)
         recognizer?.finish()
-        // If the server never closes the stream, give up after a few seconds.
+        // If the recognizer never ends, give up after a few seconds.
         finishTimeout = Timer(6000) {
             if (state == State.FINISHING) {
                 recognizer?.cancel()
@@ -145,7 +143,7 @@ class DictationController {
         }
     }
 
-    /** Quitting: stop without waiting for Google. */
+    /** Quitting: stop without waiting for the last words. */
     fun shutdown() {
         mic?.stop()
         recognizer?.cancel()
@@ -155,14 +153,17 @@ class DictationController {
     // Streaming
 
     private fun startRecognizer() {
-        val r = ContinuousRecognizer(Settings.apiKey, language)
+        val r = TinyAsrRecognizer(language)
         r.verbose = Settings.developmentMode
         r.log = { Log.write(it) }
-        if (Settings.developmentMode) r.recordingDir = AppPaths.recordings.apply { mkdirs() }
+        if (Settings.developmentMode) {
+            val stamp = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString().replace(":", "-")
+            r.recordingFile = java.io.File(AppPaths.recordings.apply { mkdirs() }, "$stamp.wav")
+        }
         r.onInterim = { text ->
             SwingUtilities.invokeLater {
                 if (recognizer === r && state != State.IDLE) {
-                    val preview = SpokenPunctuation.apply(Corrections.apply(text, language), language)
+                    val preview = SpokenPunctuation.apply(Corrections.apply(text, language), language, marks = false)
                     overlay.show(
                         if (preview.isEmpty()) placeholder
                         else (pendingBreaks + preview).replace("\n", " ↵ ").replace(SpokenPunctuation.ENTER.toString(), " ⏎ "),
@@ -174,7 +175,7 @@ class DictationController {
             SwingUtilities.invokeLater {
                 if (recognizer === r) {
                     insert(text)
-                    // It's pasted now: don't keep showing it until the next session's first interim.
+                    // It's pasted now: don't keep showing it until the next sentence's first interim.
                     if (state == State.LISTENING) overlay.show(placeholder)
                 }
             }
@@ -184,7 +185,7 @@ class DictationController {
                 if (recognizer === r) {
                     when (state) {
                         State.LISTENING -> {
-                            // The connection kept failing.
+                            // The recognizer failed (e.g. the model could not be loaded).
                             pastePendingBreaks()
                             mic?.stop()
                             mic = null
@@ -205,21 +206,22 @@ class DictationController {
         r.start()
     }
 
-    /** Test hook (`--paste-test`): handle [text] like a final from Google, also when not dictating. */
+    /** Test hook (`--paste-test`): handle [text] like a final from the recognizer, also when not dictating. */
     fun testFinal(text: String) {
         Log.write("paste test (${text.length} chars)")
         if (state == State.IDLE) {
-            // Also shown in the overlay, to check the right-to-left rendering without a network.
+            // Also shown in the overlay, to check the right-to-left rendering without a microphone.
             overlay.rightToLeft = language.startsWith("fa")
             overlay.setBusy(false)
-            overlay.show(SpokenPunctuation.apply(Corrections.apply(text, language), language).replace("\n", " ↵ "))
+            overlay.show(SpokenPunctuation.apply(Corrections.apply(text, language), language, marks = false).replace("\n", " ↵ "))
             Timer(3000) { if (state == State.IDLE) overlay.hide() }.apply { isRepeats = false; start() }
         }
         insert(text)
     }
 
     private fun insert(raw: String) {
-        val text = SpokenPunctuation.apply(Corrections.apply(raw, language), language)
+        // tinyasr punctuates by itself: only «خط بعد», «پاراگراف بعد» and «اینتر» are commands (as on the Mac and Android).
+        val text = SpokenPunctuation.apply(Corrections.apply(raw, language), language, marks = false)
         // "اینتر": paste what came before it, press Return (send in chat apps), then go on.
         text.split(SpokenPunctuation.ENTER).forEachIndexed { i, part ->
             if (i > 0) pressReturn()
@@ -275,9 +277,7 @@ class DictationController {
 
     private val placeholder get() = if (language.startsWith("fa")) "در حال گوش دادن…" else "Listening…"
 
-    private fun describe(error: Throwable): String =
-        if (error is IOException) "Can't reach Google's speech server (${error.message ?: error.javaClass.simpleName}). Check your connection or VPN."
-        else error.message ?: error.toString()
+    private fun describe(error: Throwable): String = error.message ?: error.toString()
 
     /** Show a message in the overlay for a few seconds. */
     fun flash(message: String) {

@@ -17,8 +17,6 @@ import javax.swing.JOptionPane
 import javax.swing.SwingUtilities
 import javax.swing.UIManager
 import kotlin.system.exitProcess
-import local.voice2text.core.ContinuousRecognizer
-import local.voice2text.core.SpeechStream
 
 /**
  * Held for the app's lifetime. As a local in main() it was garbage collected after startup, which released
@@ -28,11 +26,15 @@ import local.voice2text.core.SpeechStream
 
 fun main(args: Array<String>) {
     when (args.firstOrNull()) {
-        "--write-ico" -> { AppIcon.writeIco(File(args[1])); return }
+        "--write-ico" -> { AppIcon.writeIco(File(args[1]), args.getOrNull(2)?.let(::File)); return }
         "--transcribe" -> transcribe(args.drop(1))
         "--toggle" -> { exitProcess(if (signalRunningInstance(WinThread.WM_APP_TOGGLE)) 0 else 1) }
         // The installer/uninstaller: ask a running copy to quit; exits 0 also when none is running.
-        "--quit" -> { signalRunningInstance(WinThread.WM_APP_QUIT); exitProcess(0) }
+        "--quit" -> {
+            signalRunningInstance(WinThread.WM_APP_QUIT)
+            signalRunningInstance(WinThread.WM_APP_QUIT, WinThread.OLD_CLASS_NAME) // a Persian Dictation 1.0.x copy
+            exitProcess(0)
+        }
         // `@file`: UTF-8 text from a file (Windows passes non-ASCII arguments through the ANSI code page).
         "--paste-test" -> {
             val text = args[1].let { if (it.startsWith("@")) File(it.drop(1)).readText().trimEnd('\r', '\n') else it }
@@ -42,6 +44,7 @@ fun main(args: Array<String>) {
     }
 
     // One instance: a second launch tells the first one (it shows a notification) and quits.
+    AppPaths.migrate()
     AppPaths.data.mkdirs()
     instanceLock = RandomAccessFile(AppPaths.lock, "rw").channel.tryLock()
     if (instanceLock == null) {
@@ -63,20 +66,20 @@ fun main(args: Array<String>) {
             App().start()
         } catch (e: Throwable) {
             Log.write("start failed: $e\n${e.stackTraceToString()}")
-            JOptionPane.showMessageDialog(null, "Persian Dictation could not start: $e")
+            JOptionPane.showMessageDialog(null, "${AppVersion.NAME} could not start: $e")
             exitProcess(1)
         }
     }
 }
 
 /** Posts [message] to the running instance's hidden window. */
-private fun signalRunningInstance(message: Int): Boolean {
+private fun signalRunningInstance(message: Int, windowClass: String = WinThread.CLASS_NAME): Boolean {
     val user32 = User32.INSTANCE
-    val hwnd = user32.FindWindow(WinThread.CLASS_NAME, null) ?: return false
+    val hwnd = user32.FindWindow(windowClass, null) ?: return false
     return user32.PostMessage(hwnd, message, WPARAM(0), LPARAM(0)).let { true }
 }
 
-/** Test hook: the running instance pastes [text] as if it were a final from Google (spoken punctuation included). */
+/** Test hook: the running instance pastes [text] as if it were a final from the recognizer (spoken commands included). */
 private fun sendPasteTest(text: String): Boolean {
     val user32 = User32.INSTANCE
     val hwnd = user32.FindWindow(WinThread.CLASS_NAME, null) ?: return false
@@ -92,18 +95,19 @@ private fun sendPasteTest(text: String): Boolean {
 }
 
 /**
- * `--transcribe <wav> [lang]`: streams a recording through the engine in real time and prints the
- * results (like the Mac app's `--transcribe` and the `replay` tool), to test the engine on Windows.
+ * `--transcribe <wav> [--fast]`: streams a recording through tinyasr in real time (`--fast`: as fast as it goes)
+ * and prints the results (like the Mac app's `--transcribe`), to test the engine on Windows.
  */
 private fun transcribe(args: List<String>) {
     var pcm = File(args[0]).readBytes()
     if (pcm.size >= 4 && String(pcm, 0, 4) == "RIFF") pcm = pcm.copyOfRange(44, pcm.size)
-    val language = args.getOrNull(1) ?: "fa-IR"
+    val fast = "--fast" in args
     val start = System.nanoTime()
     fun stamp() = "[%.2fs]".format(Locale.US, (System.nanoTime() - start) / 1e9)
     val done = CountDownLatch(1)
     var exitCode = 0
-    val r = ContinuousRecognizer(SpeechStream.DEFAULT_API_KEY, language)
+    val r = TinyAsrRecognizer(Settings.language)
+    r.verbose = "--verbose" in args
     r.log = { println("${stamp()} $it") }
     r.onInterim = { if (it.isNotEmpty()) println("${stamp()} interim: $it") }
     r.onFinal = { println("${stamp()} FINAL: $it") }
@@ -118,8 +122,8 @@ private fun transcribe(args: List<String>) {
     while (offset < pcm.size) {
         r.send(pcm.copyOfRange(offset, minOf(offset + MicCapture.CHUNK, pcm.size)))
         offset += MicCapture.CHUNK
-        val wait = t0 + offset.toLong() * 1_000_000_000L / ContinuousRecognizer.BYTES_PER_SECOND - System.nanoTime()
-        if (wait > 0) Thread.sleep(wait / 1_000_000)
+        val wait = t0 + offset.toLong() * 1_000_000_000L / MicCapture.BYTES_PER_SECOND - System.nanoTime()
+        if (!fast && wait > 0) Thread.sleep(wait / 1_000_000)
     }
     r.finish()
     done.await()
@@ -134,7 +138,7 @@ object DiagnosticsExport {
     fun export(): File {
         val stamp = Instant.now().truncatedTo(ChronoUnit.SECONDS).toString().replace(":", "-")
         val downloads = File(System.getProperty("user.home"), "Downloads").apply { mkdirs() }
-        val zip = File(downloads, "PersianDictation-diagnostics-$stamp.zip")
+        val zip = File(downloads, "Parnevis-diagnostics-$stamp.zip")
         val cutoff = System.currentTimeMillis() - 48 * 3_600_000L
         ZipOutputStream(zip.outputStream()).use { out ->
             out.putNextEntry(ZipEntry("info.txt"))
@@ -153,7 +157,7 @@ object DiagnosticsExport {
     }
 
     private fun info(): String = buildString {
-        appendLine("Persian Dictation ${AppVersion.display} (Windows)")
+        appendLine("${AppVersion.NAME} ${AppVersion.display} (Windows)")
         appendLine("Created: ${Instant.now()}")
         appendLine("OS: ${System.getProperty("os.name")} ${System.getProperty("os.version")} ${System.getProperty("os.arch")}")
         appendLine("Java: ${System.getProperty("java.vendor")} ${System.getProperty("java.version")}")

@@ -121,7 +121,7 @@ object Tray {
     private val extra = Win32Extra.INSTANCE
     private val shell = Shell32Extra.INSTANCE
     private var icon: HICON? = null
-    private var tip = "Persian Dictation"
+    private var tip = AppVersion.NAME
     private var added = false
 
     private fun data(flags: Int) = NotifyIconData().apply {

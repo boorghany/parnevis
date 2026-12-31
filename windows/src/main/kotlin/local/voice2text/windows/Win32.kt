@@ -60,7 +60,9 @@ class Delayed {
  * text when the target app asks for it), and the foreground-window tracking.
  */
 object WinThread {
-    const val CLASS_NAME = "PersianDictationHiddenWindow"
+    const val CLASS_NAME = "ParnevisHiddenWindow"
+    /** The window class up to 1.0.7 (Persian Dictation): the installer asks such a copy to quit too. */
+    const val OLD_CLASS_NAME = "PersianDictationHiddenWindow"
     private const val WM_APP_TASKS = 0x8000
     /** Sent by a second launch with `--toggle`. */
     const val WM_APP_TOGGLE = 0x8001
@@ -93,7 +95,7 @@ object WinThread {
     var onToggleRequest: (() -> Unit)? = null
     var onSecondLaunch: (() -> Unit)? = null
     var onQuitRequest: (() -> Unit)? = null
-    /** Test hook: text from `--paste-test`, handled like a final from Google. */
+    /** Test hook: text from `--paste-test`, handled like a final from the recognizer. */
     var onPasteTest: ((String) -> Unit)? = null
     /** A click on the tray icon (event, x, y in screen pixels). */
     var onTrayEvent: ((Int, Int, Int) -> Unit)? = null
@@ -131,7 +133,7 @@ object WinThread {
         user32.RegisterClassEx(wc)
         // A hidden top-level window, never shown. Not message-only: the tray menu needs a window that can be
         // brought to the front, and only top-level windows get the TaskbarCreated and theme broadcasts.
-        hwnd = user32.CreateWindowEx(0x80 /* WS_EX_TOOLWINDOW */, CLASS_NAME, "Persian Dictation",
+        hwnd = user32.CreateWindowEx(0x80 /* WS_EX_TOOLWINDOW */, CLASS_NAME, AppVersion.NAME,
             0x80000000.toInt() /* WS_POPUP */, 0, 0, 0, 0, null, null, instance, null)
         wmTaskbarCreated = Win32Extra.INSTANCE.RegisterWindowMessageW(WString("TaskbarCreated"))
         winEventProc = WinUser.WinEventProc { _, _, h, _, _, _, _ -> foregroundChanged(h) }

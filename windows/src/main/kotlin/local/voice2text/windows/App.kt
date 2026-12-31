@@ -12,7 +12,6 @@ class App {
     private val controller = DictationController()
     private var toggleRegistered = false
     private var menuOpen = false
-    private val languages = listOf("Persian (fa-IR)" to "fa-IR", "English (en-US)" to "en-US")
 
     fun start() {
         controller.onStateChange = { state ->
@@ -41,7 +40,7 @@ class App {
         WinThread.onToggleRequest = { controller.toggle() }
         WinThread.onQuitRequest = { quit() }
         WinThread.onPasteTest = { controller.testFinal(it) }
-        WinThread.onSecondLaunch = { Tray.notify("Persian Dictation is already running", "Press Ctrl+Alt+Space to dictate.") }
+        WinThread.onSecondLaunch = { Tray.notify("${AppVersion.NAME} is already running", "Press Ctrl+Alt+Space to dictate.") }
         WinThread.onTrayEvent = { event, x, y ->
             if (event == Tray.EVENT_CONTEXTMENU || event == Tray.EVENT_SELECT || event == Tray.EVENT_KEYSELECT) showMenu(x, y)
         }
@@ -49,6 +48,7 @@ class App {
         WinThread.onThemeChanged = { updateIcon() }
 
         // Keep the startup entry pointing at this copy if the folder was moved.
+        Startup.migrate()
         if (Startup.enabled) Startup.enabled = true
         Tray.add(iconImage(), tooltip())
 
@@ -59,10 +59,10 @@ class App {
         Log.write("hotkey Ctrl+Alt+Space registered=$toggleRegistered")
         if (!toggleRegistered) {
             Tray.notify("Ctrl+Alt+Space is taken",
-                "Another app uses Ctrl+Alt+Space. Start dictation from the Persian Dictation icon instead.", Tray.WARNING)
+                "Another app uses Ctrl+Alt+Space. Start dictation from the ${AppVersion.NAME} icon instead.", Tray.WARNING)
         } else if (!Settings.welcomeShown) {
             Settings.welcomeShown = true
-            Tray.notify("Persian Dictation is running",
+            Tray.notify("${AppVersion.NAME} is running",
                 "Press Ctrl+Alt+Space to dictate into any app; Esc or Enter stops. Click the microphone icon for the menu.")
         }
     }
@@ -76,7 +76,7 @@ class App {
     private fun iconImage(): BufferedImage =
         AppIcon.trayBitmap(Tray.iconSize(), controller.state != DictationController.State.IDLE, lightTaskbar())
 
-    private fun tooltip() = "Persian Dictation — " + when (controller.state) {
+    private fun tooltip() = "${AppVersion.NAME} — " + when (controller.state) {
         DictationController.State.IDLE -> if (toggleRegistered) "Ctrl+Alt+Space to dictate" else "Ready"
         DictationController.State.LISTENING -> "Listening…"
         DictationController.State.FINISHING -> "Finishing…"
@@ -120,12 +120,10 @@ class App {
             }
         }
         return buildList {
-            add(MenuEntry.Item(0, "Persian Dictation ${AppVersion.display}", enabled = false))
+            add(MenuEntry.Item(0, "${AppVersion.NAME} ${AppVersion.display}", enabled = false))
             add(MenuEntry.Separator)
             add(MenuEntry.Item(CMD_TOGGLE, toggle, enabled = controller.state != DictationController.State.FINISHING, isDefault = true))
             add(MenuEntry.Separator)
-            add(MenuEntry.Submenu("Language: ${languages.first { it.second == Settings.language }.first}",
-                languages.mapIndexed { i, (title, code) -> MenuEntry.Item(CMD_LANGUAGE_FIRST + i, title, checked = code == Settings.language) }))
             add(MenuEntry.Submenu("Microphone: ${choice ?: "System Default"}", microphones))
             add(MenuEntry.Separator)
             if (Startup.available) add(MenuEntry.Item(CMD_STARTUP, "Start with Windows", checked = Startup.enabled))
@@ -133,7 +131,7 @@ class App {
             add(MenuEntry.Item(CMD_LOGS, "Open Logs Folder"))
             add(MenuEntry.Item(CMD_DIAGNOSTICS, "Share Diagnostics…"))
             add(MenuEntry.Separator)
-            add(MenuEntry.Item(CMD_QUIT, "Quit Persian Dictation"))
+            add(MenuEntry.Item(CMD_QUIT, "Quit ${AppVersion.NAME}"))
         }
     }
 
@@ -148,10 +146,6 @@ class App {
             }
             CMD_MIC_DEFAULT -> selectMicrophone(null)
             in CMD_MIC_FIRST until CMD_MIC_FIRST + 100 -> micNames.getOrNull(command - CMD_MIC_FIRST)?.let { selectMicrophone(it) }
-            in CMD_LANGUAGE_FIRST until CMD_LANGUAGE_FIRST + languages.size -> {
-                Settings.language = languages[command - CMD_LANGUAGE_FIRST].second
-                Log.write("language=${Settings.language}")
-            }
             CMD_STARTUP -> Startup.enabled = !Startup.enabled
             CMD_DEVELOPMENT -> toggleDevelopmentMode()
             CMD_LOGS -> {
@@ -229,7 +223,6 @@ class App {
         private const val CMD_QUIT = 6
         private const val CMD_MIC_DEFAULT = 99
         private const val CMD_MIC_FIRST = 100
-        private const val CMD_LANGUAGE_FIRST = 300
 
         fun pruneRecordings() = WavRecorder.pruneOld(AppPaths.recordings)
     }
@@ -238,10 +231,23 @@ class App {
 /** "Start with Windows": the HKCU Run key, pointing at the packaged launcher. */
 object Startup {
     private const val KEY = "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
-    private const val NAME = "Persian Dictation"
+    private const val NAME = AppVersion.NAME
+    /** The value up to 1.0.7, when the app was called Persian Dictation. */
+    private const val OLD_NAME = "Persian Dictation"
     /** Set by jpackage's launcher; absent when run with plain `java -jar`. */
     private val exe: String? = System.getProperty("jpackage.app-path")
     val available get() = exe != null
+
+    /** Moves an "on" from the old name to the new one (an update from 1.0.7 keeps "Start with Windows"). */
+    fun migrate() {
+        if (!available) return
+        runCatching {
+            if (!Advapi32Util.registryValueExists(WinReg.HKEY_CURRENT_USER, KEY, OLD_NAME)) return
+            Advapi32Util.registryDeleteValue(WinReg.HKEY_CURRENT_USER, KEY, OLD_NAME)
+            Log.write("start with Windows: moved from the old name")
+            enabled = true
+        }.onFailure { Log.write("start with Windows migration: $it") }
+    }
 
     var enabled: Boolean
         get() = exe != null && runCatching {

@@ -64,6 +64,14 @@ object Paster {
             afterReturn.addLast { insertNow(text) }
             return
         }
+        // The app hasn't read our last paste yet: add this text to it. A second paste right away would replace the
+        // clipboard before the first Ctrl+V is served, and the first text would be lost (tinyasr can deliver two
+        // finals in the same instant, e.g. when Enter stops dictation). Same as the Mac's TextInserter.
+        if (unread && pendingText != null) {
+            pendingText += text
+            Log.verbose { "paste joined to the one not read yet" }
+            return
+        }
         restore?.cancel()
         WinThread.watchUserPaste(false)
         if (saved == null) saved = snapshot()

@@ -9,8 +9,8 @@
 # Prints what landed in it and whether the user's clipboard came back.
 param([string]$Wav, [string]$Finals, [switch]$Mic, [int]$Seconds = 20, [int]$UserPasteAfterMs = -1)
 $ErrorActionPreference = 'Stop'
-$exe = Join-Path $env:LOCALAPPDATA 'Programs\Persian Dictation\Persian Dictation.exe'
-$data = Join-Path $env:LOCALAPPDATA 'Persian Dictation'
+$exe = Join-Path $env:LOCALAPPDATA 'Programs\Parnevis\Parnevis.exe'
+$data = Join-Path $env:LOCALAPPDATA 'Parnevis'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 Set-Clipboard -Value 'USER-CLIP-123'
@@ -36,7 +36,7 @@ try {
         foreach ($line in Get-Content $Finals -Encoding UTF8) {
             $tmp = Join-Path $env:TEMP "pd-final-$i.txt"; $i++
             [IO.File]::WriteAllText($tmp, $line, (New-Object Text.UTF8Encoding $false))
-            $log = Join-Path $data 'PersianDictation.log'
+            $log = Join-Path $data 'Parnevis.log'
             $before = @(Select-String -Path $log -Pattern 'paste test \(' -ErrorAction SilentlyContinue).Count
             & $exe --paste-test "@$tmp"
             if ($UserPasteAfterMs -ge 0) {

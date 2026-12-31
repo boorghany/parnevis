@@ -3,14 +3,28 @@ package local.voice2text.windows
 import java.io.File
 import java.time.Instant
 import java.util.Properties
-import local.voice2text.core.SpeechStream
 
 /** Where the app keeps its files. Settings roam (%APPDATA%), logs and recordings don't (%LOCALAPPDATA%). */
 object AppPaths {
     private val home = System.getProperty("user.home")
-    val config = File(System.getenv("APPDATA") ?: home, "Persian Dictation")
-    val data = File(System.getenv("LOCALAPPDATA") ?: home, "Persian Dictation")
-    val log = File(data, "PersianDictation.log")
+    val config = File(System.getenv("APPDATA") ?: home, AppVersion.NAME)
+    val data = File(System.getenv("LOCALAPPDATA") ?: home, AppVersion.NAME)
+    val log = File(data, "Parnevis.log")
+
+    /**
+     * Up to 1.0.7 the app was called Persian Dictation and kept its files in "Persian Dictation" folders: an update
+     * moves them over (settings, logs, recordings), once. Before anything else reads or writes them.
+     */
+    fun migrate() {
+        val oldName = "Persian Dictation"
+        for ((old, new) in listOf(File(config.parentFile, oldName) to config, File(data.parentFile, oldName) to data)) {
+            if (old.isDirectory && !new.exists()) runCatching {
+                old.renameTo(new)
+                File(new, "PersianDictation.log").takeIf { it.isFile }?.renameTo(File(new, "Parnevis.log"))
+                File(new, "PersianDictation.old.log").takeIf { it.isFile }?.renameTo(File(new, "Parnevis.old.log"))
+            }
+        }
+    }
     val recordings = File(data, "recordings")
     val lock = File(data, "app.lock")
 
@@ -19,6 +33,9 @@ object AppPaths {
 }
 
 object AppVersion {
+    /** The app's name everywhere (پرنویس). Up to 1.0.7 it was "Persian Dictation". */
+    const val NAME = "Parnevis"
+
     private val props = Properties().apply {
         AppVersion::class.java.getResourceAsStream("/persiandictation-version.properties")?.use { load(it) }
     }
@@ -28,7 +45,7 @@ object AppVersion {
     val display = "$version (build $build)"
 }
 
-/** Persisted in %APPDATA%\Persian Dictation\settings.properties. EDT only, apart from reads. */
+/** Persisted in %APPDATA%\Parnevis\settings.properties. EDT only, apart from reads. */
 object Settings {
     private val file = File(AppPaths.config, "settings.properties")
     private val props = Properties().apply {
@@ -38,7 +55,7 @@ object Settings {
     private fun save() {
         runCatching {
             AppPaths.config.mkdirs()
-            file.outputStream().use { props.store(it, "Persian Dictation") }
+            file.outputStream().use { props.store(it, AppVersion.NAME) }
         }.onFailure { Log.write("could not save settings: $it") }
     }
 
@@ -47,11 +64,8 @@ object Settings {
         save()
     }
 
-    val apiKey: String get() = props.getProperty("apiKey") ?: SpeechStream.DEFAULT_API_KEY
-
-    var language: String
-        get() = props.getProperty("language") ?: "fa-IR"
-        set(v) = set("language", v)
+    /** tinyasr's Persian model recognizes Persian only (since 2.1.4; the English choice of the Google engine is gone). */
+    val language: String get() = "fa-IR"
 
     /** Verbose log (with the dictated text) plus a WAV recording of every session. Off by default. */
     @Volatile var developmentMode: Boolean = props.getProperty("developmentMode") == "true"
@@ -67,7 +81,7 @@ object Settings {
         set(v) = set("welcomeShown", v.toString())
 }
 
-/** Appends to %LOCALAPPDATA%\Persian Dictation\PersianDictation.log. Dictated text only in development mode. */
+/** Appends to %LOCALAPPDATA%\Parnevis\Parnevis.log. Dictated text only in development mode. */
 object Log {
     private val pid = ProcessHandle.current().pid()
 
@@ -80,7 +94,7 @@ object Log {
         runCatching {
             AppPaths.data.mkdirs()
             if (AppPaths.log.length() > 5_000_000) {
-                val old = File(AppPaths.data, "PersianDictation.old.log")
+                val old = File(AppPaths.data, "Parnevis.old.log")
                 old.delete()
                 AppPaths.log.renameTo(old)
             }

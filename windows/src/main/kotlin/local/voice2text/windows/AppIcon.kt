@@ -75,11 +75,31 @@ object AppIcon {
         return img
     }
 
-    /** Writes a Windows .ico with PNG entries (supported since Vista). */
-    fun writeIco(file: File) {
+    /** [source] (Parnevis's store icon, 512 px) scaled to [pixels] in halving steps, which keeps small sizes sharp. */
+    private fun scaled(source: BufferedImage, pixels: Int): BufferedImage {
+        var img = source
+        while (img.width > pixels) {
+            val next = maxOf(pixels, img.width / 2)
+            img = BufferedImage(next, next, BufferedImage.TYPE_INT_ARGB).also { out ->
+                val g = out.createGraphics()
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+                g.drawImage(img, 0, 0, next, next, null)
+                g.dispose()
+            }
+        }
+        return img
+    }
+
+    /**
+     * Writes a Windows .ico with PNG entries (supported since Vista): the app, its shortcuts and the installer.
+     * From [source] (android/store/parnevis-icon-512.png, the same icon as the Android app), else the drawn mark.
+     */
+    fun writeIco(file: File, source: File? = null) {
         val sizes = listOf(16, 20, 24, 32, 40, 48, 64, 128, 256)
+        val image = source?.let { ImageIO.read(it) }
         val pngs = sizes.map { size ->
-            ByteArrayOutputStream().also { ImageIO.write(render(size), "png", it) }.toByteArray()
+            ByteArrayOutputStream().also { ImageIO.write(if (image != null) scaled(image, size) else render(size), "png", it) }.toByteArray()
         }
         val header = ByteBuffer.allocate(6 + 16 * sizes.size).order(ByteOrder.LITTLE_ENDIAN)
         header.putShort(0).putShort(1).putShort(sizes.size.toShort())

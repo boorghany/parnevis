@@ -77,10 +77,10 @@ interface; one live session per dictation, sentences committed at pauses. **The 
 spoken punctuation is off on Mac and Android (`SpokenPunctuation.apply(…, marks: false)`): «نقطه», «علامت سوال»…
 stay words (the user's feedback 2026-12-31: talking about punctuation turned into marks and clashed with the
 model's); only «خط بعد», «پاراگراف بعد» and «اینتر» are commands. Native outputs (`vendor/`, `jniLibs/`, `assets/tinyasr/`) are git-ignored and built
-by those scripts. The Windows app and the Google notes below are still the Windows engine. Experiments go on
+by those scripts. **Windows since 2.1.4** too (see the Windows section): tinyasr runs in a helper process. Experiments go on
 branch `offline-tinyasr`.
 
-## The Google engine (Windows; Mac and Android before 2.1.0)
+## The Google engine (Mac and Android before 2.1.0, Windows before 2.1.4)
 
 Google's **full-duplex streaming endpoint** used by Chrome's Web Speech API (unofficial; the user tested
 its Persian quality in Chrome and approved it). Gboard's own backend (`speechs3proto2-pa`, S3 protocol)
@@ -372,10 +372,32 @@ behaviour are untested.
 
 ## Windows app (`windows/`)
 
+**Since 2.1.4 (build 22, 2026-12-31) the app is Parnevis and recognizes speech with tinyasr on the PC** (the user's
+order: same level as Mac/Android, name Parnevis everywhere, the store icon). Name in UI/installer/files: "Parnevis"
+(`AppVersion.NAME`); folders `%APPDATA%\Parnevis`, `%LOCALAPPDATA%\Parnevis` (log `Parnevis.log`), install dir
+`%LOCALAPPDATA%\Programs\Parnevis`, Run value "Parnevis", window class `ParnevisHiddenWindow`. Up to 1.0.7 all of these
+were "Persian Dictation": the installer keeps the same AppId (so it updates 1.0.7), removes the old folder and shortcuts,
+moves an old "Start with Windows" value over; the app moves the old settings/log folders on first start
+(`AppPaths.migrate`, `Startup.migrate`); `--quit` also asks an old copy to quit. Persian only (the Language menu is
+gone: `fa.tzf` knows no English). Spoken punctuation marks off (`marks = false`) as on Mac/Android; back-to-back pastes
+not yet read are joined (`Paster`, like the Mac's 2.1.0 fix). Development mode records each dictation's audio
+(`TinyAsrRecognizer.recordingFile`).
+
+**tinyasr on Windows = a helper process**, `app\tinyasr\tinyasr-host.exe` (`native/tinyasr_host.c`, tinyasr linked
+statically, GUI subsystem so no console window) beside `fa.tzf` and `silero_vad.onnx`; `TinyAsr.kt` starts it on the first
+dictation, keeps it (model loaded once), and talks over stdin/stdout (1-byte command + length + data; one reply line each,
+see the C file). Why not a JNI DLL: Rust's thread-locals are static TLS, and in a MinGW DLL they crashed under Wine (even
+linked at load time); in an exe they work, and a native crash can't take the app down. It ends by itself when the app's
+end of the pipe closes. Threads = logical CPUs / 2, 1..4. Built by `windows/build-native.sh` (rustup target
+`x86_64-pc-windows-gnu` + apt `mingw-w64`, same pinned commit). **x64 only** now (no ARM64 build of tinyasr yet; x64
+runs emulated on Windows 11 on ARM — untested).
+
 Kotlin/JVM, a Gradle module of the `android/` build (`settings.gradle.kts` maps `:windows` to `../windows`) so it uses
 `:core` directly. Win32 through JNA 5.15 (`jna-platform`); the overlay is Swing, the tray icon and menu are native Win32.
-Packaged by `jpackage` (Microsoft Build of OpenJDK 21, runtime bundled) per arch, then **one installer for both**:
-`PersianDictation-<version>-build<N>-Setup.exe` (Inno Setup, ~45 MB) — what to give users. Portable zips too.
+Packaged by `jpackage` (Microsoft Build of OpenJDK 21, runtime bundled), then an installer:
+`Parnevis-<version>-build<N>-Setup.exe` (Inno Setup) — what to give users — and a portable zip. The tray glyph is still the
+drawn monochrome mark; the app/shortcut/installer `.ico` comes from `android/store/parnevis-icon-512.png`
+(`--write-ico <out> <png>`). JNA's `jnidispatch.dll` is shipped unpacked (`-Djna.boot.library.path=$APPDIR`).
 
 | File | Role |
 |---|---|
@@ -396,8 +418,17 @@ while finishing = press Enter after the last paste. Our Enter hotkey is unregist
 Known limits: pastes into apps running as administrator fail (UIPI); "System Default" doesn't follow a change of the
 Windows default mid-dictation; Java Sound may garble non-ASCII device names.
 
-Build: `windows/build.sh [--install]` (Mac) → bumps `windows/build-number.txt`, runs core tests, `:windows:installDist`,
-writes the `.ico`, stages everything in `~/Downloads/PersianDictation-Windows-build/` (the only Mac folder the VM
+**Build since 2.1.4: on the hub (Linux), `windows/build.sh`** → bumps `windows/build-number.txt`, core tests,
+`:windows:installDist`, `build-native.sh`, then jpackage (Windows JDK) and Inno Setup **under Wine** (prefix and tools in
+`~/.cache/parnevis-windows`). Needs apt `mingw-w64 wine64 xvfb` and, for Inno Setup (32-bit), `wine32:i386` (multiarch).
+jpackage needs `--temp` under Wine (SecureRandom seeding reads network adapters, which crashes Wine's JVM). Test under
+Wine: `wine build/package/out/Parnevis/Parnevis.exe --transcribe <wav> [--fast]` (console shows Persian as `?`; the
+`java.exe -cp … --transcribe` form with `-Dstdout.encoding=UTF-8` prints it), and the GUI app on an Xvfb display with
+`wine explorer /desktop=shell,1280x800`: launch, `--toggle` with `%LOCALAPPDATA%\Parnevis\test-input.wav` in Development
+Mode, `--quit`, then read `Parnevis.log`. Wine does not show the tray icon or the overlay reliably: UI checks still need
+a real Windows (the Mac's VM, below).
+
+Old build (≤ 1.0.7, Mac + Parallels VM, `package.ps1`, removed): compiled on the Mac, staged everything in `~/Downloads/PersianDictation-Windows-build/` (the only Mac folder the VM
 sees, as `Z:\Downloads`; it caches the two JDK zips, ~200 MB each, and `innosetup.exe`), then runs `windows/package.ps1`
 in the Parallels VM **"Windows 11"** (ARM64) via `prlctl exec --current-user`: JDKs unpacked once and Inno Setup
 installed once under `%LOCALAPPDATA%\PersianDictationBuild`, `jpackage --type app-image` per arch, zips, `ISCC` →

@@ -10,7 +10,7 @@ kotlin {
 }
 
 /** Set by hand for every change (shared sequence with the Mac and Android apps, see CLAUDE.md). */
-val appVersion = "1.0.7"
+val appVersion = "2.1.4"
 val buildNumber = file("build-number.txt").takeIf { it.exists() }?.readText()?.trim() ?: "0"
 
 dependencies {
@@ -20,11 +20,11 @@ dependencies {
 
 application {
     mainClass.set("local.voice2text.windows.MainKt")
-    applicationName = "PersianDictation"
+    applicationName = "Parnevis"
 }
 
 tasks.jar {
-    archiveFileName.set("PersianDictation.jar")
+    archiveFileName.set("Parnevis.jar")
 }
 
 val generateVersion by tasks.registering {
