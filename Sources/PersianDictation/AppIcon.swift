@@ -41,7 +41,7 @@ enum AppIcon {
             return true
         }
         image.isTemplate = !listening
-        image.accessibilityDescription = "Persian Dictation"
+        image.accessibilityDescription = "Parnevis"
         return image
     }
 

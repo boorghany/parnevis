@@ -21,7 +21,7 @@ final class DiagnosticsExport {
         let keys: [URLResourceKey] = [.contentModificationDateKey, .fileSizeKey]
         let logsDir = DiagnosticsLog.url.deletingLastPathComponent()
         let logs = ((try? fm.contentsOfDirectory(at: logsDir, includingPropertiesForKeys: keys)) ?? [])
-            .filter { $0.lastPathComponent.hasPrefix("PersianDictation") && $0.pathExtension == "log" }
+            .filter { $0.lastPathComponent.hasPrefix("Parnevis") && $0.pathExtension == "log" }
         let cutoff = Date().addingTimeInterval(-Double(hours) * 3600)
         let recordings = ((try? fm.contentsOfDirectory(at: SessionRecorder.directory, includingPropertiesForKeys: keys)) ?? [])
             .filter { url in
@@ -52,7 +52,7 @@ final class DiagnosticsExport {
     private func makeZip(info: String, progress: @escaping (Double) -> Void) throws -> URL {
         let fm = FileManager.default
         let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
-        let name = "PersianDictation-diagnostics-\(stamp)"
+        let name = "Parnevis-diagnostics-\(stamp)"
         let staging = fm.temporaryDirectory.appendingPathComponent(name)
         try? fm.removeItem(at: staging)
         try fm.createDirectory(at: staging.appendingPathComponent("recordings"), withIntermediateDirectories: true)
@@ -121,7 +121,7 @@ final class DiagnosticsExport {
         let inputs = AudioCapture.microphones()
         let screens = NSScreen.screens.map { "\($0.localizedName) \(Int($0.frame.width))x\(Int($0.frame.height))" }
         return """
-        Persian Dictation \(AppVersion.display)
+        Parnevis \(AppVersion.display)
         Created: \(ISO8601DateFormatter().string(from: Date())) (time zone \(TimeZone.current.identifier))
         macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
         Mac model: \(String(cString: model))

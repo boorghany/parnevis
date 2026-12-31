@@ -1,4 +1,4 @@
-package local.voice2text.persiandictation
+package local.voice2text.ondevice
 
 import android.content.Context
 import org.json.JSONArray

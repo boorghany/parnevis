@@ -52,6 +52,13 @@ android {
     // The model is already int4: storing it uncompressed lets Android read it without inflating 40 MB.
     androidResources { noCompress += listOf("tzf", "onnx") }
 
+    // tinyasr (on-device recognition), shared with the full keyboard: android/ondevice, built by offline/build-native.sh.
+    sourceSets.getByName("main") {
+        java.srcDir("../ondevice/src/main/kotlin")
+        jniLibs.srcDir("../ondevice/src/main/jniLibs")
+        assets.srcDir("../ondevice/src/main/assets")
+    }
+
     kotlinOptions {
         jvmTarget = "17"
     }

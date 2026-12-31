@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self?.controller.toggle()
         }
         if hotKey == nil {
-            NSLog("PersianDictation: could not register ⌃⌥Space; it may be used by another app")
+            NSLog("Parnevis: could not register ⌃⌥Space; it may be used by another app")
         }
 
         refresh()
@@ -218,7 +218,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openLogsFolder() {
         try? FileManager.default.createDirectory(at: SessionRecorder.directory, withIntermediateDirectories: true)
-        NSWorkspace.shared.open(DiagnosticsLog.url.deletingLastPathComponent().appendingPathComponent("PersianDictation"))
+        NSWorkspace.shared.open(DiagnosticsLog.url.deletingLastPathComponent().appendingPathComponent("Parnevis"))
     }
 
     @objc private func shareDiagnostics() {

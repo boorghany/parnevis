@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Persian Dictation: the mic key of the full keyboard. Ported from the voice-only keyboard
-// (android/app VoiceInputService): Google's speech engine in android/core, interim text as composing
-// text, finals committed with one space to the neighbouring words, keys pressed while listening leave the
-// utterance in place and listening goes on.
+// Parnevis: the mic key of the full keyboard. Ported from the voice-only keyboard
+// (android/app VoiceInputService): since 2.1.0 speech is recognized on the phone by Telegram's tinyasr
+// (android/ondevice), interim text as composing text, finals committed with one space to the neighbouring
+// words, keys pressed while listening leave the utterance in place and listening goes on.
 package helium314.keyboard.latin.dictation
 
 import android.Manifest
@@ -20,10 +20,9 @@ import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import local.voice2text.core.ContinuousRecognizer
 import local.voice2text.core.Corrections
-import local.voice2text.core.SpeechStream
 import local.voice2text.core.SpokenPunctuation
+import local.voice2text.ondevice.TinyAsrRecognizer
 import kotlin.concurrent.thread
 
 /** What the dictation needs from the keyboard service. */
@@ -44,7 +43,7 @@ class VoiceDictation(private val host: DictationHost) {
 
     private val main = Handler(Looper.getMainLooper())
     private var state = State.IDLE
-    private var recognizer: ContinuousRecognizer? = null
+    private var recognizer: TinyAsrRecognizer? = null
     private var mic: Mic? = null
     private var finishTimeout: Runnable? = null
     private var lastInterim = ""
@@ -63,7 +62,7 @@ class VoiceDictation(private val host: DictationHost) {
         State.FINISHING -> {}
     }
 
-    /** Password and similar fields: no voice (a password must never go to Google). */
+    /** Password and similar fields: no voice (a spoken password could be overheard). */
     fun allowedIn(info: EditorInfo?): Boolean {
         val type = info?.inputType ?: return true
         val variation = type and android.text.InputType.TYPE_MASK_VARIATION
@@ -88,7 +87,7 @@ class VoiceDictation(private val host: DictationHost) {
             return
         }
         host.finishKeyboardComposing()
-        val r = ContinuousRecognizer(SpeechStream.DEFAULT_API_KEY, LANGUAGE).apply {
+        val r = TinyAsrRecognizer(ctx.applicationContext).apply {
             log = { Log.i(TAG, it) } // never contains dictated text unless verbose (dev mode, not in this build)
             verbose = false
             onInterim = { text -> main.post { showInterim(text) } }
@@ -116,7 +115,7 @@ class VoiceDictation(private val host: DictationHost) {
         host.showListening(true)
     }
 
-    /** Stop the microphone; the last result is still typed in when Google sends it. */
+    /** Stop the microphone; the last result is still typed in when the recognizer finishes it. */
     fun stop() {
         if (state != State.LISTENING) return
         state = State.FINISHING
@@ -126,7 +125,7 @@ class VoiceDictation(private val host: DictationHost) {
         host.showListening(false)
         val timeout = Runnable { if (state == State.FINISHING) { recognizer?.cancel(); ended(null) } }
         finishTimeout = timeout
-        main.postDelayed(timeout, 6_000)
+        main.postDelayed(timeout, 15_000)
     }
 
     /** The field is going away: keep what is shown, stop at once. */
@@ -168,12 +167,12 @@ class VoiceDictation(private val host: DictationHost) {
         sentWords = 0
         host.showListening(false)
         if (error != null && wasListening)
-            Toast.makeText(host.context, "Can't reach Google: check internet/VPN", Toast.LENGTH_LONG).show()
+            Toast.makeText(host.context, "خطای موتور گفتار: ${error.message}", Toast.LENGTH_LONG).show()
     }
 
     private fun format(raw: String): String {
         val w = if (sentWords > 0) words(raw).drop(sentWords).joinToString(" ") else raw
-        return SpokenPunctuation.apply(Corrections.apply(w, LANGUAGE), LANGUAGE)
+        return SpokenPunctuation.apply(Corrections.apply(w, LANGUAGE), LANGUAGE, marks = false) // tinyasr punctuates by itself
     }
 
     private fun showInterim(raw: String) {
@@ -256,7 +255,7 @@ class VoiceDictation(private val host: DictationHost) {
         endComposing()
     }
 
-    /** 16 kHz mono 16-bit microphone audio in 100 ms chunks, as Google's endpoint wants it. */
+    /** 16 kHz mono 16-bit microphone audio in 100 ms chunks, as tinyasr takes it. */
     private class Mic(private val testInput: java.io.File?, private val onAudio: (ByteArray) -> Unit) {
         @Volatile private var running = false
         private var record: AudioRecord? = null
@@ -264,7 +263,7 @@ class VoiceDictation(private val host: DictationHost) {
         @Suppress("MissingPermission") // checked in start()
         fun start() {
             if (testInput != null) return startTestInput(testInput)
-            val rate = SpeechStream.SAMPLE_RATE
+            val rate = SAMPLE_RATE
             val chunk = rate / 10 * 2
             val minBuffer = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
             val r = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO,
@@ -293,7 +292,7 @@ class VoiceDictation(private val host: DictationHost) {
         private fun startTestInput(file: java.io.File) {
             val bytes = file.readBytes()
             val pcm = if (bytes.size > 44 && String(bytes, 0, 4) == "RIFF") bytes.copyOfRange(44, bytes.size) else bytes
-            val chunk = SpeechStream.SAMPLE_RATE / 10 * 2
+            val chunk = SAMPLE_RATE / 10 * 2
             running = true
             thread(name = "dictation-test-input") {
                 var offset = 0
@@ -301,7 +300,7 @@ class VoiceDictation(private val host: DictationHost) {
                 while (running) {
                     onAudio(if (offset < pcm.size) pcm.copyOfRange(offset, minOf(offset + chunk, pcm.size)) else ByteArray(chunk))
                     offset += chunk
-                    val wait = start + offset * 1000L / (SpeechStream.SAMPLE_RATE * 2) - System.nanoTime() / 1_000_000
+                    val wait = start + offset * 1000L / (SAMPLE_RATE * 2) - System.nanoTime() / 1_000_000
                     if (wait > 0) Thread.sleep(wait)
                 }
             }
@@ -313,6 +312,7 @@ class VoiceDictation(private val host: DictationHost) {
     companion object {
         private const val TAG = "VoiceDictation"
         const val LANGUAGE = "fa-IR"
+        const val SAMPLE_RATE = 16_000
         private const val GAP_WINDOW = 64
         private const val SEARCH_WINDOW = 2000
         private val WHITESPACE = Regex("\\s+")

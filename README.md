@@ -1,4 +1,4 @@
-# Parnevis (پَرنویس) — Persian Dictation
+# Parnevis (پَرنویس)
 
 Persian (fa-IR) voice typing for macOS, Windows and Android. Since 2.1.0 the Mac and Android apps recognize speech
 **on the device**, with Telegram's open-source [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0); the
@@ -6,7 +6,7 @@ Windows app still uses Google's speech recognizer.
 
 - **macOS** — menu-bar app: press ⌃⌥Space, speak, and the text is pasted into any app.
 - **Windows** — notification-area app: press Ctrl+Alt+Space, speak, and the text is pasted into any app.
-- **Android** — a voice-only keyboard to use next to Gboard (also on [Cafe Bazaar](https://cafebazaar.ir/app/ir.boorghany.persiandictation)).
+- **Android** — a full Persian keyboard with a mic key (from 2.1.0; based on HeliBoard), also on [Cafe Bazaar](https://cafebazaar.ir/app/ir.boorghany.persiandictation).
 
 Mac and Android punctuate by themselves; say «خط بعد», «پاراگراف بعد» or «اینتر» for new lines and Enter. (Windows:
 also «نقطه», «ویرگول», «علامت سوال» for punctuation.)

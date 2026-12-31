@@ -4,7 +4,7 @@ import Foundation
 /// so a recognition problem can be reproduced by replaying it (`PersianDictation --transcribe`).
 final class SessionRecorder {
     static let directory = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Library/Logs/PersianDictation/recordings")
+        .appendingPathComponent("Library/Logs/Parnevis/recordings")
 
     let url: URL
     private let handle: FileHandle

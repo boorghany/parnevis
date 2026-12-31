@@ -17,18 +17,21 @@ android {
     buildToolsVersion = "37.0.0" // Persian Dictation: the build-tools installed here
 
     defaultConfig {
-        // Persian Dictation's Cafe Bazaar id. Release builds get ".preview" (below) while the full keyboard
-        // is being built, so they install next to the published voice-only app.
+        // Parnevis's Cafe Bazaar id: since 2.1.0 the full keyboard is the published app (it replaces the voice-only one).
         applicationId = "ir.boorghany.persiandictation"
         minSdk = 21
         targetSdk = 37
         versionCode = (findProperty("buildNumber") as String?)?.toInt() ?: 30
-        versionName = "2.0.0"
+        versionName = "2.1.1"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("arm64-v8a")) // the phones and emulator we test on
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        // Parnevis: provider authorities from our own id (were HeliBoard's fixed helium314.keyboard.*, which made the
+        // install fail next to HeliBoard or another build of this keyboard: INSTALL_FAILED_CONFLICTING_PROVIDER).
+        resValue("string", "clipboard_provider_authority", "ir.boorghany.persiandictation.clipprovider")
+        resValue("string", "gesture_data_provider_authority", "ir.boorghany.persiandictation.provider")
     }
 
     signingConfigs {
@@ -42,7 +45,6 @@ android {
 
     buildTypes {
         release {
-            applicationIdSuffix = ".preview"
             signingConfig = signingConfigs.findByName("bazaar")
             isMinifyEnabled = true
             isShrinkResources = false
@@ -56,6 +58,8 @@ android {
             isJniDebuggable = false
         }
         debug {
+            resValue("string", "clipboard_provider_authority", "ir.boorghany.persiandictation.debug.clipprovider")
+            resValue("string", "gesture_data_provider_authority", "ir.boorghany.persiandictation.debug.provider")
             // "normal" debug has minify for smaller APK to fit the GitHub 25 MB limit when zipped
             // and for better performance in case users want to install a debug APK
             isMinifyEnabled = true
@@ -67,6 +71,8 @@ android {
             isJniDebuggable = false
         }
         create("debugNoMinify") { // for faster builds in IDE
+            resValue("string", "clipboard_provider_authority", "ir.boorghany.persiandictation.debug.clipprovider")
+            resValue("string", "gesture_data_provider_authority", "ir.boorghany.persiandictation.debug.provider")
             isDebuggable = true
             isMinifyEnabled = false
             isJniDebuggable = false
@@ -95,6 +101,7 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+        resValues = true // Parnevis: provider authorities (defaultConfig)
         compose = true
     }
 
@@ -130,13 +137,22 @@ android {
     }
 
     namespace = "helium314.keyboard.latin"
+
+    // Parnevis: tinyasr (on-device recognition) from android/ondevice, built by android/offline/build-native.sh.
+    // The model is already int4: stored uncompressed, so Android reads it without inflating 40 MB.
+    sourceSets.getByName("main") {
+        kotlin.srcDir("../../ondevice/src/main/kotlin")
+        jniLibs.srcDir("../../ondevice/src/main/jniLibs")
+        assets.srcDir("../../ondevice/src/main/assets")
+    }
+    androidResources { noCompress += listOf("tzf", "onnx") }
     lint {
         abortOnError = true
     }
 }
 
 dependencies {
-    implementation(project(":core")) // Persian Dictation's Google speech engine
+    implementation(project(":core")) // SpokenPunctuation / Corrections (the Google engine in it is no longer used here)
     // androidx
     implementation("androidx.core:core-ktx:1.17.0") // 1.18.0 requires minSdk 23
     implementation("androidx.recyclerview:recyclerview:1.4.0")

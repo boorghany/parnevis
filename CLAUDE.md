@@ -58,6 +58,15 @@ Personal use at first; since 2026-10-19 the Android app is also being published 
 - To debug a recognition problem: find the session's recording, **replay it** (see Testing), reproduce,
   fix, then rerun the regression set. Measure before guessing — every workaround below came from logs.
 
+## Android since 2.1.0: the full keyboard is the app
+
+The user's decision (2026-12-31): branch `full-keyboard` (HeliBoard fork, `android/keyboard`) is merged into `main` and
+is the published Android app **Parnevis** (`ir.boorghany.persiandictation`, no more `.preview` suffix), replacing the
+voice-only keyboard (`android/app`, kept in the repo but not published). Build: `android/offline/build-native.sh`,
+then in `android/keyboard`: `./gradlew :app:assembleRelease -PbuildNumber=N` (signed with `android/signing/`).
+tinyasr's Kotlin, JNI and model live in `android/ondevice/` and are added to both apps as source dirs. The provider
+authorities come from our id (HeliBoard's fixed ones blocked installing next to HeliBoard or another build).
+
 ## The engine since 2.1.0 (Mac and Android): tinyasr, on the device
 
 The user's decision (2026-12-31), after testing it on the Mac: the Mac app and the Android keyboard recognize speech

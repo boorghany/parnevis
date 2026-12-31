@@ -16,7 +16,7 @@ static void throw_error(JNIEnv *env, const char *msg) {
 static jstring json(JNIEnv *env, const char *s) { return s ? (*env)->NewStringUTF(env, s) : NULL; }
 
 // Pins the calling thread to the big cores (cpu_capacity within 90% of the largest); returns how many (0: unknown).
-JNIEXPORT jint JNICALL Java_local_voice2text_persiandictation_TinyAsr_pinToBigCores(JNIEnv *env, jclass cls) {
+JNIEXPORT jint JNICALL Java_local_voice2text_ondevice_TinyAsr_pinToBigCores(JNIEnv *env, jclass cls) {
     int cap[CPU_SETSIZE], n = 0, max = 0, big = 0;
     for (; n < CPU_SETSIZE; n++) {
         char path[64];
@@ -34,7 +34,7 @@ JNIEXPORT jint JNICALL Java_local_voice2text_persiandictation_TinyAsr_pinToBigCo
     return big;
 }
 
-JNIEXPORT jlong JNICALL Java_local_voice2text_persiandictation_TinyAsr_load(JNIEnv *env, jclass cls, jstring asr,
+JNIEXPORT jlong JNICALL Java_local_voice2text_ondevice_TinyAsr_load(JNIEnv *env, jclass cls, jstring asr,
                                                                           jstring vad, jint threads) {
     const char *a = (*env)->GetStringUTFChars(env, asr, NULL);
     const char *v = (*env)->GetStringUTFChars(env, vad, NULL);
@@ -47,11 +47,11 @@ JNIEXPORT jlong JNICALL Java_local_voice2text_persiandictation_TinyAsr_load(JNIE
     return (jlong)(intptr_t)m;
 }
 
-JNIEXPORT void JNICALL Java_local_voice2text_persiandictation_TinyAsr_free(JNIEnv *env, jclass cls, jlong m) {
+JNIEXPORT void JNICALL Java_local_voice2text_ondevice_TinyAsr_free(JNIEnv *env, jclass cls, jlong m) {
     tinyasr_free((tinyasr_models *)(intptr_t)m);
 }
 
-JNIEXPORT jlong JNICALL Java_local_voice2text_persiandictation_TinyAsr_sessionNew(JNIEnv *env, jclass cls, jlong m,
+JNIEXPORT jlong JNICALL Java_local_voice2text_ondevice_TinyAsr_sessionNew(JNIEnv *env, jclass cls, jlong m,
                                                                                 jstring lang, jint beam) {
     const char *l = (*env)->GetStringUTFChars(env, lang, NULL);
     char err[512] = "";
@@ -62,7 +62,7 @@ JNIEXPORT jlong JNICALL Java_local_voice2text_persiandictation_TinyAsr_sessionNe
 }
 
 // pcm: 16 kHz / 16-bit little-endian / mono, as the microphone gives it.
-JNIEXPORT jstring JNICALL Java_local_voice2text_persiandictation_TinyAsr_sessionPush(JNIEnv *env, jclass cls, jlong s,
+JNIEXPORT jstring JNICALL Java_local_voice2text_ondevice_TinyAsr_sessionPush(JNIEnv *env, jclass cls, jlong s,
                                                                                    jbyteArray pcm, jint len) {
     size_t n = (size_t)len / 2;
     float *f = malloc((n ? n : 1) * sizeof(float));
@@ -76,10 +76,10 @@ JNIEXPORT jstring JNICALL Java_local_voice2text_persiandictation_TinyAsr_session
     return json(env, out);
 }
 
-JNIEXPORT jstring JNICALL Java_local_voice2text_persiandictation_TinyAsr_sessionFinish(JNIEnv *env, jclass cls, jlong s) {
+JNIEXPORT jstring JNICALL Java_local_voice2text_ondevice_TinyAsr_sessionFinish(JNIEnv *env, jclass cls, jlong s) {
     return json(env, tinyasr_session_finish((tinyasr_session *)(intptr_t)s));
 }
 
-JNIEXPORT void JNICALL Java_local_voice2text_persiandictation_TinyAsr_sessionFree(JNIEnv *env, jclass cls, jlong s) {
+JNIEXPORT void JNICALL Java_local_voice2text_ondevice_TinyAsr_sessionFree(JNIEnv *env, jclass cls, jlong s) {
     tinyasr_session_free((tinyasr_session *)(intptr_t)s);
 }

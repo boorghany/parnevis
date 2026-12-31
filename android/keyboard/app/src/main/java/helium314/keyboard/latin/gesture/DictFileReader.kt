@@ -148,7 +148,10 @@ object DictFileReader {
         while (p < headerSize) {
             val key = readString()
             val value = readString()
-            if (key == "codePointTable") return value.codePoints().toArray()
+            if (key == "codePointTable") return IntArray(value.codePointCount(0, value.length)).also { out -> // codePoints() needs API 24
+                var i = 0; var n = 0
+                while (i < value.length) { val c = value.codePointAt(i); out[n++] = c; i += Character.charCount(c) }
+            }
         }
         return null
     }

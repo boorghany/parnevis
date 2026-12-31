@@ -13,7 +13,8 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WRITE_USER_DICTIONARY" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <!-- Persian Dictation: the mic key streams audio to Google's speech recognizer while it listens -->
+    <!-- Parnevis: only for the optional download of Google's gesture-typing library (with the user's consent);
+         speech is recognized on the phone (tinyasr) and never sent anywhere -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 

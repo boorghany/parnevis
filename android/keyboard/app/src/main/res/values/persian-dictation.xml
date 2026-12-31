@@ -4,7 +4,7 @@
     <!-- Persian Dictation: the product name is Parnevis (پَرنویس); english_ime_name is the label (with "preview" while
          release builds carry the .preview suffix) -->
     <string name="pd_app_name">Parnevis</string>
-    <string name="english_ime_name">Parnevis (preview)</string>
+    <string name="english_ime_name">پَرنویس</string>
     <string name="pd_swipe_enable">Download Google\'s gesture library</string>
     <string name="pd_swipe_enable_summary">With your permission, a file of about 1 MB is downloaded for this feature.</string>
     <string name="pd_swipe_consent">Google\'s swipe engine needs Google\'s gesture library, which can\'t be included in this app (the internal engine needs nothing). With your permission it is downloaded from GitHub (about 1 MB), its SHA-256 fingerprint is checked against the fixed value, and it is installed. The settings then reopen.</string>
@@ -32,7 +32,7 @@
     <string name="pd_source_link">Source code on GitHub</string>
     <string name="pd_guide_title">Keyboard guide</string>
     <string name="pd_guide_summary">What is new and how to use it</string>
-    <string name="pd_guide_renamed">Persian Dictation is now called Parnevis.</string>
+    <string name="pd_guide_renamed">Persian voice typing is now called Parnevis.</string>
     <string name="pd_guide_voice_title">Voice typing in one tap</string>
     <string name="pd_guide_voice_body">To type by voice, tap the mic at the top corner of the keyboard.</string>
     <string name="pd_guide_swipe_title">Swipe typing</string>

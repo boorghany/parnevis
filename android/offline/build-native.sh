@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offline edition: builds Telegram's tinyasr (Rust, Apache-2.0) for Android, links the JNI bridge
-# (app/src/main/cpp/tinyasr_jni.c) into app/src/main/jniLibs/<abi>/libtinyasr_jni.so, and puts the Persian model
-# and Silero VAD into app/src/main/assets/tinyasr/. Outputs are git-ignored; run before building the APK.
+# (ondevice/src/main/cpp/tinyasr_jni.c) into ondevice/src/main/jniLibs/<abi>/libtinyasr_jni.so, and puts the Persian model
+# and Silero VAD into ondevice/src/main/assets/tinyasr/. Outputs are git-ignored; run before building the APK.
 # Needs: rustup (targets aarch64-linux-android, x86_64-linux-android), the Android NDK (ANDROID_NDK or the newest
 # under $ANDROID_HOME/ndk).
 set -euo pipefail
@@ -30,15 +30,15 @@ for pair in arm64-v8a:aarch64-linux-android x86_64:x86_64-linux-android; do
   abi="${pair%%:*}"; triple="${pair#*:}"
   rustup target add "$triple" >/dev/null 2>&1 || true
   (cd "$SRC" && CARGO_TARGET_DIR="$CACHE/target" cargo build -q --release --features c-api --target "$triple")
-  out="$ROOT/app/src/main/jniLibs/$abi"
+  out="$ROOT/ondevice/src/main/jniLibs/$abi"
   mkdir -p "$out"
   "$CLANG_DIR/$triple$API-clang" -shared -fPIC -O2 -Wl,-z,max-page-size=16384 -Wl,--gc-sections -s \
-    -I "$SRC/include" "$ROOT/app/src/main/cpp/tinyasr_jni.c" "$CACHE/target/$triple/release/libtinyasr.a" \
+    -I "$SRC/include" "$ROOT/ondevice/src/main/cpp/tinyasr_jni.c" "$CACHE/target/$triple/release/libtinyasr.a" \
     -llog -lm -ldl -o "$out/libtinyasr_jni.so"
   echo "built $out/libtinyasr_jni.so ($(du -h "$out/libtinyasr_jni.so" | cut -f1))"
 done
 
-assets="$ROOT/app/src/main/assets/tinyasr"
+assets="$ROOT/ondevice/src/main/assets/tinyasr"
 mkdir -p "$assets"
 gunzip -c "$SRC/models/$MODEL.tzf.gz" > "$assets/$MODEL.tzf"
 gunzip -c "$SRC/models/silero_vad.onnx.gz" > "$assets/silero_vad.onnx"

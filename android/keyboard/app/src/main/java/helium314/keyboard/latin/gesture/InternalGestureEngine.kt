@@ -56,7 +56,7 @@ object InternalGestureEngine {
     }
     private val mainVocabularies = ConcurrentHashMap<Locale, SwipeVocabulary>()
     private val userVocabularies = ConcurrentHashMap<Locale, SwipeVocabulary>()
-    private val loading = ConcurrentHashMap.newKeySet<Locale>()
+    private val loading: MutableSet<Locale> = java.util.Collections.newSetFromMap(ConcurrentHashMap<Locale, Boolean>()) // newKeySet needs API 24
     private val userWordsLoadedAt = ConcurrentHashMap<Locale, Long>()
     private val localeOrder = ArrayList<Locale>() // most recently used last
 

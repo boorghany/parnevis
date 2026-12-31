@@ -2,7 +2,7 @@
 <!-- Persian Dictation: our strings in Persian. -->
 <resources>
     <string name="pd_app_name">پَرنویس</string>
-    <string name="english_ime_name">پَرنویس (پیش‌نمایش)</string>
+    <string name="english_ime_name">پَرنویس</string>
     <string name="pd_swipe_enable">دانلود کتابخانه تایپ اشاره‌ای گوگل</string>
     <string name="pd_swipe_enable_summary">پس از اجازه شما، یک فایل حدود ۱ مگابایتی برای این قابلیت دانلود می‌شود.</string>
     <string name="pd_swipe_consent">موتور تایپ اشاره‌ای گوگل به یک فایل کمکی از گوگل نیاز دارد که نمی‌توان آن را داخل برنامه گذاشت. موتور داخلی به این فایل نیازی ندارد. با اجازه شما، این فایل (حدود ۱ مگابایت) از GitHub دانلود می‌شود و پیش از نصب، درستی آن بررسی می‌شود. سپس تنظیمات دوباره باز می‌شود.</string>

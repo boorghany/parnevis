@@ -30,6 +30,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import local.voice2text.core.Corrections
 import local.voice2text.core.SpokenPunctuation
+import local.voice2text.ondevice.TinyAsrRecognizer
 
 /**
  * A voice-only keyboard used next to Gboard. It opens paused; 🎤 starts listening. The hypothesis in

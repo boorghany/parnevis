@@ -1,10 +1,10 @@
 import Foundation
 import Security
 
-/// Appends lines to ~/Library/Logs/PersianDictation.log for troubleshooting.
+/// Appends lines to ~/Library/Logs/Parnevis.log for troubleshooting.
 enum DiagnosticsLog {
     static let url = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Library/Logs/PersianDictation.log")
+        .appendingPathComponent("Library/Logs/Parnevis.log")
 
     /// In development mode, also log raw recognizer text.
     static var isVerbose: Bool { Settings.developmentMode }

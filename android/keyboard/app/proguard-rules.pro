@@ -12,3 +12,6 @@
 # after upgrading to gradle 8, stack traces contain "unknown source"
 -keepattributes SourceFile,LineNumberTable
 -dontobfuscate
+
+# Parnevis: tinyasr's JNI bridge (android/ondevice) calls these by name.
+-keep class local.voice2text.ondevice.TinyAsr { native <methods>; *; }

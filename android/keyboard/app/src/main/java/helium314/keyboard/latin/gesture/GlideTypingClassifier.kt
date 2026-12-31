@@ -69,7 +69,7 @@ class GlideTypingClassifier(keys: List<SwipeKey>, val params: Params = Params())
 
     /** char -> key index, [KEY_SKIP] or [KEY_NONE]; filled lazily. */
     private val charToKey = IntArray(0x10000) { KEY_UNSET }
-    private val codeToKey = HashMap<Int, Int>().apply { keyCodes.forEachIndexed { i, c -> putIfAbsent(c, i) } }
+    private val codeToKey = HashMap<Int, Int>().apply { keyCodes.forEachIndexed { i, c -> if (c !in this) put(c, i) } /* putIfAbsent needs API 24 */ }
 
     /** Key index a character is typed with, [KEY_SKIP] if it is typed without a key (ZWNJ, ء, diacritics), or
      *  [KEY_NONE] if the layout can't type it (the word can't be swiped). */
