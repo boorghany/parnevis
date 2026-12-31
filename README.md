@@ -1,6 +1,8 @@
-# Persian Dictation
+# Parnevis (پَرنویس) — Persian Dictation
 
-Persian (fa-IR) voice typing for macOS, Windows and Android, using Google's speech recognizer.
+Persian (fa-IR) voice typing for macOS, Windows and Android. Since 2.1.0 the Mac and Android apps recognize speech
+**on the device**, with Telegram's open-source [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0); the
+Windows app still uses Google's speech recognizer.
 
 - **macOS** — menu-bar app: press ⌃⌥Space, speak, and the text is pasted into any app.
 - **Windows** — notification-area app: press Ctrl+Alt+Space, speak, and the text is pasted into any app.
@@ -15,14 +17,17 @@ known publisher; the release notes explain how to open them.
 
 ## How it works
 
-The apps stream audio to the same Google endpoint that Chrome uses for the Web Speech API, with Chromium's public
+**Mac and Android (2.1.0+):** tinyasr's Persian model (~40 MB, INT4, CPU only) runs inside the app; audio never
+leaves the device and the Android app has no internet permission. It commits a sentence at each pause.
+
+**Windows:** the app streams audio to the same Google endpoint that Chrome uses for the Web Speech API, with Chromium's public
 API key. This endpoint is **unofficial and undocumented**: Google may change or block it at any time. Audio is sent
 only while you are dictating. This project is not affiliated with or endorsed by Google.
 
 ## Building
 
-- macOS (Swift package, macOS 13+): `./scripts/build-app.sh --install`
-- Android (Gradle, JDK 17): `android/build.sh`
+- macOS (Swift package, macOS 13+, rustup for tinyasr): `./scripts/build-app.sh --install`
+- Android (Gradle, JDK 17; first `android/offline/build-native.sh` with rustup + NDK): `android/build.sh`
 - Windows (Kotlin/JVM, packaged in a Windows VM): `windows/build.sh`
 
 `CLAUDE.md` holds detailed development notes (design, workarounds for Google bugs, testing).

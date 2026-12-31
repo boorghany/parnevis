@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Persian Dictation</string>
+	<string>Parnevis</string>
 	<key>CFBundleExecutable</key>
-	<string>PersianDictation</string>
+	<string>Parnevis</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.voice2text.PersianDictation</string>
 	<key>CFBundleName</key>
-	<string>Persian Dictation</string>
+	<string>Parnevis</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.6</string>
+	<string>2.1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>LSMinimumSystemVersion</key>
@@ -23,6 +23,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Persian Dictation listens to your microphone while dictation is on and sends the audio to Google's speech service to turn it into text.</string>
+	<string>Parnevis listens to your microphone while dictation is on and turns it into text on this Mac; the audio never leaves it.</string>
 </dict>
 </plist>

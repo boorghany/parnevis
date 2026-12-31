@@ -9,19 +9,11 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "--transcribe" 
     setvbuf(stdout, nil, _IOLBF, 0) // line-buffered even when piped
     let language = CommandLine.arguments.count >= 4 && !CommandLine.arguments[3].hasPrefix("--")
         ? CommandLine.arguments[3] : Settings.language
-    let recognizer = ContinuousRecognizer(apiKey: Settings.apiKey, language: language)
+    let recognizer = TinyAsrRecognizer(language: language)
     let start = Date()
     func stamp() -> String { String(format: "[%.2fs]", Date().timeIntervalSince(start)) }
     recognizer.log = { print(stamp(), $0) }
-    // Testing: --simulate-freeze silence:<session>:<seconds> | empty-final:<session>
-    if let i = CommandLine.arguments.firstIndex(of: "--simulate-freeze"), i + 1 < CommandLine.arguments.count {
-        let parts = CommandLine.arguments[i + 1].split(separator: ":")
-        if parts.first == "silence", parts.count == 3, let n = Int(parts[1]), let t = Double(parts[2]) {
-            recognizer.simulatedFault = .silence(session: n, after: t)
-        } else if parts.first == "empty-final", parts.count == 2, let n = Int(parts[1]) {
-            recognizer.simulatedFault = .emptyFinal(session: n)
-        }
-    }
+    recognizer.verbose = CommandLine.arguments.contains("--verbose")
     recognizer.onInterim = { if !$0.isEmpty { print(stamp(), "interim:", $0) } }
     recognizer.onFinal = { print(stamp(), "FINAL:", $0) }
     recognizer.onEnd = { error in

@@ -24,7 +24,8 @@ android {
         minSdk = 28 // InputMethodService.switchToPreviousInputMethod()
         targetSdk = 35
         versionCode = buildNumber
-        versionName = "1.0.5"
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        versionName = "2.1.0"
     }
 
     signingConfigs {
@@ -47,6 +48,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    // The model is already int4: storing it uncompressed lets Android read it without inflating 40 MB.
+    androidResources { noCompress += listOf("tzf", "onnx") }
 
     kotlinOptions {
         jvmTarget = "17"

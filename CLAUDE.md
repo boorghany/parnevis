@@ -58,7 +58,19 @@ Personal use at first; since 2026-10-19 the Android app is also being published 
 - To debug a recognition problem: find the session's recording, **replay it** (see Testing), reproduce,
   fix, then rerun the regression set. Measure before guessing — every workaround below came from logs.
 
-## The engine (shared by both apps)
+## The engine since 2.1.0 (Mac and Android): tinyasr, on the device
+
+The user's decision (2026-12-31), after testing it on the Mac: the Mac app and the Android keyboard recognize speech
+with Telegram's open-source **tinyasr** (https://github.com/dkaraush/tinyasr, Apache-2.0, pinned commit in
+`scripts/build-tinyasr.sh` and `android/offline/build-native.sh`), Persian model `fa.tzf` (~40 MB) + Silero VAD.
+The app name is **Parnevis** (پَرنویس). `TinyAsrRecognizer` (Swift and Kotlin) keeps `ContinuousRecognizer`'s
+interface; one live session per dictation, sentences committed at pauses. The model's own punctuation beside a
+spoken command is dropped, and a sentence's final mark is held back until the next sentence (so «… نده» + pause +
+«علامت سوال» gives one «؟»). Native outputs (`vendor/`, `jniLibs/`, `assets/tinyasr/`) are git-ignored and built
+by those scripts. The Windows app and the Google notes below are still the Windows engine. Experiments go on
+branch `offline-tinyasr`.
+
+## The Google engine (Windows; Mac and Android before 2.1.0)
 
 Google's **full-duplex streaming endpoint** used by Chrome's Web Speech API (unofficial; the user tested
 its Persian quality in Chrome and approved it). Gboard's own backend (`speechs3proto2-pa`, S3 protocol)

@@ -28,9 +28,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import local.voice2text.core.ContinuousRecognizer
 import local.voice2text.core.Corrections
-import local.voice2text.core.SpeechStream
 import local.voice2text.core.SpokenPunctuation
 
 /**
@@ -49,7 +47,7 @@ class VoiceInputService : InputMethodService() {
     /** The latest interim hypothesis (raw), kept so a pause can type it in without waiting. */
     private var lastInterim = ""
     private var state = State.IDLE
-    private var recognizer: ContinuousRecognizer? = null
+    private var recognizer: TinyAsrRecognizer? = null
     private var mic: MicCapture? = null
     /** Runs once the last result is committed after stopping (e.g. press Enter, return to Gboard). */
     private var afterFinish: (() -> Unit)? = null
@@ -212,7 +210,7 @@ class VoiceInputService : InputMethodService() {
             })
         }
         val version = TextView(this).apply {
-            text = "Persian Dictation ${versionDisplay(this@VoiceInputService)}"
+            text = "${getString(R.string.app_name)} ${versionDisplay(this@VoiceInputService)}"
             textSize = 10f
             setTextColor(muted)
             gravity = Gravity.CENTER
@@ -367,10 +365,9 @@ class VoiceInputService : InputMethodService() {
         }
         if (::status.isInitialized) status.setOnClickListener(null)
         val dev = Settings.developmentMode(this)
-        val r = ContinuousRecognizer(SpeechStream.DEFAULT_API_KEY, Settings.LANGUAGE).apply {
+        val r = TinyAsrRecognizer(applicationContext).apply {
             log = AppLog::write
             verbose = dev
-            recordingDir = if (dev) AppLog.recordingsDir(this@VoiceInputService).also { local.voice2text.core.WavRecorder.pruneOld(it) } else null
             onInterim = { text -> main.post { showInterim(text) } }
             onFinal = { text -> main.post { commitFinal(text) } }
             onEnd = { error -> main.post { recognizerEnded(error) } }
@@ -416,7 +413,7 @@ class VoiceInputService : InputMethodService() {
             }
         }
         finishTimeout = timeout
-        main.postDelayed(timeout, 6_000)
+        main.postDelayed(timeout, 15_000)
     }
 
     private fun recognizerEnded(error: Throwable?) {
@@ -433,7 +430,7 @@ class VoiceInputService : InputMethodService() {
         sentWords = 0
         render()
         if (error != null) {
-            showStatus(if (wasListening) "Connection problem: ${error.message}. Check internet/VPN, then tap the mic." else "Stopped: ${error.message}")
+            showStatus("خطای موتور گفتار: ${error.message}")
         }
         val next = afterFinish
         afterFinish = null

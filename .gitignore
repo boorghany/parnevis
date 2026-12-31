@@ -9,3 +9,9 @@ android/signing/
 windows/build/
 windows/dist/
 testdata/private-recordings/
+
+# tinyasr for the Mac app: built by scripts/build-tinyasr.sh.
+vendor/
+# Android: tinyasr native library and model, built by android/offline/build-native.sh.
+android/app/src/main/jniLibs/
+android/app/src/main/assets/tinyasr/
