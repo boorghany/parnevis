@@ -41,6 +41,10 @@ class SpokenPunctuationTest {
         for ((input, expected) in cases) assertEquals(expected, SpokenPunctuation.apply(input, "fa-IR"), input)
     }
 
+    @Test fun marksOffKeepsPunctuationWords() = assertEquals(
+        "باید نقطه یا علامت سوال بذاره.\nخط دوم",
+        SpokenPunctuation.apply("باید نقطه یا علامت سوال بذاره. خط بعد خط دوم", "fa-IR", marks = false))
+
     @Test fun englishUntouched() = assertEquals("hello period", SpokenPunctuation.apply("hello period", "en-US"))
 }
 
@@ -66,6 +70,10 @@ class CorrectionsTest {
         assertEquals("شرکت نآد", Corrections.apply("شرکت ناد", "fa-IR"))
         assertEquals("نادر", Corrections.apply("نادر", "fa-IR"))
     }
+
+    @Test fun marksOffKeepsPunctuationWords() = assertEquals(
+        "باید نقطه یا علامت سوال بذاره.\nخط دوم",
+        SpokenPunctuation.apply("باید نقطه یا علامت سوال بذاره. خط بعد خط دوم", "fa-IR", marks = false))
 
     @Test fun englishUntouched() = assertEquals("عرشیا", Corrections.apply("عرشیا", "en-US"))
 }

@@ -1,11 +1,11 @@
 #!/bin/zsh
-# Offline edition: builds Telegram's tinyasr (https://github.com/dkaraush/tinyasr, Apache-2.0) for this Mac into
+# Builds Telegram's tinyasr (https://github.com/dkaraush/tinyasr, Apache-2.0) for this Mac into
 # vendor/tinyasr/lib/libtinyasr.a and puts the Persian model and Silero VAD into vendor/tinyasr/models/.
 # Git-ignored outputs; build-app.sh runs this when they are missing. Needs rustup (or cargo).
 set -euo pipefail
 
 TINYASR_REPO="https://github.com/dkaraush/tinyasr.git"
-TINYASR_COMMIT="c2e03f26442ab2e4b9e14c3919a85eede2f86d84" # same as android/offline/build-native.sh
+TINYASR_COMMIT="c2e03f26442ab2e4b9e14c3919a85eede2f86d84" # same as android/offline/build-native.sh on branch offline-tinyasr
 MODEL="fa"
 
 ROOT="${0:A:h:h}"

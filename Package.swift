@@ -1,7 +1,7 @@
 // swift-tools-version:5.10
 import PackageDescription
 
-// Offline edition: speech is recognized on this Mac by Telegram's tinyasr (Rust, Apache-2.0), linked as the
+// Speech is recognized on this Mac by Telegram's tinyasr (Rust, Apache-2.0), linked as the
 // static library vendor/tinyasr/lib/libtinyasr.a that scripts/build-tinyasr.sh builds.
 let tinyasrLib = Context.packageDirectory + "/vendor/tinyasr/lib"
 

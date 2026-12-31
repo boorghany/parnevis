@@ -1,10 +1,9 @@
-# Parnevis Offline (پَرنویس آفلاین)
+# On-device recognition (tinyasr)
 
-A fork of the Android voice keyboard that recognizes speech **on the phone**, with Telegram's open-source
+Since 2.1.0 the Android voice keyboard (پَرنویس, Parnevis) recognizes speech **on the phone**, with Telegram's open-source
 [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0, INT4 Zipformer, Persian model `fa.tzf`, ~40 MB, CPU only)
 instead of Google's streaming endpoint. The app has no internet permission.
 
-- Separate app id `ir.boorghany.persiandictation.offline`, so it installs next to the online keyboard.
 - `app/src/main/cpp/tinyasr_jni.c`: JNI bridge; `TinyAsr.kt` loads the model once on a thread pinned to the big cores;
   `TinyAsrRecognizer.kt` has the same interface the keyboard used for `ContinuousRecognizer`.
 - tinyasr's end-of-turn head commits a sentence at a pause (→ final); open words come as partials (→ interim).

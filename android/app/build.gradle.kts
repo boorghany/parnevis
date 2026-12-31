@@ -25,7 +25,7 @@ android {
         targetSdk = 35
         versionCode = buildNumber
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-        versionName = "1.0.0-offline"
+        versionName = "2.1.0"
     }
 
     signingConfigs {

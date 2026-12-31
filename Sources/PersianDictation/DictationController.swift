@@ -161,7 +161,7 @@ final class DictationController {
         r.verbose = Settings.developmentMode
         r.onInterim = { [weak self] text in
             guard let self else { return }
-            let preview = SpokenPunctuation.apply(Corrections.apply(text, language: self.language), language: self.language)
+            let preview = SpokenPunctuation.apply(Corrections.apply(text, language: self.language), language: self.language, marks: false)
             self.overlay.show(preview.isEmpty ? self.placeholder
                 : (self.pendingBreaks + preview).replacingOccurrences(of: "\n", with: " ↵ ")
                     .replacingOccurrences(of: SpokenPunctuation.enter, with: " ⏎ "))
@@ -195,7 +195,7 @@ final class DictationController {
     }
 
     private func insert(_ raw: String) {
-        let text = SpokenPunctuation.apply(Corrections.apply(raw, language: language), language: language)
+        let text = SpokenPunctuation.apply(Corrections.apply(raw, language: language), language: language, marks: false)
         // "اینتر": paste what came before it, press Return (send in chat apps), then go on.
         for (i, part) in text.components(separatedBy: SpokenPunctuation.enter).enumerated() {
             if i > 0 { pressReturn() }

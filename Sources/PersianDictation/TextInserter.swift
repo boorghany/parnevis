@@ -47,6 +47,14 @@ enum TextInserter {
             afterReturn.append { insert(text) }
             return
         }
+        // The app hasn't read our last paste yet: add this text to it. A second paste right away would replace the
+        // clipboard before the first ⌘V is served, and the first text would be lost (tinyasr can deliver two
+        // finals in the same instant, e.g. when Enter stops dictation).
+        if unread, let provider, !provider.wasRead {
+            provider.text += text
+            DiagnosticsLog.verbose("paste joined to the one not read yet")
+            return
+        }
         let pasteboard = NSPasteboard.general
         restore?.cancel()
         UserPasteWatch.disable()
@@ -194,7 +202,10 @@ enum TextInserter {
 
 /// Supplies the pasted text when an app asks for it, and reports when that happened.
 private final class PasteProvider: NSObject, NSPasteboardItemDataProvider {
-    private let text: String
+    /// May grow until the app reads it (see TextInserter.insert).
+    var text: String
+    /// Set the moment the app asks for the text (on the main thread, before `onRead` runs).
+    private(set) var wasRead = false
     private let onRead: (Date) -> Void
 
     init(text: String, onRead: @escaping (Date) -> Void) {
@@ -203,6 +214,7 @@ private final class PasteProvider: NSObject, NSPasteboardItemDataProvider {
     }
 
     func pasteboard(_ pasteboard: NSPasteboard?, item: NSPasteboardItem, provideDataForType type: NSPasteboard.PasteboardType) {
+        wasRead = true
         item.setString(text, forType: type)
         let now = Date()
         DispatchQueue.main.async { self.onRead(now) }

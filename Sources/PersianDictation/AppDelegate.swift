@@ -237,9 +237,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 enum AppVersion {
-    /// The app's name from Info.plist ("Parnevis Offline").
+    /// The app's name from Info.plist ("Parnevis").
     static var name: String {
-        Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Parnevis Offline"
+        Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Parnevis"
     }
 
     /// e.g. "0.1.0 (build 12)". The build number is bumped by scripts/build-app.sh on every build.

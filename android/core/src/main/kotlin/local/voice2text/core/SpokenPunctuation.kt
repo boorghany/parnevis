@@ -36,9 +36,12 @@ object SpokenPunctuation {
     private const val NOT_WORD_BEFORE = "(?<![\\p{L}\\p{M}\\u200C])"
     private const val NOT_WORD_AFTER = "(?![\\p{L}\\p{M}\\u200C])"
 
+    private class Command(val pattern: Pattern, val replacement: String, val isMark: Boolean)
+
     private val commands = persian.map { (phrase, symbol) ->
         val words = phrase.split(' ').joinToString("\\s+") { Pattern.quote(it) }
-        Pattern.compile(NOT_WORD_BEFORE + words + NOT_WORD_AFTER) to Matcher.quoteReplacement(symbol)
+        Command(Pattern.compile(NOT_WORD_BEFORE + words + NOT_WORD_AFTER), Matcher.quoteReplacement(symbol),
+            isMark = !symbol.startsWith("\n") && symbol != ENTER.toString())
     }
 
     /** Characters that attach to the previous word, so no space goes before them. */
@@ -50,10 +53,14 @@ object SpokenPunctuation {
     /** Text ending like this attaches to whatever comes next, so no space goes after it. */
     fun attachesToNext(text: String) = text.endsWith('\n') || text.endsWith('(') || text.endsWith(ENTER)
 
-    fun apply(text: String, language: String): String {
+    /**
+     * [marks] false (tinyasr, which punctuates by itself): only line breaks and Enter are commands; «نقطه»,
+     * «علامت سوال»… stay words, so talking about punctuation doesn't turn into marks.
+     */
+    fun apply(text: String, language: String, marks: Boolean = true): String {
         if (!language.startsWith("fa")) return text
         var s = text
-        for ((pattern, replacement) in commands) s = pattern.matcher(s).replaceAll(replacement)
+        for (c in commands) if (marks || !c.isMark) s = c.pattern.matcher(s).replaceAll(c.replacement)
         // No space before punctuation.
         s = s.replace(Regex("[ \\t]+([$SYMBOLS])"), "$1")
         // One space after punctuation when a word follows (but leave decimals like 3.5 alone).
