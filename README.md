@@ -19,7 +19,8 @@ known publisher; the release notes explain how to open them.
 ## How it works
 
 **Mac and Android (2.1.0+):** tinyasr's Persian model (~40 MB, INT4, CPU only) runs inside the app; audio never
-leaves the device and the Android app has no internet permission. It commits a sentence at each pause.
+leaves the device. It commits a sentence at each pause. (The Android keyboard keeps the internet permission only for
+the optional download of Google's gesture-typing library, which it asks about first.)
 
 **Windows:** the app streams audio to the same Google endpoint that Chrome uses for the Web Speech API, with Chromium's public
 API key. This endpoint is **unofficial and undocumented**: Google may change or block it at any time. Audio is sent
@@ -28,13 +29,14 @@ only while you are dictating. This project is not affiliated with or endorsed by
 ## Building
 
 - macOS (Swift package, macOS 13+, rustup for tinyasr): `./scripts/build-app.sh --install`
-- Android (Gradle, JDK 17; first `android/offline/build-native.sh` with rustup + NDK): `android/build.sh`
+- Android (Gradle, JDK 17; first `android/offline/build-native.sh` with rustup + NDK): in `android/keyboard`,
+  `./gradlew :app:assembleRelease -PbuildNumber=N`
 - Windows (Kotlin/JVM, packaged in a Windows VM): `windows/build.sh`
 
 `CLAUDE.md` holds detailed development notes (design, workarounds for Google bugs, testing).
 
 ## License
 
-[MIT](LICENSE), except `android/keyboard/`: the full Android keyboard (in progress, branch `full-keyboard`) is a fork of
+[MIT](LICENSE), except `android/keyboard/`: the Android keyboard is a fork of
 [HeliBoard](https://github.com/Helium314/HeliBoard) and is GPL-3.0 (see `android/keyboard/LICENSE`). Its bundled Persian
 dictionary comes from [Helium314/aosp-dictionaries](https://codeberg.org/Helium314/aosp-dictionaries) (CC BY 4.0).
