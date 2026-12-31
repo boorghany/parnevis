@@ -9,3 +9,7 @@ android/signing/
 windows/build/
 windows/dist/
 testdata/private-recordings/
+
+# Offline edition (tinyasr): built by android/offline/build-native.sh.
+android/app/src/main/jniLibs/
+android/app/src/main/assets/tinyasr/

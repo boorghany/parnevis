@@ -94,7 +94,7 @@ object DiagnosticsExport {
             AndroidSettings.Secure.getString(context.contentResolver, AndroidSettings.Secure.DEFAULT_INPUT_METHOD)
         }.getOrElse { "unknown ($it)" }
         return """
-            Persian Dictation ${versionDisplay(context)}
+            Persian Dictation Offline ${versionDisplay(context)}
             Created: ${Date()} (time zone ${TimeZone.getDefault().id})
             Device: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE})
             Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), build ${Build.DISPLAY}

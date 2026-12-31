@@ -57,13 +57,13 @@ class SetupActivity : Activity() {
         column.addView(heading("1. Microphone"))
         // Privacy notice before the permission request (Cafe Bazaar requires it for private data).
         column.addView(body(
-            "While the keyboard is listening, your voice is sent to Google's speech recognition service " +
-            "to turn it into text. The app doesn't store your voice or text and sends them nowhere else " +
-            "(unless you turn on development mode below, which saves them only on this phone)."))
+            "Speech is recognized on this phone by Telegram's open-source tinyasr model: your voice and text " +
+            "never leave the phone, and the app has no internet permission. It stores nothing " +
+            "(unless you turn on development mode below, which saves the log only on this phone)."))
         column.addView(body(
-            "وقتی صفحه‌کلید در حال گوش دادن است، صدای شما برای تبدیل به متن به سرویس تشخیص گفتار گوگل " +
-            "فرستاده می‌شود. برنامه صدا یا متن شما را ذخیره نمی‌کند و به جای دیگری نمی‌فرستد " +
-            "(مگر حالت توسعه را در پایین همین صفحه روشن کنید که آن‌ها را فقط روی همین گوشی ذخیره می‌کند).").apply {
+            "گفتار روی همین گوشی با مدل متن‌باز tinyasr تلگرام به متن تبدیل می‌شود: صدا و متن شما از گوشی " +
+            "بیرون نمی‌رود و برنامه اجازه‌ی دسترسی به اینترنت ندارد. برنامه چیزی ذخیره نمی‌کند " +
+            "(مگر حالت توسعه را در پایین همین صفحه روشن کنید که گزارش را فقط روی همین گوشی ذخیره می‌کند).").apply {
             textDirection = android.view.View.TEXT_DIRECTION_RTL
             setPadding(0, pad(8), 0, 0)
         })
@@ -86,7 +86,7 @@ class SetupActivity : Activity() {
         column.addView(heading("3. Use it"))
         column.addView(body(
             "Keep Gboard as your keyboard. To dictate, switch keyboards with one tap: the keyboard icon at " +
-            "the bottom of the screen, or a long press on Gboard's space bar, then pick Persian Dictation. " +
+            "the bottom of the screen, or a long press on Gboard's space bar, then pick ${getString(R.string.app_name)}. " +
             "Tap the mic to start listening, and again to pause.\n\n" +
             "⌨ goes back to Gboard. ⌫ deletes a whole word, ◀ ▶ move the cursor by words " +
             "(hold them to repeat).\n\n" +
@@ -164,8 +164,8 @@ class SetupActivity : Activity() {
         micButton.visibility = if (mic) View.GONE else View.VISIBLE
         val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         val enabled = imm.enabledInputMethodList.any { it.packageName == packageName }
-        keyboardStatus.text = if (enabled) "✓ Persian Dictation is turned on"
-                              else "✗ Turn on “Persian Dictation” in the list (Android will show a standard warning for any new keyboard)."
+        keyboardStatus.text = if (enabled) "✓ ${getString(R.string.app_name)} is turned on"
+                              else "✗ Turn on “${getString(R.string.app_name)}” in the list (Android will show a standard warning for any new keyboard)."
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
