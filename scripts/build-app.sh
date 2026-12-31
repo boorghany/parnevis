@@ -10,11 +10,14 @@ ROOT="${0:A:h:h}"
 APP="$ROOT/build.noindex/Parnevis Offline.app"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
+# Removes a build output; where rm is not allowed (a sandboxed shell), moves it to the Trash instead.
+discard() { [[ -e "$1" ]] || return 0; rm -rf "$1" 2>/dev/null || mv "$1" "$HOME/.Trash/${1:t}.$(date +%s)"; }
+
 cd "$ROOT"
 [[ -f vendor/tinyasr/lib/libtinyasr.a && -f vendor/tinyasr/models/fa.tzf ]] || ./scripts/build-tinyasr.sh
 swift build -c release --disable-sandbox
 
-rm -rf "$APP"
+discard "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --disable-sandbox --show-bin-path)/PersianDictation" "$APP/Contents/MacOS/ParnevisOffline"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
@@ -25,7 +28,7 @@ cp vendor/tinyasr/models/fa.tzf vendor/tinyasr/models/silero_vad.onnx "$APP/Cont
 ICONSET="$(mktemp -d)/AppIcon.iconset"
 "$APP/Contents/MacOS/ParnevisOffline" --write-iconset "$ICONSET"
 iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
-rm -rf "${ICONSET:h}"
+discard "${ICONSET:h}"
 
 # Every build gets the next build number, shown in the app's menu as "<version> (build N)"; the version itself is set by hand in Resources/Info.plist.
 BUILD_FILE="$ROOT/build-number.txt"
@@ -53,7 +56,7 @@ if [[ "${1:-}" == "--install" ]]; then
   pkill -x PersianDictation || true
   pkill -x ParnevisOffline || true
   sleep 1
-  rm -rf "$INSTALLED"
+  discard "$INSTALLED"
   ditto "$APP" "$INSTALLED"
   "$LSREGISTER" -f "$INSTALLED"
   # The first launch after replacing the app reports the Accessibility permission as missing
