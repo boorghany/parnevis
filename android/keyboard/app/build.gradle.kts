@@ -22,7 +22,7 @@ android {
         minSdk = 21
         targetSdk = 37
         versionCode = (findProperty("buildNumber") as String?)?.toInt() ?: 30
-        versionName = "2.1.1"
+        versionName = "2.1.2"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("arm64-v8a")) // the phones and emulator we test on
