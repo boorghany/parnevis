@@ -15,9 +15,12 @@ SRC="$CACHE/tinyasr"
 export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
 
 mkdir -p "$CACHE"
-[[ -d "$SRC/.git" ]] || git clone -q "$TINYASR_REPO" "$SRC"
-if [[ "$(git -C "$SRC" rev-parse HEAD)" != "$TINYASR_COMMIT" ]]; then
-  git -C "$SRC" fetch -q origin && git -C "$SRC" checkout -q "$TINYASR_COMMIT"
+# A source copy with .tinyasr-commit holding the pinned commit (no .git: the repo's history is ~3 GB) is used as is.
+if [[ "$(cat "$SRC/.tinyasr-commit" 2>/dev/null)" != "$TINYASR_COMMIT" ]]; then
+  [[ -d "$SRC/.git" ]] || { rm -rf "$SRC"; git clone -q --filter=blob:none "$TINYASR_REPO" "$SRC"; }
+  if [[ "$(git -C "$SRC" rev-parse HEAD)" != "$TINYASR_COMMIT" ]]; then
+    git -C "$SRC" fetch -q origin && git -C "$SRC" checkout -q "$TINYASR_COMMIT"
+  fi
 fi
 
 TRIPLE=aarch64-apple-darwin
