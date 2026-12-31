@@ -91,8 +91,8 @@ class SetupActivity : Activity() {
             "⌨ goes back to Gboard. ⌫ deletes a whole word, ◀ ▶ move the cursor by words " +
             "(hold them to repeat).\n\n" +
             // Isolate each Persian word so it doesn't reorder the English sentence around it.
-            "Say ${listOf("نقطه", "ویرگول", "علامت سوال", "دو نقطه", "پرانتز باز", "پرانتز بسته").joinToString(", ") { "\u2068«$it»\u2069" }}" +
-            ", \u2068«خط بعد»\u2069 (new line) or \u2068«پاراگراف بعد»\u2069 (new paragraph) for punctuation."))
+            "Punctuation is added by the recognizer itself. Say \u2068«خط بعد»\u2069 (new line), " +
+            "\u2068«پاراگراف بعد»\u2069 (new paragraph) or \u2068«اینتر»\u2069 (Enter / send)."))
         column.addView(Button(this).apply {
             text = "Switch keyboard now"
             setOnClickListener { (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() }

@@ -38,13 +38,15 @@ enum SpokenPunctuation {
         text.hasSuffix("\n") || text.hasSuffix("(") || text.hasSuffix(enter)
     }
 
-    static func apply(_ text: String, language: String) -> String {
+    /// `marks: false` (tinyasr, which punctuates by itself): only line breaks and Enter are commands; «نقطه»,
+    /// «علامت سوال»… stay words, so talking about punctuation doesn't turn into marks.
+    static func apply(_ text: String, language: String, marks: Bool = true) -> String {
         guard language.hasPrefix("fa") else { return text }
         var s = text
         // A "word" here can contain letters, combining marks and ZWNJ, so "نقطه‌ی" is left alone.
         let notWordBefore = "(?<![\\p{L}\\p{M}\\u200C])"
         let notWordAfter = "(?![\\p{L}\\p{M}\\u200C])"
-        for (phrase, symbol) in persian {
+        for (phrase, symbol) in persian where marks || symbol.hasPrefix("\n") || symbol == enter {
             let words = phrase.split(separator: " ")
                 .map { NSRegularExpression.escapedPattern(for: String($0)) }
                 .joined(separator: "\\s+")

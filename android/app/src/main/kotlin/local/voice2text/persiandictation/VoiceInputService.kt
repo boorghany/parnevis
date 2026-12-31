@@ -513,7 +513,7 @@ class VoiceInputService : InputMethodService() {
     /** Spoken punctuation and corrections; the words the app already took (see [sentWords]) left out. */
     private fun format(raw: String): String {
         val words = if (sentWords > 0) raw.trim().split(WHITESPACE).filter { it.isNotEmpty() }.drop(sentWords).joinToString(" ") else raw
-        return SpokenPunctuation.apply(Corrections.apply(words, Settings.LANGUAGE), Settings.LANGUAGE)
+        return SpokenPunctuation.apply(Corrections.apply(words, Settings.LANGUAGE), Settings.LANGUAGE, marks = false)
     }
 
     private fun showInterim(raw: String) {

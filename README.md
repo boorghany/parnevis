@@ -8,7 +8,8 @@ Windows app still uses Google's speech recognizer.
 - **Windows** — notification-area app: press Ctrl+Alt+Space, speak, and the text is pasted into any app.
 - **Android** — a voice-only keyboard to use next to Gboard (also on [Cafe Bazaar](https://cafebazaar.ir/app/ir.boorghany.persiandictation)).
 
-Say «نقطه», «ویرگول», «علامت سوال», «خط بعد», «پاراگراف بعد» or «اینتر» for punctuation, new lines and Enter.
+Mac and Android punctuate by themselves; say «خط بعد», «پاراگراف بعد» or «اینتر» for new lines and Enter. (Windows:
+also «نقطه», «ویرگول», «علامت سوال» for punctuation.)
 
 ## Download
 

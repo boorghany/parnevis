@@ -64,9 +64,10 @@ The user's decision (2026-12-31), after testing it on the Mac: the Mac app and t
 with Telegram's open-source **tinyasr** (https://github.com/dkaraush/tinyasr, Apache-2.0, pinned commit in
 `scripts/build-tinyasr.sh` and `android/offline/build-native.sh`), Persian model `fa.tzf` (~40 MB) + Silero VAD.
 The app name is **Parnevis** (پَرنویس). `TinyAsrRecognizer` (Swift and Kotlin) keeps `ContinuousRecognizer`'s
-interface; one live session per dictation, sentences committed at pauses. The model's own punctuation beside a
-spoken command is dropped, and a sentence's final mark is held back until the next sentence (so «… نده» + pause +
-«علامت سوال» gives one «؟»). Native outputs (`vendor/`, `jniLibs/`, `assets/tinyasr/`) are git-ignored and built
+interface; one live session per dictation, sentences committed at pauses. **The model punctuates by itself**, so
+spoken punctuation is off on Mac and Android (`SpokenPunctuation.apply(…, marks: false)`): «نقطه», «علامت سوال»…
+stay words (the user's feedback 2026-12-31: talking about punctuation turned into marks and clashed with the
+model's); only «خط بعد», «پاراگراف بعد» and «اینتر» are commands. Native outputs (`vendor/`, `jniLibs/`, `assets/tinyasr/`) are git-ignored and built
 by those scripts. The Windows app and the Google notes below are still the Windows engine. Experiments go on
 branch `offline-tinyasr`.
 
