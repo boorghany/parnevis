@@ -17,7 +17,7 @@ final class DictationController {
 
     private let overlay = OverlayPanel()
     private var audio: AudioCapture?
-    private var recognizer: ContinuousRecognizer?
+    private var recognizer: TinyAsrRecognizer?
     private var insertedAny = false
     private var lastInsertAttachesToNext = false
     /// Line breaks that ended the last final, not pasted yet: many editors (web text boxes, Quill)
@@ -66,7 +66,7 @@ final class DictationController {
         let trusted = TextInserter.isTrusted(prompt: true)
         DiagnosticsLog.write("start accessibilityTrusted=\(trusted)")
         guard trusted else {
-            flash("Allow Persian Dictation under System Settings → Privacy & Security → Accessibility, then try again.")
+            flash("Allow \(AppVersion.name) under System Settings → Privacy & Security → Accessibility, then try again.")
             watchForAccessibilityGrant()
             return
         }
@@ -157,9 +157,8 @@ final class DictationController {
     // MARK: Streaming
 
     private func startRecognizer() {
-        let r = ContinuousRecognizer(apiKey: Settings.apiKey, language: language)
+        let r = TinyAsrRecognizer(language: language)
         r.verbose = Settings.developmentMode
-        r.recordSessions = Settings.developmentMode
         r.onInterim = { [weak self] text in
             guard let self else { return }
             let preview = SpokenPunctuation.apply(Corrections.apply(text, language: self.language), language: self.language)
@@ -271,11 +270,7 @@ final class DictationController {
     }
 
     private func describe(_ error: Error) -> String {
-        let ns = error as NSError
-        if ns.domain == NSURLErrorDomain {
-            return "Can't reach Google's speech server (\(ns.localizedDescription)). Check your connection or VPN."
-        }
-        return error.localizedDescription
+        error.localizedDescription
     }
 
     /// Show a message in the overlay for a few seconds.

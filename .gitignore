@@ -13,3 +13,6 @@ testdata/private-recordings/
 # Offline edition (tinyasr): built by android/offline/build-native.sh.
 android/app/src/main/jniLibs/
 android/app/src/main/assets/tinyasr/
+
+# Offline edition (tinyasr) for the Mac: built by scripts/build-tinyasr.sh.
+vendor/

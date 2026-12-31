@@ -86,7 +86,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func buildMenu() -> NSMenu {
         let menu = NSMenu()
 
-        let versionItem = NSMenuItem(title: "Persian Dictation \(AppVersion.display)", action: nil, keyEquivalent: "")
+        let versionItem = NSMenuItem(title: "\(AppVersion.name) \(AppVersion.display)", action: nil, keyEquivalent: "")
         versionItem.isEnabled = false
         menu.addItem(versionItem)
         menu.delegate = self
@@ -128,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(shareDiagnosticsItem)
         menu.addItem(.separator())
 
-        menu.addItem(NSMenuItem(title: "Quit Persian Dictation",
+        menu.addItem(NSMenuItem(title: "Quit \(AppVersion.name)",
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
@@ -237,6 +237,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 enum AppVersion {
+    /// The app's name from Info.plist ("Parnevis Offline").
+    static var name: String {
+        Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Parnevis Offline"
+    }
+
     /// e.g. "0.1.0 (build 12)". The build number is bumped by scripts/build-app.sh on every build.
     static var display: String {
         let info = Bundle.main.infoDictionary ?? [:]

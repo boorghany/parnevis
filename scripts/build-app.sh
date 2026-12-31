@@ -1,25 +1,29 @@
 #!/bin/zsh
-# Builds build/Persian Dictation.app from the Swift package.
-# With --install, also replaces /Applications/Persian Dictation.app and launches it.
+# Offline edition: builds build.noindex/Parnevis Offline.app (speech recognized on this Mac by tinyasr).
+# With --install, also replaces /Applications/Parnevis Offline.app and launches it (quitting the online
+# Persian Dictation first: both use the same hotkey).
 set -euo pipefail
 
 ROOT="${0:A:h:h}"
 # ".noindex" keeps Spotlight from registering this copy with LaunchServices. Several
 # registered copies with one bundle id confuse macOS's Accessibility permission.
-APP="$ROOT/build.noindex/Persian Dictation.app"
+APP="$ROOT/build.noindex/Parnevis Offline.app"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 cd "$ROOT"
+[[ -f vendor/tinyasr/lib/libtinyasr.a && -f vendor/tinyasr/models/fa.tzf ]] || ./scripts/build-tinyasr.sh
 swift build -c release
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$(swift build -c release --show-bin-path)/PersianDictation" "$APP/Contents/MacOS/PersianDictation"
+cp "$(swift build -c release --show-bin-path)/PersianDictation" "$APP/Contents/MacOS/ParnevisOffline"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+mkdir -p "$APP/Contents/Resources/tinyasr"
+cp vendor/tinyasr/models/fa.tzf vendor/tinyasr/models/silero_vad.onnx "$APP/Contents/Resources/tinyasr/"
 
 # App icon, drawn by the app itself (AppIcon.swift) so it matches the menu-bar icon.
 ICONSET="$(mktemp -d)/AppIcon.iconset"
-"$APP/Contents/MacOS/PersianDictation" --write-iconset "$ICONSET"
+"$APP/Contents/MacOS/ParnevisOffline" --write-iconset "$ICONSET"
 iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
 rm -rf "${ICONSET:h}"
 
@@ -45,8 +49,9 @@ fi
 echo "Built: $APP — version $VERSION"
 
 if [[ "${1:-}" == "--install" ]]; then
-  INSTALLED="/Applications/Persian Dictation.app"
+  INSTALLED="/Applications/Parnevis Offline.app"
   pkill -x PersianDictation || true
+  pkill -x ParnevisOffline || true
   sleep 1
   rm -rf "$INSTALLED"
   ditto "$APP" "$INSTALLED"
@@ -56,7 +61,7 @@ if [[ "${1:-}" == "--install" ]]; then
   sleep 2
   open "$INSTALLED"
   sleep 3
-  pkill -x PersianDictation || true
+  pkill -x ParnevisOffline || true
   sleep 2
   open "$INSTALLED"
   echo "Installed and launched: $INSTALLED — version $VERSION"
