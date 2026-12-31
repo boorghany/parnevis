@@ -12,11 +12,11 @@ LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchSe
 
 cd "$ROOT"
 [[ -f vendor/tinyasr/lib/libtinyasr.a && -f vendor/tinyasr/models/fa.tzf ]] || ./scripts/build-tinyasr.sh
-swift build -c release
+swift build -c release --disable-sandbox
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$(swift build -c release --show-bin-path)/PersianDictation" "$APP/Contents/MacOS/ParnevisOffline"
+cp "$(swift build -c release --disable-sandbox --show-bin-path)/PersianDictation" "$APP/Contents/MacOS/ParnevisOffline"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 mkdir -p "$APP/Contents/Resources/tinyasr"
 cp vendor/tinyasr/models/fa.tzf vendor/tinyasr/models/silero_vad.onnx "$APP/Contents/Resources/tinyasr/"
