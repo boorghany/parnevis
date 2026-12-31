@@ -20,6 +20,8 @@ final class TinyAsrRecognizer {
     private var done = false
     private var audioBytes = 0
     private var busy: TimeInterval = 0
+    /// The model's mark that ended the last sentence, held back (see `holdMark`).
+    private var heldMark = ""
 
     /// `language`: the app's setting ("fa-IR"); tinyasr takes the plain code ("fa").
     init(language: String) {
@@ -64,6 +66,11 @@ final class TinyAsrRecognizer {
         Self.queue.async { [self] in
             guard !done else { return }
             if let session { handle(tinyasr_session_finish(session).map { String(cString: $0) }) }
+            if !heldMark.isEmpty {
+                let mark = heldMark
+                heldMark = ""
+                DispatchQueue.main.async { self.onFinal?(mark) }
+            }
             let seconds = Double(audioBytes) / 32_000
             log(String(format: "tinyasr done: %.1f s of audio, %.2f s of CPU (%.0fx realtime)",
                        seconds, busy, busy > 0 ? seconds / busy : 0))
@@ -98,7 +105,7 @@ final class TinyAsrRecognizer {
         for e in events {
             switch e["type"] as? String {
             case "commit":
-                let text = Self.besideCommands(Self.words(e["words"]))
+                let text = holdMark(Self.besideCommands(Self.words(e["words"])))
                 if verbose { log("final: \(text)") }
                 if !text.trimmingCharacters(in: .whitespaces).isEmpty {
                     DispatchQueue.main.async { self.onFinal?(text) }
@@ -114,6 +121,27 @@ final class TinyAsrRecognizer {
             }
         }
     }
+
+    /// tinyasr ends a sentence at a pause with its own mark ("نشون نده؟"); if the user then says the command
+    /// («علامت سوال») as the next sentence, both would be pasted ("؟؟"). So a sentence's final mark is held back and
+    /// pasted at the start of the next sentence, unless that one starts with a spoken command; flushed at finish.
+    private func holdMark(_ text: String) -> String {
+        var t = text
+        if !heldMark.isEmpty && t.range(of: Self.startsWithCommand, options: .regularExpression) == nil {
+            t = heldMark + " " + t
+        }
+        if let r = t.range(of: "\\s*[.؟?!،,]+$", options: .regularExpression) {
+            heldMark = t[r].trimmingCharacters(in: .whitespaces)
+            t = String(t[..<r.lowerBound])
+        } else {
+            heldMark = ""
+        }
+        return t
+    }
+
+    private static let startsWithCommand =
+        "^\\s*(" + commands.map { $0.replacingOccurrences(of: " ", with: "\\s+") }.joined(separator: "|") +
+        ")(?![\\p{L}\\p{M}\\u200C])"
 
     /// Joins tinyasr's words: a space between them, except before a word marked "join".
     private static func words(_ value: Any?) -> String {
