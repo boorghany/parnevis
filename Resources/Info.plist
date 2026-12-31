@@ -9,7 +9,7 @@
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.voice2text.ParnevisOffline</string>
+	<string>local.voice2text.PersianDictation</string>
 	<key>CFBundleName</key>
 	<string>Parnevis</string>
 	<key>CFBundlePackageType</key>

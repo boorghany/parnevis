@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         // Published on Cafe Bazaar under this id (0.18.0+); the code's package stays local.voice2text.
-        applicationId = "ir.boorghany.persiandictation.offline"
+        applicationId = "ir.boorghany.persiandictation"
         minSdk = 28 // InputMethodService.switchToPreviousInputMethod()
         targetSdk = 35
         versionCode = buildNumber
