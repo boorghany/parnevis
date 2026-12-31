@@ -12,7 +12,7 @@ ROOT="${0:A:h:h}"
 CACHE="${TINYASR_CACHE:-$HOME/Library/Caches/tinyasr-mac}"
 SRC="$CACHE/tinyasr"
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
-export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+export PATH="/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:$HOME/.cargo/bin:$PATH" # Homebrew's rustup keeps cargo here
 
 mkdir -p "$CACHE"
 # A source copy with .tinyasr-commit holding the pinned commit (no .git: the repo's history is ~3 GB) is used as is.
