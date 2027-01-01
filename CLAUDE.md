@@ -28,9 +28,9 @@ Personal use at first; since 2026-10-19 the Android app is also being published 
 - **Commit every change** to the local git repo (branch `main`, created 2026-10-08) after it builds and its
   tests/replays pass: one commit per change, message says what and why, version in the subject when bumped.
   Build output, APKs (`android/dist/`), `local.properties` and caches are git-ignored.
-- **Push after every commit** to GitHub (`origin` = `boorghany/persian-dictation`; the user asked
+- **Push after every commit** to GitHub (`origin` = `boorghany/parnevis`; the user asked
   on 2026-10-27).
-- **GitHub:** repo `boorghany/persian-dictation` (`origin`, over SSH; `gh` is signed in as boorghany), made
+- **GitHub:** repo `boorghany/parnevis` (`origin`, over SSH; `gh` is signed in as boorghany), made
   **public** on 2026-11-12 (MIT `LICENSE`, `README.md` explains the unofficial Google endpoint). Push `main` after
   merging. **Everything committed is public:** keep secrets, personal data, business names and work content out of
   code, docs, commit messages and recordings. Before committing a new test recording, check what was said in it

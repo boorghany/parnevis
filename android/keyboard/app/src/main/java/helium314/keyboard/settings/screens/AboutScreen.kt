@@ -201,7 +201,7 @@ fun createAboutSettings(context: Context) = listOf(
             onClick = {
                 val intent = Intent()
                 // Persian Dictation: this app's source (GPL source offer), was Links.GITHUB (HeliBoard)
-                intent.data = "https://github.com/boorghany/persian-dictation".toUri()
+                intent.data = "https://github.com/boorghany/parnevis".toUri()
                 intent.action = Intent.ACTION_VIEW
                 ctx.startActivity(intent)
             },
