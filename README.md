@@ -1,6 +1,6 @@
 # Parnevis (پَرنویس)
 
-Persian (fa-IR) voice typing for macOS, Windows and Android. Since 2.1.0 (Windows: 2.1.4) the apps recognize speech
+Persian (fa-IR) voice typing for macOS, Windows and Android. Since 2.1.0 (Windows: 2.1.5) the apps recognize speech
 **on the device**, with Telegram's open-source [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0).
 
 - **macOS** — menu-bar app: press ⌃⌥Space, speak, and the text is pasted into any app.

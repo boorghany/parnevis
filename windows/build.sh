@@ -26,7 +26,7 @@ VERSION=$(sed -n 's/^val appVersion = "\(.*\)"/\1/p' "$WIN/build.gradle.kts")
 
 # Microsoft Build of OpenJDK 21 for Windows x64 (jpackage + the bundled runtime) and Inno Setup, downloaded once.
 mkdir -p "$CACHE"
-if [ ! -x "$CACHE/jdk-x64/bin/jpackage.exe" ]; then
+if [ ! -f "$CACHE/jdk-x64/bin/jpackage.exe" ]; then
   [ -s "$CACHE/jdk-x64.zip" ] || curl -fsSL -o "$CACHE/jdk-x64.zip" "https://aka.ms/download-jdk/microsoft-jdk-21-windows-x64.zip"
   rm -rf "$CACHE/jdk-unzip" && mkdir "$CACHE/jdk-unzip" && unzip -q "$CACHE/jdk-x64.zip" -d "$CACHE/jdk-unzip"
   mv "$CACHE/jdk-unzip/"* "$CACHE/jdk-x64" && rmdir "$CACHE/jdk-unzip"

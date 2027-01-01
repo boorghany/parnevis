@@ -64,7 +64,7 @@ object Settings {
         save()
     }
 
-    /** tinyasr's Persian model recognizes Persian only (since 2.1.4; the English choice of the Google engine is gone). */
+    /** tinyasr's Persian model recognizes Persian only (since 2.1.5; the English choice of the Google engine is gone). */
     val language: String get() = "fa-IR"
 
     /** Verbose log (with the dictated text) plus a WAV recording of every session. Off by default. */

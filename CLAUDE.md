@@ -77,10 +77,10 @@ interface; one live session per dictation, sentences committed at pauses. **The 
 spoken punctuation is off on Mac and Android (`SpokenPunctuation.apply(…, marks: false)`): «نقطه», «علامت سوال»…
 stay words (the user's feedback 2026-12-31: talking about punctuation turned into marks and clashed with the
 model's); only «خط بعد», «پاراگراف بعد» and «اینتر» are commands. Native outputs (`vendor/`, `jniLibs/`, `assets/tinyasr/`) are git-ignored and built
-by those scripts. **Windows since 2.1.4** too (see the Windows section): tinyasr runs in a helper process. Experiments go on
+by those scripts. **Windows since 2.1.5** too (see the Windows section): tinyasr runs in a helper process. Experiments go on
 branch `offline-tinyasr`.
 
-## The Google engine (Mac and Android before 2.1.0, Windows before 2.1.4)
+## The Google engine (Mac and Android before 2.1.0, Windows before 2.1.5)
 
 Google's **full-duplex streaming endpoint** used by Chrome's Web Speech API (unofficial; the user tested
 its Persian quality in Chrome and approved it). Gboard's own backend (`speechs3proto2-pa`, S3 protocol)
@@ -372,7 +372,7 @@ behaviour are untested.
 
 ## Windows app (`windows/`)
 
-**Since 2.1.4 (build 22, 2026-12-31) the app is Parnevis and recognizes speech with tinyasr on the PC** (the user's
+**Since 2.1.5 (build 23, 2027-01-01; first built as 2.1.4 build 22, renumbered because Android took 2.1.4) the app is Parnevis and recognizes speech with tinyasr on the PC** (the user's
 order: same level as Mac/Android, name Parnevis everywhere, the store icon). Name in UI/installer/files: "Parnevis"
 (`AppVersion.NAME`); folders `%APPDATA%\Parnevis`, `%LOCALAPPDATA%\Parnevis` (log `Parnevis.log`), install dir
 `%LOCALAPPDATA%\Programs\Parnevis`, Run value "Parnevis", window class `ParnevisHiddenWindow`. Up to 1.0.7 all of these
@@ -418,7 +418,7 @@ while finishing = press Enter after the last paste. Our Enter hotkey is unregist
 Known limits: pastes into apps running as administrator fail (UIPI); "System Default" doesn't follow a change of the
 Windows default mid-dictation; Java Sound may garble non-ASCII device names.
 
-**Build since 2.1.4: on the hub (Linux), `windows/build.sh`** → bumps `windows/build-number.txt`, core tests,
+**Build since 2.1.5: on the hub (Linux), `windows/build.sh`** → bumps `windows/build-number.txt`, core tests,
 `:windows:installDist`, `build-native.sh`, then jpackage (Windows JDK) and Inno Setup **under Wine** (prefix and tools in
 `~/.cache/parnevis-windows`). Needs apt `mingw-w64 wine64 xvfb` and, for Inno Setup (32-bit), `wine32:i386` (multiarch).
 jpackage needs `--temp` under Wine (SecureRandom seeding reads network adapters, which crashes Wine's JVM). Test under
