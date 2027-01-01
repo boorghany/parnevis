@@ -1,0 +1,51 @@
+[Unit]
+Description=Parnevis feedback collector (127.0.0.1:8802), own data, separate from the other projects
+After=network.target
+
+[Service]
+User=parnevis-feedback
+Group=parnevis-feedback
+# FB_ADMIN_TOKEN lives only here (root:parnevis-feedback 0640), never in git.
+EnvironmentFile=/etc/parnevis-feedback.env
+Environment=PYTHONUNBUFFERED=1
+Environment=FB_PROJECT=parnevis
+Environment=FB_HOST=127.0.0.1
+Environment=FB_PORT=8802
+Environment=FB_DATA_DIR=/var/lib/parnevis-feedback
+Environment=FB_ADMIN_URL=https://parnevis.boorghany.ir/feedback/admin
+# The Android keyboard posts text only (no screenshot).
+Environment=FB_MAX_BODY=65536
+# nginx passes the sender's address (from ArvanCloud's ar-real-ip) in X-Forwarded-For; per-address limits stay at the defaults.
+Environment=FB_TRUST_PROXY=private
+# E-mail on every new feedback, and a thank-you to the sender when an item is closed as done: sender account
+# parnevis-feedback@sarvemana.ir (send-only, on the Mana mail server); its password is in /etc/parnevis-feedback-smtp
+# (root:parnevis-feedback 0640), not in git.
+Environment=FB_SMTP=mail.sarvemana.ir:587
+Environment=FB_SMTP_USER=parnevis-feedback@sarvemana.ir
+Environment=FB_SMTP_SECRET_FILE=/etc/parnevis-feedback-smtp
+Environment=FB_NOTIFY_TO=boorghany@naadsecure.ir
+Environment="FB_NOTIFY_FROM_NAME=بازخورد پرنویس"
+Environment=FB_APP_NAME=پرنویس
+ExecStart=/usr/bin/python3 /opt/parnevis-feedback/collector.py
+MemoryMax=256M
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/parnevis-feedback
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
