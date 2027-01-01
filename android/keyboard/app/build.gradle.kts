@@ -22,7 +22,7 @@ android {
         minSdk = 21
         targetSdk = 37
         versionCode = (findProperty("buildNumber") as String?)?.toInt() ?: 30
-        versionName = "2.1.3"
+        versionName = "2.1.4"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("arm64-v8a")) // the phones and emulator we test on
@@ -32,6 +32,12 @@ android {
         // install fail next to HeliBoard or another build of this keyboard: INSTALL_FAILED_CONFLICTING_PROVIDER).
         resValue("string", "clipboard_provider_authority", "ir.boorghany.persiandictation.clipprovider")
         resValue("string", "gesture_data_provider_authority", "ir.boorghany.persiandictation.provider")
+        // Parnevis: the feedback form's endpoint. Builds always use the production URL; only an emulator test build
+        // passes -PfeedbackTestUrl=http://<host>:<port>/v1/feedback (a local collector), which also allows cleartext.
+        val feedbackTestUrl = findProperty("feedbackTestUrl") as String?
+        buildConfigField("String", "FEEDBACK_URL",
+            "\"${feedbackTestUrl ?: "https://parnevis.boorghany.ir/feedback/v1/feedback"}\"")
+        manifestPlaceholders["usesCleartextTraffic"] = (feedbackTestUrl?.startsWith("http://") == true).toString()
     }
 
     signingConfigs {

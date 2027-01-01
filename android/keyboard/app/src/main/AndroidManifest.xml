@@ -28,6 +28,7 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
             android:defaultToDeviceProtectedStorage="true"
             android:directBootAware="true"
             android:enableOnBackInvokedCallback="true"
+            android:usesCleartextTraffic="${usesCleartextTraffic}"
             android:localeConfig="@xml/locales_config"
             tools:remove="android:appComponentFactory"
             tools:targetApi="33">
@@ -95,6 +96,11 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
         <activity android:name="helium314.keyboard.settings.GuideActivity" android:exported="false"
             android:theme="@style/platformActivityTheme" android:label="@string/pd_guide_title" />
 
+        <!-- Parnevis: the feedback form, opened from the keyboard's feedback key -->
+        <activity android:name="helium314.keyboard.latin.feedback.FeedbackActivity" android:exported="false"
+            android:theme="@style/platformActivityTheme" android:label="@string/pd_feedback_title"
+            android:taskAffinity="ir.boorghany.persiandictation.feedback" android:excludeFromRecents="true"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name="helium314.keyboard.latin.dictation.MicPermissionActivity" android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />
         <activity android:name="helium314.keyboard.keyboard.emoji.EmojiSearchActivity" android:exported="false"

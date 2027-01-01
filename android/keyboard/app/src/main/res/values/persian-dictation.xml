@@ -76,4 +76,23 @@
     <string name="pd_onb_select_retry">Parnevis is not chosen yet. Tap “Choose keyboard” again and choose “Parnevis”.</string>
     <string name="pd_onb_spell_retry">The Parnevis spell checker is not the default yet. If you don\'t want it, tap “Not now”.</string>
     <string name="pd_onb_try">Try Parnevis here</string>
+    <!-- Parnevis: feedback key and form -->
+    <string name="pd_feedback_key_description">Feedback</string>
+    <string name="pd_feedback_title">Feedback</string>
+    <string name="pd_feedback_kind_bug">Problem</string>
+    <string name="pd_feedback_kind_idea">Suggestion</string>
+    <string name="pd_feedback_kind_other">Other</string>
+    <string name="pd_feedback_message">Your message</string>
+    <string name="pd_feedback_message_hint">Write what happened or what you would like.</string>
+    <string name="pd_feedback_email">Email</string>
+    <string name="pd_feedback_email_help">Optional; for follow-up, and we let you know when it is done.</string>
+    <string name="pd_feedback_email_invalid">This email address is not valid.</string>
+    <string name="pd_feedback_note">The app version, the Android version and the phone model are sent too.</string>
+    <string name="pd_feedback_send">Send</string>
+    <string name="pd_feedback_sending">Sending…</string>
+    <string name="pd_feedback_sent">Your feedback arrived. Thank you!</string>
+    <string name="pd_feedback_error_network">Not sent: the server could not be reached. Check the internet connection and send again.</string>
+    <string name="pd_feedback_error_server">Not sent (server error %s). Please send again a little later.</string>
+    <string name="pd_feedback_error_busy">Not sent: too many messages in a short time. Please send again in a minute.</string>
+    <string name="pd_feedback_close">Close</string>
 </resources>

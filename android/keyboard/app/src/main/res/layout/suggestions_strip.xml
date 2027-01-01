@@ -27,6 +27,18 @@
             android:background="@drawable/toolbar_expand_key_background"
             style="?attr/suggestionWordStyle"
             android:contentDescription="@string/more_keys_strip_description" />
+        <!-- Parnevis: the feedback key, always beside the expand key (outside the expandable toolbar) -->
+        <ImageButton
+            android:id="@+id/suggestions_strip_feedback_key"
+            android:layout_width="@dimen/config_suggestions_strip_edge_key_width"
+            android:layout_height="@dimen/config_suggestions_strip_edge_key_width"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="0"
+            android:layout_marginStart="1dp"
+            android:background="@drawable/toolbar_expand_key_background"
+            android:src="@drawable/ic_feedback"
+            style="?attr/suggestionWordStyle"
+            android:contentDescription="@string/pd_feedback_key_description" />
         <HorizontalScrollView
             android:id="@+id/toolbar_container"
             android:layout_width="match_parent"

@@ -72,4 +72,23 @@
     <string name="pd_onb_select_retry">پَرنویس هنوز انتخاب نشده است. دوباره «انتخاب کیبورد» را بزنید و «پَرنویس» را انتخاب کنید.</string>
     <string name="pd_onb_spell_retry">غلط‌یاب پَرنویس هنوز پیش‌فرض نشده است. اگر نمی‌خواهید، «فعلاً نه» را بزنید.</string>
     <string name="pd_onb_try">پَرنویس را اینجا امتحان کنید</string>
+    <!-- Parnevis: feedback key and form -->
+    <string name="pd_feedback_key_description">بازخورد</string>
+    <string name="pd_feedback_title">بازخورد</string>
+    <string name="pd_feedback_kind_bug">مشکل</string>
+    <string name="pd_feedback_kind_idea">پیشنهاد</string>
+    <string name="pd_feedback_kind_other">سایر</string>
+    <string name="pd_feedback_message">پیام شما</string>
+    <string name="pd_feedback_message_hint">بنویسید چه پیش آمد یا چه چیزی را می‌خواهید.</string>
+    <string name="pd_feedback_email">ایمیل</string>
+    <string name="pd_feedback_email_help">اختیاری؛ برای پیگیری، و وقتی کار انجام شد خبرتان می‌کنیم.</string>
+    <string name="pd_feedback_email_invalid">این نشانی ایمیل درست نیست.</string>
+    <string name="pd_feedback_note">نسخه‌ی برنامه، نسخه‌ی اندروید و مدل گوشی هم فرستاده می‌شود.</string>
+    <string name="pd_feedback_send">ارسال</string>
+    <string name="pd_feedback_sending">در حال ارسال…</string>
+    <string name="pd_feedback_sent">بازخورد شما رسید. سپاس!</string>
+    <string name="pd_feedback_error_network">ارسال نشد: سرور در دسترس نبود. اتصال اینترنت را بررسی کنید و دوباره بفرستید.</string>
+    <string name="pd_feedback_error_server">ارسال نشد (خطای سرور %s). لطفاً کمی بعد دوباره بفرستید.</string>
+    <string name="pd_feedback_error_busy">ارسال نشد: در مدت کوتاهی پیام‌های زیادی فرستاده شد. لطفاً یک دقیقه بعد دوباره بفرستید.</string>
+    <string name="pd_feedback_close">بستن</string>
 </resources>
